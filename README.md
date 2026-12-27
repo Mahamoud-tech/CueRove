@@ -71,7 +71,7 @@ CueRove integrates pretrained models including VideoPrism, Whisper, MiniLM, CLAP
 ./.venv/Scripts/python.exe -m unittest discover -s . -p "test_*.py" -v
 ```
 
-UI tests generally mock inference; real-model evaluations are separate evidence. A passing test suite is not an accuracy benchmark. Hosted GitHub workflows still need verification after connection.
+UI tests generally mock inference; real-model evaluations are separate evidence. A passing test suite is not an accuracy benchmark. [Hosted check results](https://github.com/Mahamoud-tech/CueRove/actions) are separate from the [local validation record](docs/cuerove-rename.md).
 
 Maintained by **Mahamud Hassan** ([Mahamoud-tech](https://github.com/Mahamoud-tech)). See [contributing](CONTRIBUTING.md) for focused reports and changes. Keep private recordings, transcripts and credentials out of issues.
 

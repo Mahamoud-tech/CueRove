@@ -4,8 +4,9 @@ CueRove is being prepared privately. Public visibility, promotion and the projec
 
 ## Current work
 
-- [ ] Connect GitHub and verify owner access and private visibility before uploading.
-- [ ] Keep repository content and releases private; do not enable public hosting.
+- [x] Connect GitHub and verify owner access and private visibility before uploading.
+- [x] Upload the prepared source and verify file hashes in the private repository.
+- [x] Confirm private visibility after the initial upload; public releases and hosting remain disabled/unpublished.
 - [ ] Test installation on a second clean Windows computer.
 - [ ] Evaluate more permissioned footage, absent events, brief actions and alternative wording.
 - [ ] Reduce face duplicates and confusing high-ranked false positives.

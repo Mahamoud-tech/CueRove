@@ -31,8 +31,8 @@
   },
   {
     "file": ".gitignore",
-    "bytes": 324,
-    "sha256": "4b53f9c409e731dca100cfd3f8925c93cc8d14d77f566ada0773c1dedfd1ebb0"
+    "bytes": 338,
+    "sha256": "02c0ce000fd3e141eb830ebb8fa3d64d20a49bf7c17897b4a3869360965512f8"
   },
   {
     "file": ".streamlit/config.toml",
@@ -161,8 +161,8 @@
   },
   {
     "file": "docs/cuerove-rename.md",
-    "bytes": 1222,
-    "sha256": "19cde617c6e1c1ac06f3b2b67f9b9bb1a4d0e958b80924e3cc84f264469606ee"
+    "bytes": 2487,
+    "sha256": "28720b914391092c67669461a114552a224d8e61bc0f5163237d6d7bad417529"
   },
   {
     "file": "docs/cueseek-click-test.webm",
@@ -196,8 +196,8 @@
   },
   {
     "file": "docs/development-history.md",
-    "bytes": 23950,
-    "sha256": "755f560e870e57f90ac7b8bd84aeec9dca113fc1ff16a9161172b24427213da4"
+    "bytes": 24500,
+    "sha256": "5011bf03b34995b1ddf88257b78ddf79a82d1dc5f9331454cecea797f481fb91"
   },
   {
     "file": "docs/engineering-contributions.md",
@@ -521,8 +521,8 @@
   },
   {
     "file": "docs/roadmap.md",
-    "bytes": 1635,
-    "sha256": "c917ca100e0f2c4c2dae205166b73af9155b34817beb014c7f6dd4702d49ae48"
+    "bytes": 1753,
+    "sha256": "3d929a0979b84602e236ebb8ba54d9b189d977a10c292ad7f8b78142603f0773"
   },
   {
     "file": "docs/scene-check-summary.json",
@@ -836,8 +836,8 @@
   },
   {
     "file": "README.md",
-    "bytes": 5018,
-    "sha256": "f81720125ea038bea0ba90f94440eb15ad7ac115b4ac37e42b36670959c03eb9"
+    "bytes": 5098,
+    "sha256": "102dd38c24844b697aa63dc2446a11ff3ae7108c56b42d015c001a27fdcb834d"
   },
   {
     "file": "release_install.py",

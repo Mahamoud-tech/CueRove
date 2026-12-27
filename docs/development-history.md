@@ -157,3 +157,7 @@ Reproduced a user report where HANDSHAKE ranked the handshake fourth while lower
 ## Full-recording playback with highlighted moments
 
 Review now keeps the full source playable while highlighting the selected range on a live seek bar. Added Jump to moment and Watch from start, removed the competing bounded slider, and kept downloads tied to the selected interval. Real browser checks crossed both range boundaries, verified keyboard navigation and downloaded the unchanged two-second selection while viewing elsewhere. [Evidence and limits](recording-highlight.md).
+
+## CueRove naming and private repository preparation
+
+Renamed the interface, Windows application/setup, export names and MCP configuration to CueRove while preserving existing model caches and library data. Reorganized current documentation and prepared issue forms with screenshots deferred. Created a private repository under Mahamoud-tech, preserved its initial README commit and uploaded the verified 246-file source tree. No public release or own-code license was selected. [Validation, compatibility and upload record](cuerove-rename.md).

@@ -14,4 +14,14 @@ MCP tool/config names now use `cuerove`; existing clients should import a fresh 
 
 ## Validation
 
-Checks are in progress. Completed results and the final upload state will be recorded after verification. No public release or licensing choice is implied.
+- Main suite: 195 checks run, 193 passed, two optional protocol checks skipped in that environment.
+- Isolated MCP suite: all nine bridge/protocol checks passed, including those two protocol checks.
+- Python undefined-name/import lint passed for the app and prepared source.
+- Browser checks passed for the CueRove title/home control, Review-to-Library navigation, desktop rendering and 390px mobile overflow.
+- Windows launcher, setup window and installer compiled; launcher product metadata is CueRove. The rebuilt launcher successfully started the local app.
+- Desktop and Start Menu shortcuts now use CueRove. Earlier shortcuts are retained in a local backup.
+- The initial 246-file repository tree matched the prepared package's Git file hashes before its branch update.
+
+The full application was uploaded to the **private** [Mahamoud-tech/CueRove repository](https://github.com/Mahamoud-tech/CueRove) in [the source upload commit](https://github.com/Mahamoud-tech/CueRove/commit/fece2b725dd60b7046f087d928744681a4b6a1d0). The original README commit is preserved. No public release, hosting, collaborators or own-code license were added. Launch screenshots remain deferred. [Hosted checks](https://github.com/Mahamoud-tech/CueRove/actions).
+
+These checks verify application behavior and packaging, not recognition accuracy. The installer remains unsigned; a second clean Windows computer remains untested.

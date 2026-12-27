@@ -2,6 +2,7 @@ data/
 __pycache__/
 .venv/
 .pytest_cache/
+.ruff_cache/
 *.log
 .speech-venv/
 .mcp-venv/
