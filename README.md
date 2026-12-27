@@ -27,6 +27,20 @@
 
 Describe a scene, enter words you remember or start with a reference image. CueRove searches inside your recordings and brings back timestamped candidates to review beside the full video. Save useful moments, adjust their bounds and export a clip.
 
+## What you can find
+
+| Start with | CueRove returns |
+|---|---|
+| A scene or action description | Ranked moments with source timestamps |
+| Words someone said | Matching transcript passages and playback times |
+| An English paraphrase | Moments with similar transcript meaning |
+| A sound description | Environmental audio candidates |
+| A reference image | Visually similar moments |
+| A face appearance | Suggested recurring appearances to browse and correct |
+| A moment worth keeping | A bookmark, adjustable clip or editor-sequence export |
+
+Search results are candidates to inspect, not guaranteed detections.
+
 ## Choose your starting point
 
 ### Windows preview
@@ -49,11 +63,25 @@ With Windows x64 and Python 3.13, run from the repository root:
 
 Open **http://127.0.0.1:8501**. Import a video in **Library**, choose **Prepare videos**, then **Find moments**. Speech has its own preparation step. [Full guide](docs/usage.md).
 
-### Through an AI agent
+## 🤖 Let an AI agent use CueRove: MCP
 
-Use CueRove from compatible local MCP clients such as **Codex, Claude Code or Claude Desktop**. Agents can search prepared recordings, retrieve timestamps and read bookmarks. Enable optional tools to prepare saved videos for visual search and export clips up to thirty seconds.
+Connect **Codex, Claude Code, Claude Desktop** or another client that supports **local stdio MCP**. Your agent can use CueRove's existing backend to find moments in prepared recordings, return timestamps and read bookmarks—without clicking through the interface or downloading another model.
 
-Run `./Setup-MCP.ps1`, start **Workspace → Local automation API**, then download the configuration under **Connect through MCP**. It shares the existing backend and is read-only by default. **[Connect your client →](docs/mcp.md)**
+**Example request:** “Search my saved videos for someone shaking hands and show me the matching timestamps.”
+
+Run `./Setup-MCP.ps1`, start **Workspace → Local automation API → Start local API**, then download the configuration under **Connect through MCP**. Keep CueRove running.
+
+| Agent tool | What it does |
+|---|---|
+| `cuerove_status` | Check the connection |
+| `cuerove_list_videos` | List saved recordings and preparation status |
+| `cuerove_search` | Search visual, speech, meaning, sound or combined mode |
+| `cuerove_list_bookmarks` | Read saved moments and notes |
+| `cuerove_preparation_jobs` | Follow preparation progress |
+| `cuerove_prepare_videos`* | Prepare saved videos for visual search |
+| `cuerove_export_clip`* | Export a source-bound MP4 of up to thirty seconds |
+
+*Preparation/export tools require explicit enablement; the default connection is read-only. This preview uses local processes, not a hosted `/mcp` URL. Browser-only uploads are not listed in the agent catalog. [Copyable Codex/Claude setup and data boundaries →](docs/mcp.md)
 
 ## Review before you export
 
