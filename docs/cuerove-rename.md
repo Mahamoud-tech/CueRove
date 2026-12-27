@@ -25,3 +25,7 @@ MCP tool/config names now use `cuerove`; existing clients should import a fresh 
 The full application was uploaded to the **private** [Mahamoud-tech/CueRove repository](https://github.com/Mahamoud-tech/CueRove) in [the source upload commit](https://github.com/Mahamoud-tech/CueRove/commit/fece2b725dd60b7046f087d928744681a4b6a1d0). The original README commit is preserved. No public release, hosting, collaborators or own-code license were added. Launch screenshots remain deferred. [Hosted checks](https://github.com/Mahamoud-tech/CueRove/actions).
 
 These checks verify application behavior and packaging, not recognition accuracy. The installer remains unsigned; a second clean Windows computer remains untested.
+
+## Hosted Windows path comparison correction
+
+The first hosted application run completed all 195 checks but failed three assertions because its temporary folder used the Windows short spelling `RUNNER~1`, while the application correctly resolved the same location to `runneradmin`. Expected model locations and editor file URIs now resolve their paths before comparison. This preserves the storage, source-order and export assertions; no checks were skipped to obtain a pass. All eleven affected local installation/workflow checks passed after the correction. The separate hosted MCP job passed. Hosted application checks are rerun for the corrected tests.

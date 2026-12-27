@@ -54,7 +54,7 @@ class WorkflowAdditionsTests(unittest.TestCase):
             data=editorial_sequence([(first,'A & B'),(second,'second')],lambda _:path,30);xml=ET.fromstring(data)
             clips=xml.findall('./sequence/media/video/track/clipitem')
             self.assertEqual([c.findtext('in') for c in clips],['40','10']);self.assertEqual([c.findtext('start') for c in clips],['0','60'])
-            self.assertEqual(xml.findtext('./sequence/duration'),'90');self.assertEqual(clips[0].findtext('comments'),'A & B');self.assertEqual(clips[0].findtext('file/pathurl'),path.as_uri())
+            self.assertEqual(xml.findtext('./sequence/duration'),'90');self.assertEqual(clips[0].findtext('comments'),'A & B');self.assertEqual(clips[0].findtext('file/pathurl'),path.resolve().as_uri())
             self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(),identity)
             with self.assertRaises(ValueError):editorial_sequence([(first,'')],lambda _:path,29)
 

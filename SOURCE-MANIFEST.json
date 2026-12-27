@@ -161,8 +161,8 @@
   },
   {
     "file": "docs/cuerove-rename.md",
-    "bytes": 2487,
-    "sha256": "28720b914391092c67669461a114552a224d8e61bc0f5163237d6d7bad417529"
+    "bytes": 3149,
+    "sha256": "28886d0100f43e9ebebf35f2b560cc5347f7a33e11009f438673560c87855f23"
   },
   {
     "file": "docs/cueseek-click-test.webm",
@@ -1086,8 +1086,8 @@
   },
   {
     "file": "test_release_install.py",
-    "bytes": 4603,
-    "sha256": "4d1fc60dbdcc0055a79f664111efccec9e05b268c9eda6d92648276f90598316"
+    "bytes": 4633,
+    "sha256": "4eae8f30d177aba7792bae810d660f85b5ef7362324e16760bda7ae3c03938ee"
   },
   {
     "file": "test_result_sections.py",
@@ -1176,8 +1176,8 @@
   },
   {
     "file": "test_workflow_additions.py",
-    "bytes": 4929,
-    "sha256": "5af95cedbf735bd2657794fcd460cb1cdd6128d01ae5dcf211aad6b2d2bc2805"
+    "bytes": 4939,
+    "sha256": "07fe7dd2c365af674a670da5b37e0912f23577548be2919c4b6a103e355be36e"
   },
   {
     "file": "test_workflow_extensions.py",

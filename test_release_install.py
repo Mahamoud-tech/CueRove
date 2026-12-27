@@ -32,9 +32,9 @@ class ReleaseInstallTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             old=Path(folder)/'old';new=Path(folder)/'new'
             with patch.dict('os.environ',{'CUESEEK_MODEL_HOME':str(old)},clear=True):
-                self.assertEqual(model_paths.model_home(),old)
+                self.assertEqual(model_paths.model_home(),old.resolve())
             with patch.dict('os.environ',{'CUESEEK_MODEL_HOME':str(old),'CUEROVE_MODEL_HOME':str(new)},clear=True):
-                self.assertEqual(model_paths.model_home(),new)
+                self.assertEqual(model_paths.model_home(),new.resolve())
 
     def test_install_preserves_models_and_unmanaged_user_data_on_update(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -65,5 +65,5 @@ class ReleaseInstallTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             root=Path(folder);models=root/'models';(root/'model-location.json').write_text(json.dumps(dict(model_home=str(models))))
             with patch.object(model_paths,'ROOT',root),patch.dict('os.environ',{},clear=True):
-                self.assertEqual(model_paths.model_dir('speech-models'),models/'speech-models')
+                self.assertEqual(model_paths.model_dir('speech-models'),models.resolve()/'speech-models')
                 self.assertFalse(models.exists())
