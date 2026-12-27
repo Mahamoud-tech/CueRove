@@ -4,6 +4,12 @@ This guide describes the current private preview. Older reports describe experim
 
 ## Install and launch
 
+### Download the private Windows installer
+
+Open [Windows preview builds](https://github.com/Mahamoud-tech/CueRove/actions/workflows/windows-preview.yml), select the latest successful run and download **CueRove-Windows-Preview** from **Artifacts**. Extract it and launch `CueRove-Setup-Preview.exe`. The ZIP also contains `SHA256SUMS.txt` for integrity checking. You must be signed into GitHub with access to this private repository. Artifacts expire after 30 days; the owner can start another build using **Run workflow**. This is a private preview download, not a public release.
+
+Only Windows x64 is built and validated. macOS/Linux packaging and end-to-end support remain future work; Python dependencies alone do not establish platform compatibility.
+
 The Windows installer preview includes Python 3.13. Choose a dedicated application folder and separate model-storage folder. First-run setup downloads selected dependencies/models and reuses completed downloads when resumed. The installer is unsigned; a second clean Windows machine remains untested.
 
 Source checkouts need 64-bit Windows and Python 3.13. Run these wrappers from the repository root:
