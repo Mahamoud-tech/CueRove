@@ -6,7 +6,7 @@ This guide describes the current private preview. Older reports describe experim
 
 The Windows installer preview includes Python 3.13. Choose a dedicated application folder and separate model-storage folder. First-run setup downloads selected dependencies/models and reuses completed downloads when resumed. The installer is unsigned; a second clean Windows machine remains untested.
 
-Source checkouts need 64-bit Windows and Python 3.13:
+Source checkouts need 64-bit Windows and Python 3.13. Run these wrappers from the repository root:
 
 ```powershell
 ./Setup.ps1
@@ -58,13 +58,13 @@ Save Correct/Wrong/Unsure feedback and notes locally. Feedback does not train th
 
 The app binds to localhost and has no public-service accounts or multi-user isolation. Core media processing is local. Setup downloads packages/models from their providers.
 
-Uploaded bytes are held in the session and temporary files. Samples, previews, vectors, transcripts, playback conversions, exports, feedback and library data can persist under `data/`. Referenced originals are not modified. Removing a library entry does not promise erasure of all prepared material. Stop the app and review derived-data locations before removing anything; preserve originals.
+Uploaded bytes are held in the session and temporary files. Samples, previews, vectors, transcripts, playback conversions, exports, feedback and library data can persist under `src/cuerove/data/` in a source checkout (or `data/` in an installed copy). Referenced originals are not modified. Removing a library entry does not promise erasure of all prepared material. Stop the app and review derived-data locations before removing anything; preserve originals.
 
 Models use the configured storage folder or the source checkout's existing data locations. The rename does not move caches. Preferred environment settings are `CUEROVE_MODEL_HOME` and `CUEROVE_DATA_HOME`; old `CUESEEK_*` names remain supported. Hidden `.cueseek-install.json` and `cueseek-provenance.json` deliberately keep their spelling for compatibility.
 
 The local API uses a token: keep it private. MCP clients receive selected names, transcript excerpts and bookmark notes; their chosen provider may process that text. The MCP server itself does not upload video files.
 
-Private media, transcripts, API tokens, model weights and runtimes do not belong in the source repository. See [security](../SECURITY.md) and the [dependency audit](dependency-audit.md).
+Private media, transcripts, API tokens, model weights and runtimes do not belong in the source repository. See [security](../SECURITY.md) and the [dependency audit](testing.md).
 
 ## Limitations and help
 

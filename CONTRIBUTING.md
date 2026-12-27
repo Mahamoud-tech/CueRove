@@ -1,7 +1,7 @@
-# Contributing and bug reports
+# Contributing
 
-This is an actively developed local prototype. For a bug, open an issue with the expected behavior, observed behavior, reproduction steps, Windows/Python versions and the relevant model/profile. Use non-sensitive sample media; do not publish personal footage, transcripts, credentials or full local file paths.
+For a bug, describe expected/actual behavior, reproduction steps, Windows version and search mode. Keep private footage, transcripts, tokens and full personal paths out of reports. Use the security policy for sensitive findings.
 
-For a code change, keep the scope focused, explain its effect and run the documented automated checks. If inference behavior changes, include a labeled example and run the appropriate real-model smoke test. A passing mock test does not demonstrate recognition accuracy. Document new limitations and dependency changes.
+Application code lives in `src/cuerove/`, tests in `tests/`, and current guides in `docs/`. After setup, run `./scripts/Test.ps1`; use `-MCP` for the isolated SDK checks. Retrieval changes also need labeled real-model evidence, separate from mocked UI tests.
 
-No code license has been selected yet; discuss proposed contributions with the maintainer before substantial work. Use the security policy for sensitive findings.
+Keep changes focused. Preserve original recordings, model notices and source-bound exports. The project's own-code license is still undecided; discuss substantial contributions with the maintainer first.

@@ -25,3 +25,10 @@ launch-error.txt
 *.mov
 *.avi
 *.mkv
+
+dist/
+runtime/
+*.zip
+*.exe
+setup.lock
+setup-state.tmp
