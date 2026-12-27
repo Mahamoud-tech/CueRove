@@ -5,7 +5,7 @@ CueRove provides a local **Model Context Protocol (MCP) stdio server** using the
 ## Windows setup
 
 1. Run `./Setup-MCP.ps1` once from the CueRove folder. This creates an isolated `.mcp-venv` containing the optional connection runtime; the main application dependencies are unchanged.
-2. Start CueRove normally. Add recordings through **Sources → Folders, collections & bookmarks**, then prepare the sources and the speech/sound indexes you want to search. Browser-only uploads are not currently exposed through the local catalog API.
+2. Start CueRove normally. Add recordings through **Library → Folders, collections & bookmarks**, then prepare the sources and the speech/sound indexes you want to search. Browser-only uploads are not currently exposed through the local catalog API.
 3. In **Workspace → Local automation API**, choose **Start local API**. Keep the CueRove backend running while using MCP.
 4. Open **Connect through MCP** and download its configuration. Add the `command` and `args` to your client's local MCP server settings. The downloaded JSON uses the common `mcpServers` wrapper; clients with a different settings format need the same command and arguments under their own server section.
 
@@ -18,6 +18,65 @@ Alternatively print the configuration without exposing the access token:
 The host launches this command as a subprocess and speaks MCP over stdin/stdout. The local HTTP API remains a separate backend on `127.0.0.1:8510`; it is **not itself an MCP endpoint**. There is no remote/cloud MCP deployment in this release. Installing the server does not automatically register it in every client or this chat.
 
 On another operating system, the equivalent optional setup is `python -m venv .mcp-venv` followed by `.mcp-venv/bin/python -m pip install -r requirements-mcp.txt`. That platform setup has not been tested here; the current validated environment is Windows with Python 3.13.
+
+## Connect Codex or Claude
+
+CueRove exposes tools to an agent, rather than requiring the agent to click through the interface. The examples below are for local clients that support stdio MCP. Replace `C:/path/to/CueRove` with your actual installation folder and use the API port shown in CueRove; the default is `8510`. Keep the application and its local API running.
+
+### Codex CLI
+
+After installing the optional adapter, register its Python command:
+
+```powershell
+codex mcp add cuerove -- "C:/path/to/CueRove/.mcp-venv/Scripts/python.exe" "C:/path/to/CueRove/mcp_server.py" --port 8510
+```
+
+Follow your client's reload or new-session flow, then ask the agent to call `cuerove_status` and `cuerove_list_videos`. The command shape was checked against the installed Codex CLI help. [Official Codex MCP guidance](https://developers.openai.com/codex/mcp/).
+
+### Claude Code
+
+Register the same local process with Claude Code's stdio transport:
+
+```powershell
+claude mcp add --transport stdio cuerove -- "C:/path/to/CueRove/.mcp-venv/Scripts/python.exe" "C:/path/to/CueRove/mcp_server.py" --port 8510
+```
+
+Open `/mcp` in Claude Code to inspect the connection. Client/project scope and approvals follow Claude Code's settings. [Official Claude Code MCP guidance](https://code.claude.com/docs/en/mcp).
+
+### Claude Desktop and JSON-based clients
+
+Use CueRove's downloaded configuration. For Claude Desktop, open its developer configuration and merge the `cuerove` entry into your existing `mcpServers` object without replacing other connections. A Windows example is:
+
+```json
+{
+  "mcpServers": {
+    "cuerove": {
+      "command": "C:/path/to/CueRove/.mcp-venv/Scripts/python.exe",
+      "args": [
+        "C:/path/to/CueRove/mcp_server.py",
+        "--port",
+        "8510"
+      ]
+    }
+  }
+}
+```
+
+Reload the client as its instructions require, then check `cuerove_status`. Other clients may use a different configuration wrapper while launching the same command/arguments. [Official local-server connection guide](https://modelcontextprotocol.io/docs/develop/connect-local-servers).
+
+To permit visual preparation and clip export, enable **Include preparation and clip-export tools** when generating CueRove's configuration, or append `--allow-writes` to the command/argument list. Speech/sound indexes still need preparation in CueRove. If your backend uses a custom data folder, also pass `--data-dir` with that same folder so the adapter can read its local API token.
+
+The adapter has real SDK protocol tests; these client examples do not claim end-to-end testing in every Codex or Claude version. Remote-only clients need a different deployment, which this preview does not provide.
+
+## Things to ask a connected agent
+
+- “List my saved video collections and which recordings are prepared.”
+- “Search the prepared recordings for someone shaking hands and show the source timestamps.”
+- “Find where someone says 'the meeting starts now'.”
+- “Show my saved bookmarks.”
+- With export tools enabled: “Export a five-second clip around this selected result.”
+
+The agent chooses among CueRove's documented tools. Returned candidates still require review; an agent's explanation does not make an uncertain result correct. Original videos remain local, while your agent provider may process returned names, transcript excerpts and notes.
 
 ## Available tools
 

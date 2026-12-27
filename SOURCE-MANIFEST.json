@@ -286,8 +286,8 @@
   },
   {
     "file": "docs/mcp.md",
-    "bytes": 6200,
-    "sha256": "5ce4fcfa4ff3dfaed00d8173f7b896a48784b9d5b76061a0f1e359180dba6eac"
+    "bytes": 9608,
+    "sha256": "8f7dd9e231633c0e79ab7d4f91c9a794e0599fc1a5d521c18cdd619661316c25"
   },
   {
     "file": "docs/mobile.png",
@@ -836,8 +836,8 @@
   },
   {
     "file": "README.md",
-    "bytes": 5098,
-    "sha256": "102dd38c24844b697aa63dc2446a11ff3ae7108c56b42d015c001a27fdcb834d"
+    "bytes": 7512,
+    "sha256": "4b44a022d01f9a3d00762766fd48167f5f6ecbcade74444493f18fa7517d41b3"
   },
   {
     "file": "release_install.py",
