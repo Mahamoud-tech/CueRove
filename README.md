@@ -23,6 +23,14 @@
   Windows x64 preview · Local processing · Private development
 </p>
 
+## Watch CueRove in action
+
+[![Watch the 88-second CueRove showcase](docs/media/cuerove-showcase.jpg)](https://github.com/Mahamoud-tech/CueRove/blob/main/docs/media/cuerove-showcase.mp4)
+
+**[Watch the showcase →](https://github.com/Mahamoud-tech/CueRove/blob/main/docs/media/cuerove-showcase.mp4)** · 1 min 28 sec · 1080p
+
+Visual search, on-screen text and timestamped review in the real application. Zooms and callouts are editorial annotations.
+
 ## Find more than a filename
 
 Describe a scene, enter words you remember or start with a reference image. CueRove searches inside your recordings and brings back timestamped candidates to review beside the full video. Save useful moments, adjust their bounds and export a clip.
