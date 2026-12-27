@@ -25,11 +25,9 @@
 
 ## Watch CueRove in action
 
-[![Download the 88-second CueRove showcase](docs/media/cuerove-showcase.jpg)](https://github.com/Mahamoud-tech/CueRove/blob/main/docs/media/cuerove-showcase.mp4?raw=true)
+https://github.com/user-attachments/assets/7c72f6d3-0d3b-43cc-9abd-b2c2a68bc880
 
-**[Download the showcase →](https://github.com/Mahamoud-tech/CueRove/blob/main/docs/media/cuerove-showcase.mp4?raw=true)** · 1 min 28 sec · 1080p
-
-Download the MP4 to watch it; GitHub’s file preview cannot play this upload. Repository access is required while development stays private.
+**1 min 28 sec · 1080p**
 
 Visual search, on-screen text and timestamped review in the real application. Zooms and callouts are editorial annotations.
 
