@@ -1,0 +1,162 @@
+{
+  "source": "https://www.csc.kth.se/cvap/actions/",
+  "videos": 72,
+  "action_types": 6,
+  "people": 6,
+  "scenarios": 2,
+  "created_reels": 12,
+  "timed_inserted_events": 72,
+  "full_search_reels": 8,
+  "full_search_query_runs": 112,
+  "full_search_window_decisions": 1218,
+  "development": {
+    "baseline": {
+      "checks": 96,
+      "TP": 15,
+      "FN": 9,
+      "FP": 9,
+      "TN": 63
+    },
+    "fit": {
+      "checks": 96,
+      "TP": 14,
+      "FN": 10,
+      "FP": 3,
+      "TN": 69
+    },
+    "guarded-crop": {
+      "checks": 96,
+      "TP": 8,
+      "FN": 16,
+      "FP": 1,
+      "TN": 71
+    },
+    "native-fit": {
+      "checks": 96,
+      "TP": 21,
+      "FN": 3,
+      "FP": 10,
+      "TN": 62
+    },
+    "simple-crop": {
+      "checks": 96,
+      "TP": 20,
+      "FN": 4,
+      "FP": 9,
+      "TN": 63
+    }
+  },
+  "first_held_out": {
+    "baseline": {
+      "checks": 96,
+      "TP": 15,
+      "FN": 9,
+      "FP": 9,
+      "TN": 63
+    },
+    "simple-crop": {
+      "checks": 96,
+      "TP": 17,
+      "FN": 7,
+      "FP": 6,
+      "TN": 66
+    }
+  },
+  "current_api": {
+    "checks": 288,
+    "true_positive": 49,
+    "false_negative": 23,
+    "false_positive": 30,
+    "true_negative": 186
+  },
+  "current_api_by_split": {
+    "development": {
+      "checks": 96,
+      "TP": 15,
+      "FN": 9,
+      "FP": 9,
+      "TN": 63
+    },
+    "held-out": {
+      "checks": 96,
+      "TP": 15,
+      "FN": 9,
+      "FP": 9,
+      "TN": 63
+    },
+    "final-held-out": {
+      "checks": 96,
+      "TP": 19,
+      "FN": 5,
+      "FP": 12,
+      "TN": 60
+    }
+  },
+  "timelines": {
+    "baseline": {
+      "query_runs": 56,
+      "TP": 8,
+      "FP": 30,
+      "FN": 24,
+      "mean_best_iou": 0.20969469234507088,
+      "absent_queries_returning_hits": 0
+    },
+    "simple-crop": {
+      "query_runs": 56,
+      "TP": 7,
+      "FP": 72,
+      "FN": 25,
+      "mean_best_iou": 0.2244176443484925,
+      "absent_queries_returning_hits": 8
+    }
+  },
+  "localization": {
+    "before": {
+      "query_runs": 14,
+      "TP": 3,
+      "FP": 7,
+      "FN": 5,
+      "mean_best_iou": 0.24297555871952958,
+      "absent_queries_returning_hits": 0
+    },
+    "shot-bounds": {
+      "query_runs": 14,
+      "TP": 4,
+      "FP": 8,
+      "FN": 4,
+      "mean_best_iou": 0.33244810015033743,
+      "absent_queries_returning_hits": 0
+    }
+  },
+  "device_parity_and_timing": {
+    "paired_checks": 24,
+    "identical_decisions": 24,
+    "cpu_median_seconds": 3.516437500002212,
+    "gpu_median_seconds": 0.29170719999819994
+  },
+  "crying_regression": {
+    "query": "crying",
+    "covers_124": true,
+    "ranges": [
+      [
+        123.0,
+        128.95833333333334
+      ]
+    ]
+  },
+  "slap_still_missed": true,
+  "all_source_videos_no_audio": true,
+  "review_page_checked": {
+    "videos_loaded": 12,
+    "seek_buttons_checked": 12
+  },
+  "unit_tests_passed": 63,
+  "limits": [
+    "One low-resolution controlled dataset; no claim of everyday-video accuracy.",
+    "First action interval inspected using eight frame samples per original. Original published frame ranges are not new frame-exact onset labels.",
+    "Project subject splits do not exclude pretrained-model exposure to this well-known dataset.",
+    "Clapping versus waving can overlap semantically; negative class labels need broader independent annotation.",
+    "No positive object-manipulation or interpersonal-action benchmark in KTH; the earlier user-reported slap remains missed.",
+    "Constructed reels use two-second black gaps and deliberate cuts, not naturally continuous multi-action recordings."
+  ]
+}

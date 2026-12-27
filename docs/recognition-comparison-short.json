@@ -1,0 +1,604 @@
+{
+  "complete": true,
+  "inference": "Fresh Qwen + production checker + source interval grouping; no inference mocks",
+  "scope": "12 real recordings; annotated short excerpts, not whole-video detection coverage",
+  "rows": [
+    {
+      "id": "set2-3_11_0",
+      "family": "UT",
+      "action": "handshake",
+      "query": "a person shaking hands with another person",
+      "kind": "canonical",
+      "expected": true,
+      "found": true,
+      "predicted": [
+        [
+          0.0,
+          4.233333333333333
+        ]
+      ],
+      "checker": "quality",
+      "checks": 4,
+      "raw_affirmatives": 4,
+      "seconds": 37.571813199989265
+    },
+    {
+      "id": "set2-3_11_0",
+      "family": "UT",
+      "action": "handshake",
+      "query": "two people greeting each other with a handshake",
+      "kind": "paraphrase",
+      "expected": true,
+      "found": true,
+      "predicted": [
+        [
+          0.0,
+          4.233333333333333
+        ]
+      ],
+      "checker": "quality",
+      "checks": 4,
+      "raw_affirmatives": 4,
+      "seconds": 7.930687699990813
+    },
+    {
+      "id": "set2-3_11_0",
+      "family": "UT",
+      "action": "handshake",
+      "query": "a person pushing another person",
+      "kind": "hard-negative",
+      "expected": false,
+      "found": false,
+      "predicted": [],
+      "checker": "quality",
+      "checks": 4,
+      "raw_affirmatives": 0,
+      "seconds": 7.229461600014474
+    },
+    {
+      "id": "set2-5_11_1",
+      "family": "UT",
+      "action": "hug",
+      "query": "a person hugging another person",
+      "kind": "canonical",
+      "expected": true,
+      "found": true,
+      "predicted": [
+        [
+          0.0,
+          4.0
+        ]
+      ],
+      "checker": "quality",
+      "checks": 4,
+      "raw_affirmatives": 3,
+      "seconds": 8.554706100025214
+    },
+    {
+      "id": "set2-5_11_1",
+      "family": "UT",
+      "action": "hug",
+      "query": "two people embracing each other",
+      "kind": "paraphrase",
+      "expected": true,
+      "found": true,
+      "predicted": [
+        [
+          0.0,
+          4.0
+        ]
+      ],
+      "checker": "quality",
+      "checks": 4,
+      "raw_affirmatives": 3,
+      "seconds": 7.096555299998727
+    },
+    {
+      "id": "set2-5_11_1",
+      "family": "UT",
+      "action": "hug",
+      "query": "a person punching another person",
+      "kind": "hard-negative",
+      "expected": false,
+      "found": false,
+      "predicted": [],
+      "checker": "quality",
+      "checks": 4,
+      "raw_affirmatives": 0,
+      "seconds": 6.836924200004432
+    },
+    {
+      "id": "set2-1_11_2",
+      "family": "UT",
+      "action": "kick",
+      "query": "a person kicking another person",
+      "kind": "canonical",
+      "expected": true,
+      "found": true,
+      "predicted": [
+        [
+          0.0,
+          3.1666666666666665
+        ]
+      ],
+      "checker": "quality",
+      "checks": 3,
+      "raw_affirmatives": 3,
+      "seconds": 6.016675699996995
+    },
+    {
+      "id": "set2-1_11_2",
+      "family": "UT",
+      "action": "kick",
+      "query": "someone striking another person with their foot",
+      "kind": "paraphrase",
+      "expected": true,
+      "found": true,
+      "predicted": [
+        [
+          0.0,
+          3.1666666666666665
+        ]
+      ],
+      "checker": "quality",
+      "checks": 3,
+      "raw_affirmatives": 3,
+      "seconds": 5.713949599972693
+    },
+    {
+      "id": "set2-1_11_2",
+      "family": "UT",
+      "action": "kick",
+      "query": "a person hugging another person",
+      "kind": "hard-negative",
+      "expected": false,
+      "found": false,
+      "predicted": [],
+      "checker": "quality",
+      "checks": 3,
+      "raw_affirmatives": 0,
+      "seconds": 5.349346799979685
+    },
+    {
+      "id": "set2-4_11_3",
+      "family": "UT",
+      "action": "point",
+      "query": "a person pointing",
+      "kind": "canonical",
+      "expected": true,
+      "found": true,
+      "predicted": [
+        [
+          0.0,
+          3.6
+        ]
+      ],
+      "checker": "quality",
+      "checks": 3,
+      "raw_affirmatives": 3,
+      "seconds": 5.8904735000105575
+    },
+    {
+      "id": "set2-4_11_3",
+      "family": "UT",
+      "action": "point",
+      "query": "someone extending a finger to indicate a direction",
+      "kind": "paraphrase",
+      "expected": true,
+      "found": true,
+      "predicted": [
+        [
+          0.0,
+          3.6
+        ]
+      ],
+      "checker": "quality",
+      "checks": 3,
+      "raw_affirmatives": 3,
+      "seconds": 5.644450399995549
+    },
+    {
+      "id": "set2-4_11_3",
+      "family": "UT",
+      "action": "point",
+      "query": "a person hugging another person",
+      "kind": "hard-negative",
+      "expected": false,
+      "found": false,
+      "predicted": [],
+      "checker": "quality",
+      "checks": 3,
+      "raw_affirmatives": 0,
+      "seconds": 5.3372624999901745
+    },
+    {
+      "id": "set2-0_11_4",
+      "family": "UT",
+      "action": "punch",
+      "query": "a person punching another person",
+      "kind": "canonical",
+      "expected": true,
+      "found": true,
+      "predicted": [
+        [
+          0.0,
+          3.0
+        ]
+      ],
+      "checker": "quality",
+      "checks": 3,
+      "raw_affirmatives": 2,
+      "seconds": 6.186986199987587
+    },
+    {
+      "id": "set2-0_11_4",
+      "family": "UT",
+      "action": "punch",
+      "query": "someone striking another person with their fist",
+      "kind": "paraphrase",
+      "expected": true,
+      "found": true,
+      "predicted": [
+        [
+          0.0,
+          3.0
+        ]
+      ],
+      "checker": "quality",
+      "checks": 3,
+      "raw_affirmatives": 2,
+      "seconds": 5.193600600003265
+    },
+    {
+      "id": "set2-0_11_4",
+      "family": "UT",
+      "action": "punch",
+      "query": "a person hugging another person",
+      "kind": "hard-negative",
+      "expected": false,
+      "found": false,
+      "predicted": [],
+      "checker": "quality",
+      "checks": 3,
+      "raw_affirmatives": 0,
+      "seconds": 5.460315499978606
+    },
+    {
+      "id": "set2-2_11_5",
+      "family": "UT",
+      "action": "push",
+      "query": "a person pushing another person",
+      "kind": "canonical",
+      "expected": true,
+      "found": true,
+      "predicted": [
+        [
+          0.0,
+          2.8666666666666667
+        ]
+      ],
+      "checker": "quality",
+      "checks": 2,
+      "raw_affirmatives": 2,
+      "seconds": 5.07344480001484
+    },
+    {
+      "id": "set2-2_11_5",
+      "family": "UT",
+      "action": "push",
+      "query": "someone shoving another person",
+      "kind": "paraphrase",
+      "expected": true,
+      "found": true,
+      "predicted": [
+        [
+          0.0,
+          2.8666666666666667
+        ]
+      ],
+      "checker": "quality",
+      "checks": 2,
+      "raw_affirmatives": 2,
+      "seconds": 4.997790900000837
+    },
+    {
+      "id": "set2-2_11_5",
+      "family": "UT",
+      "action": "push",
+      "query": "a person shaking hands with another person",
+      "kind": "hard-negative",
+      "expected": false,
+      "found": false,
+      "predicted": [],
+      "checker": "quality",
+      "checks": 2,
+      "raw_affirmatives": 0,
+      "seconds": 4.76305019998108
+    },
+    {
+      "id": "person02_boxing_d1",
+      "family": "KTH",
+      "action": "boxing",
+      "query": "a person boxing",
+      "kind": "canonical",
+      "expected": true,
+      "found": false,
+      "predicted": [],
+      "checker": "quality",
+      "checks": 4,
+      "raw_affirmatives": 0,
+      "seconds": 7.046518899995135
+    },
+    {
+      "id": "person02_boxing_d1",
+      "family": "KTH",
+      "action": "boxing",
+      "query": "someone practicing punches in the air",
+      "kind": "paraphrase",
+      "expected": true,
+      "found": false,
+      "predicted": [],
+      "checker": "quality",
+      "checks": 4,
+      "raw_affirmatives": 0,
+      "seconds": 6.326140999997733
+    },
+    {
+      "id": "person02_boxing_d1",
+      "family": "KTH",
+      "action": "boxing",
+      "query": "a person clapping their hands",
+      "kind": "hard-negative",
+      "expected": false,
+      "found": false,
+      "predicted": [],
+      "checker": "quality",
+      "checks": 4,
+      "raw_affirmatives": 0,
+      "seconds": 6.058734899997944
+    },
+    {
+      "id": "person02_handclapping_d1",
+      "family": "KTH",
+      "action": "handclapping",
+      "query": "a person clapping their hands",
+      "kind": "canonical",
+      "expected": true,
+      "found": false,
+      "predicted": [],
+      "checker": "quality",
+      "checks": 4,
+      "raw_affirmatives": 0,
+      "seconds": 7.018744400003925
+    },
+    {
+      "id": "person02_handclapping_d1",
+      "family": "KTH",
+      "action": "handclapping",
+      "query": "someone repeatedly bringing their palms together",
+      "kind": "paraphrase",
+      "expected": true,
+      "found": true,
+      "predicted": [
+        [
+          0.0,
+          4.08
+        ]
+      ],
+      "checker": "quality",
+      "checks": 4,
+      "raw_affirmatives": 4,
+      "seconds": 6.028830299997935
+    },
+    {
+      "id": "person02_handclapping_d1",
+      "family": "KTH",
+      "action": "handclapping",
+      "query": "a person walking",
+      "kind": "hard-negative",
+      "expected": false,
+      "found": false,
+      "predicted": [],
+      "checker": "quality",
+      "checks": 4,
+      "raw_affirmatives": 0,
+      "seconds": 6.087631500005955
+    },
+    {
+      "id": "person02_handwaving_d1",
+      "family": "KTH",
+      "action": "handwaving",
+      "query": "a person waving",
+      "kind": "canonical",
+      "expected": true,
+      "found": true,
+      "predicted": [
+        [
+          1.0,
+          4.6
+        ]
+      ],
+      "checker": "motion",
+      "checks": 4,
+      "raw_affirmatives": 3,
+      "seconds": 11.93261670001084
+    },
+    {
+      "id": "person02_handwaving_d1",
+      "family": "KTH",
+      "action": "handwaving",
+      "query": "someone repeatedly waving their arms",
+      "kind": "paraphrase",
+      "expected": true,
+      "found": true,
+      "predicted": [
+        [
+          1.0,
+          4.6
+        ]
+      ],
+      "checker": "quality",
+      "checks": 4,
+      "raw_affirmatives": 4,
+      "seconds": 7.096086000005016
+    },
+    {
+      "id": "person02_handwaving_d1",
+      "family": "KTH",
+      "action": "handwaving",
+      "query": "a person clapping their hands",
+      "kind": "hard-negative",
+      "expected": false,
+      "found": false,
+      "predicted": [],
+      "checker": "quality",
+      "checks": 4,
+      "raw_affirmatives": 0,
+      "seconds": 24.097681500017643
+    },
+    {
+      "id": "person02_walking_d1",
+      "family": "KTH",
+      "action": "walking",
+      "query": "a person walking",
+      "kind": "canonical",
+      "expected": true,
+      "found": true,
+      "predicted": [
+        [
+          0.0,
+          2.88
+        ]
+      ],
+      "checker": "quality",
+      "checks": 2,
+      "raw_affirmatives": 2,
+      "seconds": 5.114737199997762
+    },
+    {
+      "id": "person02_walking_d1",
+      "family": "KTH",
+      "action": "walking",
+      "query": "someone traveling on foot at a walking pace",
+      "kind": "paraphrase",
+      "expected": true,
+      "found": true,
+      "predicted": [
+        [
+          0.0,
+          2.88
+        ]
+      ],
+      "checker": "quality",
+      "checks": 2,
+      "raw_affirmatives": 2,
+      "seconds": 4.485774600005243
+    },
+    {
+      "id": "person02_walking_d1",
+      "family": "KTH",
+      "action": "walking",
+      "query": "a person clapping their hands",
+      "kind": "hard-negative",
+      "expected": false,
+      "found": false,
+      "predicted": [],
+      "checker": "quality",
+      "checks": 2,
+      "raw_affirmatives": 0,
+      "seconds": 5.078792799991788
+    },
+    {
+      "id": "person02_running_d1",
+      "family": "KTH",
+      "action": "running",
+      "query": "a person running",
+      "kind": "canonical",
+      "expected": true,
+      "found": true,
+      "predicted": [
+        [
+          0.0,
+          1.8
+        ]
+      ],
+      "checker": "quality",
+      "checks": 1,
+      "raw_affirmatives": 1,
+      "seconds": 4.3608055000077
+    },
+    {
+      "id": "person02_running_d1",
+      "family": "KTH",
+      "action": "running",
+      "query": "someone moving on foot at a running pace",
+      "kind": "paraphrase",
+      "expected": true,
+      "found": false,
+      "predicted": [],
+      "checker": "quality",
+      "checks": 1,
+      "raw_affirmatives": 1,
+      "seconds": 4.188397199992323
+    },
+    {
+      "id": "person02_running_d1",
+      "family": "KTH",
+      "action": "running",
+      "query": "a person clapping their hands",
+      "kind": "hard-negative",
+      "expected": false,
+      "found": false,
+      "predicted": [],
+      "checker": "quality",
+      "checks": 1,
+      "raw_affirmatives": 0,
+      "seconds": 4.279030899982899
+    },
+    {
+      "id": "person02_jogging_d1",
+      "family": "KTH",
+      "action": "jogging",
+      "query": "a person jogging",
+      "kind": "canonical",
+      "expected": true,
+      "found": false,
+      "predicted": [],
+      "checker": "quality",
+      "checks": 2,
+      "raw_affirmatives": 1,
+      "seconds": 4.886577099998249
+    },
+    {
+      "id": "person02_jogging_d1",
+      "family": "KTH",
+      "action": "jogging",
+      "query": "someone running at an easy steady pace",
+      "kind": "paraphrase",
+      "expected": true,
+      "found": false,
+      "predicted": [],
+      "checker": "quality",
+      "checks": 2,
+      "raw_affirmatives": 0,
+      "seconds": 4.620004500000505
+    },
+    {
+      "id": "person02_jogging_d1",
+      "family": "KTH",
+      "action": "jogging",
+      "query": "a person clapping their hands",
+      "kind": "hard-negative",
+      "expected": false,
+      "found": false,
+      "predicted": [],
+      "checker": "quality",
+      "checks": 2,
+      "raw_affirmatives": 0,
+      "seconds": 4.9465780000027735
+    }
+  ],
+  "seconds": 268.9881461999903,
+  "peak_cuda_allocated_bytes": 4739890688,
+  "wording_correction": "One ambiguous gesture description replaced after visual review; excluded result retained separately."
+}

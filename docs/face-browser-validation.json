@@ -1,0 +1,22 @@
+{
+  "source_card_faces_button": true,
+  "faces_tab_selected": true,
+  "real_yunet_scan": true,
+  "visible_first_page": 12,
+  "gallery_playback": {
+    "currentTime": 49,
+    "error": null,
+    "ready": 4
+  },
+  "no_rendering_exceptions": true,
+  "layouts": [
+    {
+      "width": 768,
+      "horizontal_overflow": false
+    },
+    {
+      "width": 390,
+      "horizontal_overflow": false
+    }
+  ]
+}

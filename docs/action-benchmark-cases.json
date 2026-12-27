@@ -1,0 +1,4246 @@
+[
+  {
+    "id": "person11_boxing_d1",
+    "file": "videos/person11_boxing_d1_uncomp.avi",
+    "action": "boxing",
+    "person": "person11",
+    "scenario": "d1",
+    "split": "development",
+    "url": "https://www.csc.kth.se/cvap/actions/boxing.zip",
+    "archive_member": "person11_boxing_d1_uncomp.avi",
+    "sha256": "edaca51e2a063c09ad34613251cc719a814163095cff4b0a95479b1d8e4bbf08",
+    "source_frames": [
+      [
+        1,
+        74
+      ],
+      [
+        75,
+        141
+      ],
+      [
+        142,
+        273
+      ],
+      [
+        274,
+        351
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 14.04,
+    "inspect_start": 0.0,
+    "inspect_end": 2.96,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person boxing",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person clapping their hands",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person11_boxing_d4",
+    "file": "videos/person11_boxing_d4_uncomp.avi",
+    "action": "boxing",
+    "person": "person11",
+    "scenario": "d4",
+    "split": "development",
+    "url": "https://www.csc.kth.se/cvap/actions/boxing.zip",
+    "archive_member": "person11_boxing_d4_uncomp.avi",
+    "sha256": "718a1cea62a1467154847028b4688ef3050321cffee295775dedeed694c61c8c",
+    "source_frames": [
+      [
+        1,
+        106
+      ],
+      [
+        107,
+        194
+      ],
+      [
+        195,
+        250
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 10.0,
+    "inspect_start": 0.0,
+    "inspect_end": 4.24,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person boxing",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person clapping their hands",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person12_boxing_d1",
+    "file": "videos/person12_boxing_d1_uncomp.avi",
+    "action": "boxing",
+    "person": "person12",
+    "scenario": "d1",
+    "split": "development",
+    "url": "https://www.csc.kth.se/cvap/actions/boxing.zip",
+    "archive_member": "person12_boxing_d1_uncomp.avi",
+    "sha256": "bd56161b366f143491cbe992eb86a8b54d35ea5b815ef3eb79027c03db2deef1",
+    "source_frames": [
+      [
+        1,
+        137
+      ],
+      [
+        138,
+        242
+      ],
+      [
+        243,
+        380
+      ],
+      [
+        381,
+        590
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 23.6,
+    "inspect_start": 0.0,
+    "inspect_end": 5.48,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person boxing",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person clapping their hands",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person12_boxing_d4",
+    "file": "videos/person12_boxing_d4_uncomp.avi",
+    "action": "boxing",
+    "person": "person12",
+    "scenario": "d4",
+    "split": "development",
+    "url": "https://www.csc.kth.se/cvap/actions/boxing.zip",
+    "archive_member": "person12_boxing_d4_uncomp.avi",
+    "sha256": "ad4623c62522032b1fcf3e00816424b6e88a2d0f1dbb5d7f10cb051cdff0e2c2",
+    "source_frames": [
+      [
+        1,
+        100
+      ],
+      [
+        136,
+        255
+      ],
+      [
+        256,
+        408
+      ],
+      [
+        409,
+        519
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 20.76,
+    "inspect_start": 0.0,
+    "inspect_end": 4.0,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person boxing",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person clapping their hands",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person02_boxing_d1",
+    "file": "videos/person02_boxing_d1_uncomp.avi",
+    "action": "boxing",
+    "person": "person02",
+    "scenario": "d1",
+    "split": "held-out",
+    "url": "https://www.csc.kth.se/cvap/actions/boxing.zip",
+    "archive_member": "person02_boxing_d1_uncomp.avi",
+    "sha256": "e8512309bb2a21295157d5de11a4ee371204e6e88f24678b8b9b1744b2500be7",
+    "source_frames": [
+      [
+        1,
+        105
+      ],
+      [
+        106,
+        228
+      ],
+      [
+        229,
+        314
+      ],
+      [
+        315,
+        428
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 17.12,
+    "inspect_start": 0.0,
+    "inspect_end": 4.2,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person boxing",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person clapping their hands",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person02_boxing_d4",
+    "file": "videos/person02_boxing_d4_uncomp.avi",
+    "action": "boxing",
+    "person": "person02",
+    "scenario": "d4",
+    "split": "held-out",
+    "url": "https://www.csc.kth.se/cvap/actions/boxing.zip",
+    "archive_member": "person02_boxing_d4_uncomp.avi",
+    "sha256": "56c9cede4880eb7af29c261e512885996753d4d935d0978f31c76e1ae2705ba3",
+    "source_frames": [
+      [
+        1,
+        126
+      ],
+      [
+        127,
+        270
+      ],
+      [
+        271,
+        392
+      ],
+      [
+        393,
+        522
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 20.88,
+    "inspect_start": 0.0,
+    "inspect_end": 5.04,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person boxing",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person clapping their hands",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person03_boxing_d1",
+    "file": "videos/person03_boxing_d1_uncomp.avi",
+    "action": "boxing",
+    "person": "person03",
+    "scenario": "d1",
+    "split": "held-out",
+    "url": "https://www.csc.kth.se/cvap/actions/boxing.zip",
+    "archive_member": "person03_boxing_d1_uncomp.avi",
+    "sha256": "8d9c44bb5c75d52ef4cf63a86d63629dd96b1ac9440f03c246a0fa16fc9edaa4",
+    "source_frames": [
+      [
+        1,
+        108
+      ],
+      [
+        109,
+        238
+      ],
+      [
+        239,
+        340
+      ],
+      [
+        341,
+        442
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 17.68,
+    "inspect_start": 0.0,
+    "inspect_end": 4.32,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person boxing",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person clapping their hands",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person03_boxing_d4",
+    "file": "videos/person03_boxing_d4_uncomp.avi",
+    "action": "boxing",
+    "person": "person03",
+    "scenario": "d4",
+    "split": "held-out",
+    "url": "https://www.csc.kth.se/cvap/actions/boxing.zip",
+    "archive_member": "person03_boxing_d4_uncomp.avi",
+    "sha256": "9c5dbe0f8e337ca775b7983e0c0441a2e00d43cfc0f07fd900eae89cfe10e62a",
+    "source_frames": [
+      [
+        1,
+        128
+      ],
+      [
+        129,
+        284
+      ],
+      [
+        285,
+        406
+      ],
+      [
+        407,
+        512
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 20.48,
+    "inspect_start": 0.0,
+    "inspect_end": 5.12,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person boxing",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person clapping their hands",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person11_handclapping_d1",
+    "file": "videos/person11_handclapping_d1_uncomp.avi",
+    "action": "handclapping",
+    "person": "person11",
+    "scenario": "d1",
+    "split": "development",
+    "url": "https://www.csc.kth.se/cvap/actions/handclapping.zip",
+    "archive_member": "person11_handclapping_d1_uncomp.avi",
+    "sha256": "fcf6008912688c48e12df3f5f58681e99be736ebc4f29e3a70024eb8c958fd18",
+    "source_frames": [
+      [
+        1,
+        80
+      ],
+      [
+        81,
+        168
+      ],
+      [
+        169,
+        225
+      ],
+      [
+        226,
+        320
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 12.8,
+    "inspect_start": 0.0,
+    "inspect_end": 3.2,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person clapping their hands",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person boxing",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person11_handclapping_d4",
+    "file": "videos/person11_handclapping_d4_uncomp.avi",
+    "action": "handclapping",
+    "person": "person11",
+    "scenario": "d4",
+    "split": "development",
+    "url": "https://www.csc.kth.se/cvap/actions/handclapping.zip",
+    "archive_member": "person11_handclapping_d4_uncomp.avi",
+    "sha256": "1a704c363633eb3586c74fe2fe30fd610d9722d616b92ac2c0a2b2503af580eb",
+    "source_frames": [
+      [
+        1,
+        85
+      ],
+      [
+        86,
+        155
+      ],
+      [
+        268,
+        334
+      ],
+      [
+        345,
+        401
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 16.04,
+    "inspect_start": 0.0,
+    "inspect_end": 3.4,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person clapping their hands",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person boxing",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person12_handclapping_d1",
+    "file": "videos/person12_handclapping_d1_uncomp.avi",
+    "action": "handclapping",
+    "person": "person12",
+    "scenario": "d1",
+    "split": "development",
+    "url": "https://www.csc.kth.se/cvap/actions/handclapping.zip",
+    "archive_member": "person12_handclapping_d1_uncomp.avi",
+    "sha256": "85642737dd92b7afc4719651a054f149a1fb6c2b063b1d1eb815d1f0566cbb2e",
+    "source_frames": [
+      [
+        1,
+        125
+      ],
+      [
+        126,
+        220
+      ],
+      [
+        221,
+        316
+      ],
+      [
+        317,
+        392
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 15.68,
+    "inspect_start": 0.0,
+    "inspect_end": 5.0,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person clapping their hands",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person boxing",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person12_handclapping_d4",
+    "file": "videos/person12_handclapping_d4_uncomp.avi",
+    "action": "handclapping",
+    "person": "person12",
+    "scenario": "d4",
+    "split": "development",
+    "url": "https://www.csc.kth.se/cvap/actions/handclapping.zip",
+    "archive_member": "person12_handclapping_d4_uncomp.avi",
+    "sha256": "e668fcab62194ed98b672f1ecc3c9aa7bf3d20cf3cce72c2aeccaeda358792a4",
+    "source_frames": [
+      [
+        1,
+        133
+      ],
+      [
+        134,
+        238
+      ],
+      [
+        237,
+        344
+      ],
+      [
+        345,
+        479
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 19.16,
+    "inspect_start": 0.0,
+    "inspect_end": 5.32,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person clapping their hands",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person boxing",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person02_handclapping_d1",
+    "file": "videos/person02_handclapping_d1_uncomp.avi",
+    "action": "handclapping",
+    "person": "person02",
+    "scenario": "d1",
+    "split": "held-out",
+    "url": "https://www.csc.kth.se/cvap/actions/handclapping.zip",
+    "archive_member": "person02_handclapping_d1_uncomp.avi",
+    "sha256": "a4c3fa088a6175695411e7a957e8365e0370faa73e63f02ddb2203da87afd0f4",
+    "source_frames": [
+      [
+        1,
+        102
+      ],
+      [
+        103,
+        216
+      ],
+      [
+        217,
+        308
+      ],
+      [
+        309,
+        398
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 15.92,
+    "inspect_start": 0.0,
+    "inspect_end": 4.08,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person clapping their hands",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person boxing",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person02_handclapping_d4",
+    "file": "videos/person02_handclapping_d4_uncomp.avi",
+    "action": "handclapping",
+    "person": "person02",
+    "scenario": "d4",
+    "split": "held-out",
+    "url": "https://www.csc.kth.se/cvap/actions/handclapping.zip",
+    "archive_member": "person02_handclapping_d4_uncomp.avi",
+    "sha256": "18b813b2f76b2dd376e9ecf2b2df4ba3da91a6dc18e7ffa3cb4d8c78cebca029",
+    "source_frames": [
+      [
+        1,
+        100
+      ],
+      [
+        101,
+        235
+      ],
+      [
+        236,
+        312
+      ],
+      [
+        313,
+        386
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 15.44,
+    "inspect_start": 0.0,
+    "inspect_end": 4.0,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person clapping their hands",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person boxing",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person03_handclapping_d1",
+    "file": "videos/person03_handclapping_d1_uncomp.avi",
+    "action": "handclapping",
+    "person": "person03",
+    "scenario": "d1",
+    "split": "held-out",
+    "url": "https://www.csc.kth.se/cvap/actions/handclapping.zip",
+    "archive_member": "person03_handclapping_d1_uncomp.avi",
+    "sha256": "3f5d6e9bc7ea9268710c4a51da4b44cfd9206d8167c0250d0ebe737ac97d1057",
+    "source_frames": [
+      [
+        1,
+        112
+      ],
+      [
+        113,
+        268
+      ],
+      [
+        269,
+        385
+      ],
+      [
+        386,
+        480
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 19.2,
+    "inspect_start": 0.0,
+    "inspect_end": 4.48,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person clapping their hands",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person boxing",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person03_handclapping_d4",
+    "file": "videos/person03_handclapping_d4_uncomp.avi",
+    "action": "handclapping",
+    "person": "person03",
+    "scenario": "d4",
+    "split": "held-out",
+    "url": "https://www.csc.kth.se/cvap/actions/handclapping.zip",
+    "archive_member": "person03_handclapping_d4_uncomp.avi",
+    "sha256": "8643bcf085860deed0d31c9e50393db152dbedd6b483ae78f1486a3b467fc49b",
+    "source_frames": [
+      [
+        1,
+        112
+      ],
+      [
+        113,
+        230
+      ],
+      [
+        231,
+        346
+      ],
+      [
+        347,
+        432
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 17.28,
+    "inspect_start": 0.0,
+    "inspect_end": 4.48,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person clapping their hands",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person boxing",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person11_handwaving_d1",
+    "file": "videos/person11_handwaving_d1_uncomp.avi",
+    "action": "handwaving",
+    "person": "person11",
+    "scenario": "d1",
+    "split": "development",
+    "url": "https://www.csc.kth.se/cvap/actions/handwaving.zip",
+    "archive_member": "person11_handwaving_d1_uncomp.avi",
+    "sha256": "98745983eb84867b584e209227df9c8f5a8375f5998f955cef26bfa2046c1857",
+    "source_frames": [
+      [
+        1,
+        148
+      ],
+      [
+        149,
+        268
+      ],
+      [
+        269,
+        350
+      ],
+      [
+        351,
+        475
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 19.0,
+    "inspect_start": 0.0,
+    "inspect_end": 5.92,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person waving their arms",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person clapping their hands",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person11_handwaving_d4",
+    "file": "videos/person11_handwaving_d4_uncomp.avi",
+    "action": "handwaving",
+    "person": "person11",
+    "scenario": "d4",
+    "split": "development",
+    "url": "https://www.csc.kth.se/cvap/actions/handwaving.zip",
+    "archive_member": "person11_handwaving_d4_uncomp.avi",
+    "sha256": "1ddf03b47ec54e2906b05b0f143ad283c374cca26bb825577bfae77525e8eb2d",
+    "source_frames": [
+      [
+        1,
+        122
+      ],
+      [
+        123,
+        223
+      ],
+      [
+        224,
+        358
+      ],
+      [
+        359,
+        456
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 18.24,
+    "inspect_start": 0.0,
+    "inspect_end": 4.88,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person waving their arms",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person clapping their hands",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person12_handwaving_d1",
+    "file": "videos/person12_handwaving_d1_uncomp.avi",
+    "action": "handwaving",
+    "person": "person12",
+    "scenario": "d1",
+    "split": "development",
+    "url": "https://www.csc.kth.se/cvap/actions/handwaving.zip",
+    "archive_member": "person12_handwaving_d1_uncomp.avi",
+    "sha256": "f431e42f427fa2e5aba6f6da1b87ec8e77d855ce0acc910e718e032256545c3d",
+    "source_frames": [
+      [
+        1,
+        168
+      ],
+      [
+        169,
+        285
+      ],
+      [
+        286,
+        518
+      ],
+      [
+        519,
+        672
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 26.88,
+    "inspect_start": 0.0,
+    "inspect_end": 6.72,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person waving their arms",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person clapping their hands",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person12_handwaving_d4",
+    "file": "videos/person12_handwaving_d4_uncomp.avi",
+    "action": "handwaving",
+    "person": "person12",
+    "scenario": "d4",
+    "split": "development",
+    "url": "https://www.csc.kth.se/cvap/actions/handwaving.zip",
+    "archive_member": "person12_handwaving_d4_uncomp.avi",
+    "sha256": "3f4660b85505c2ac015c92ce443dd71199a84a94b9a5afdc44031fb156f658ef",
+    "source_frames": [
+      [
+        1,
+        152
+      ],
+      [
+        153,
+        332
+      ],
+      [
+        333,
+        452
+      ],
+      [
+        453,
+        567
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 22.68,
+    "inspect_start": 0.0,
+    "inspect_end": 6.08,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person waving their arms",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person clapping their hands",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person02_handwaving_d1",
+    "file": "videos/person02_handwaving_d1_uncomp.avi",
+    "action": "handwaving",
+    "person": "person02",
+    "scenario": "d1",
+    "split": "held-out",
+    "url": "https://www.csc.kth.se/cvap/actions/handwaving.zip",
+    "archive_member": "person02_handwaving_d1_uncomp.avi",
+    "sha256": "13e0ee38be59976638c96818ecd7c782d070e76627f4881cf9199bbd6af1336d",
+    "source_frames": [
+      [
+        1,
+        115
+      ],
+      [
+        222,
+        298
+      ],
+      [
+        320,
+        432
+      ],
+      [
+        433,
+        550
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 22.0,
+    "inspect_start": 0.0,
+    "inspect_end": 4.6,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person waving their arms",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person clapping their hands",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person02_handwaving_d4",
+    "file": "videos/person02_handwaving_d4_uncomp.avi",
+    "action": "handwaving",
+    "person": "person02",
+    "scenario": "d4",
+    "split": "held-out",
+    "url": "https://www.csc.kth.se/cvap/actions/handwaving.zip",
+    "archive_member": "person02_handwaving_d4_uncomp.avi",
+    "sha256": "fbbf546ce983ff4412bc1b1491bdcd3753f6d12204b51c230238dd4fb0c7b135",
+    "source_frames": [
+      [
+        1,
+        104
+      ],
+      [
+        105,
+        204
+      ],
+      [
+        205,
+        290
+      ],
+      [
+        291,
+        390
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 15.6,
+    "inspect_start": 0.0,
+    "inspect_end": 4.16,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person waving their arms",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person clapping their hands",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person03_handwaving_d1",
+    "file": "videos/person03_handwaving_d1_uncomp.avi",
+    "action": "handwaving",
+    "person": "person03",
+    "scenario": "d1",
+    "split": "held-out",
+    "url": "https://www.csc.kth.se/cvap/actions/handwaving.zip",
+    "archive_member": "person03_handwaving_d1_uncomp.avi",
+    "sha256": "dac7f3ed8ba5044f381f47105a3a43943ecc17cea30f761bc60b8ad44890ae27",
+    "source_frames": [
+      [
+        1,
+        134
+      ],
+      [
+        135,
+        266
+      ],
+      [
+        267,
+        400
+      ],
+      [
+        401,
+        570
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 22.8,
+    "inspect_start": 0.0,
+    "inspect_end": 5.36,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person waving their arms",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person clapping their hands",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person03_handwaving_d4",
+    "file": "videos/person03_handwaving_d4_uncomp.avi",
+    "action": "handwaving",
+    "person": "person03",
+    "scenario": "d4",
+    "split": "held-out",
+    "url": "https://www.csc.kth.se/cvap/actions/handwaving.zip",
+    "archive_member": "person03_handwaving_d4_uncomp.avi",
+    "sha256": "55f7db86b6d33b4c47e1377a737e04b060b1c8a1b03212ab9176da55b4cc9513",
+    "source_frames": [
+      [
+        1,
+        128
+      ],
+      [
+        214,
+        340
+      ],
+      [
+        341,
+        465
+      ],
+      [
+        466,
+        585
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 23.4,
+    "inspect_start": 0.0,
+    "inspect_end": 5.12,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person waving their arms",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person clapping their hands",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person11_walking_d1",
+    "file": "videos/person11_walking_d1_uncomp.avi",
+    "action": "walking",
+    "person": "person11",
+    "scenario": "d1",
+    "split": "development",
+    "url": "https://www.csc.kth.se/cvap/actions/walking.zip",
+    "archive_member": "person11_walking_d1_uncomp.avi",
+    "sha256": "fc3f7504675275cd60798a66ffb312cc17b7dc36a350b5ffaf4d50a281d45da3",
+    "source_frames": [
+      [
+        1,
+        95
+      ],
+      [
+        145,
+        245
+      ],
+      [
+        370,
+        460
+      ],
+      [
+        525,
+        640
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 25.6,
+    "inspect_start": 0.0,
+    "inspect_end": 3.8,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person walking",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person boxing",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person11_walking_d4",
+    "file": "videos/person11_walking_d4_uncomp.avi",
+    "action": "walking",
+    "person": "person11",
+    "scenario": "d4",
+    "split": "development",
+    "url": "https://www.csc.kth.se/cvap/actions/walking.zip",
+    "archive_member": "person11_walking_d4_uncomp.avi",
+    "sha256": "a8bf33920bb6263381f39173e32a55eecff49f66932d325a2eeeb446649344a0",
+    "source_frames": [
+      [
+        1,
+        95
+      ],
+      [
+        140,
+        235
+      ],
+      [
+        300,
+        400
+      ],
+      [
+        432,
+        520
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 20.8,
+    "inspect_start": 0.0,
+    "inspect_end": 3.8,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person walking",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person boxing",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person12_walking_d1",
+    "file": "videos/person12_walking_d1_uncomp.avi",
+    "action": "walking",
+    "person": "person12",
+    "scenario": "d1",
+    "split": "development",
+    "url": "https://www.csc.kth.se/cvap/actions/walking.zip",
+    "archive_member": "person12_walking_d1_uncomp.avi",
+    "sha256": "3fb9a255804e9e35a755df9a26446429ddb5539ca7ce52a2aaf40249d1357909",
+    "source_frames": [
+      [
+        1,
+        80
+      ],
+      [
+        150,
+        250
+      ],
+      [
+        320,
+        405
+      ],
+      [
+        485,
+        570
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 22.8,
+    "inspect_start": 0.0,
+    "inspect_end": 3.2,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person walking",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person boxing",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person12_walking_d4",
+    "file": "videos/person12_walking_d4_uncomp.avi",
+    "action": "walking",
+    "person": "person12",
+    "scenario": "d4",
+    "split": "development",
+    "url": "https://www.csc.kth.se/cvap/actions/walking.zip",
+    "archive_member": "person12_walking_d4_uncomp.avi",
+    "sha256": "44b7d583f50d9811b10e52aef186b250c208268c1217ed5df66b10db7d49c3bf",
+    "source_frames": [
+      [
+        1,
+        125
+      ],
+      [
+        170,
+        300
+      ],
+      [
+        320,
+        440
+      ],
+      [
+        490,
+        640
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 25.6,
+    "inspect_start": 0.0,
+    "inspect_end": 5.0,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person walking",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person boxing",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person02_walking_d1",
+    "file": "videos/person02_walking_d1_uncomp.avi",
+    "action": "walking",
+    "person": "person02",
+    "scenario": "d1",
+    "split": "held-out",
+    "url": "https://www.csc.kth.se/cvap/actions/walking.zip",
+    "archive_member": "person02_walking_d1_uncomp.avi",
+    "sha256": "7b72486c2b424885a7d0839210023bc225c99c6a385fa63874d191ef60d853a7",
+    "source_frames": [
+      [
+        1,
+        72
+      ],
+      [
+        150,
+        228
+      ],
+      [
+        230,
+        295
+      ],
+      [
+        372,
+        450
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 18.0,
+    "inspect_start": 0.0,
+    "inspect_end": 2.88,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person walking",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person boxing",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person02_walking_d4",
+    "file": "videos/person02_walking_d4_uncomp.avi",
+    "action": "walking",
+    "person": "person02",
+    "scenario": "d4",
+    "split": "held-out",
+    "url": "https://www.csc.kth.se/cvap/actions/walking.zip",
+    "archive_member": "person02_walking_d4_uncomp.avi",
+    "sha256": "6524f8a698603398eefdf31c0a3e6f931dbe228e34591e20153452dc8fe67415",
+    "source_frames": [
+      [
+        1,
+        107
+      ],
+      [
+        120,
+        210
+      ],
+      [
+        236,
+        336
+      ],
+      [
+        362,
+        460
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 18.4,
+    "inspect_start": 0.0,
+    "inspect_end": 4.28,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person walking",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person boxing",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person03_walking_d1",
+    "file": "videos/person03_walking_d1_uncomp.avi",
+    "action": "walking",
+    "person": "person03",
+    "scenario": "d1",
+    "split": "held-out",
+    "url": "https://www.csc.kth.se/cvap/actions/walking.zip",
+    "archive_member": "person03_walking_d1_uncomp.avi",
+    "sha256": "e669033d24c5faf105dfa7af2aac9f12262519cc465e89246a81384661fd2f71",
+    "source_frames": [
+      [
+        1,
+        104
+      ],
+      [
+        228,
+        330
+      ],
+      [
+        425,
+        526
+      ],
+      [
+        550,
+        640
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 25.6,
+    "inspect_start": 0.0,
+    "inspect_end": 4.16,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person walking",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person boxing",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person03_walking_d4",
+    "file": "videos/person03_walking_d4_uncomp.avi",
+    "action": "walking",
+    "person": "person03",
+    "scenario": "d4",
+    "split": "held-out",
+    "url": "https://www.csc.kth.se/cvap/actions/walking.zip",
+    "archive_member": "person03_walking_d4_uncomp.avi",
+    "sha256": "560c26045bb815c9c3194b43bce614071940790a0d6246233a09d74a67d41df8",
+    "source_frames": [
+      [
+        1,
+        92
+      ],
+      [
+        118,
+        216
+      ],
+      [
+        232,
+        338
+      ],
+      [
+        338,
+        432
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 17.28,
+    "inspect_start": 0.0,
+    "inspect_end": 3.68,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person walking",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person boxing",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person11_jogging_d1",
+    "file": "videos/person11_jogging_d1_uncomp.avi",
+    "action": "jogging",
+    "person": "person11",
+    "scenario": "d1",
+    "split": "development",
+    "url": "https://www.csc.kth.se/cvap/actions/jogging.zip",
+    "archive_member": "person11_jogging_d1_uncomp.avi",
+    "sha256": "3cc677c143f6c3d004ec553b3745dea1b2342dc88b6506a00bb955d47f3627fc",
+    "source_frames": [
+      [
+        1,
+        60
+      ],
+      [
+        115,
+        175
+      ],
+      [
+        232,
+        288
+      ],
+      [
+        335,
+        400
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 16.0,
+    "inspect_start": 0.0,
+    "inspect_end": 2.4,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person jogging",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person clapping their hands",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person11_jogging_d4",
+    "file": "videos/person11_jogging_d4_uncomp.avi",
+    "action": "jogging",
+    "person": "person11",
+    "scenario": "d4",
+    "split": "development",
+    "url": "https://www.csc.kth.se/cvap/actions/jogging.zip",
+    "archive_member": "person11_jogging_d4_uncomp.avi",
+    "sha256": "134a4208b97ed207a0d18cbf83d038b92ae75060ec7fd69b6eff4481ecc9cf60",
+    "source_frames": [
+      [
+        1,
+        60
+      ],
+      [
+        98,
+        158
+      ],
+      [
+        215,
+        285
+      ],
+      [
+        326,
+        390
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 15.6,
+    "inspect_start": 0.0,
+    "inspect_end": 2.4,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person jogging",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person clapping their hands",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person12_jogging_d1",
+    "file": "videos/person12_jogging_d1_uncomp.avi",
+    "action": "jogging",
+    "person": "person12",
+    "scenario": "d1",
+    "split": "development",
+    "url": "https://www.csc.kth.se/cvap/actions/jogging.zip",
+    "archive_member": "person12_jogging_d1_uncomp.avi",
+    "sha256": "ceefc685112121522caf53d8de7a01dd35d748b9beb78321640ffc1ddfb6a9b5",
+    "source_frames": [
+      [
+        1,
+        80
+      ],
+      [
+        125,
+        175
+      ],
+      [
+        500,
+        550
+      ],
+      [
+        615,
+        660
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 26.4,
+    "inspect_start": 0.0,
+    "inspect_end": 3.2,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person jogging",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person clapping their hands",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person12_jogging_d4",
+    "file": "videos/person12_jogging_d4_uncomp.avi",
+    "action": "jogging",
+    "person": "person12",
+    "scenario": "d4",
+    "split": "development",
+    "url": "https://www.csc.kth.se/cvap/actions/jogging.zip",
+    "archive_member": "person12_jogging_d4_uncomp.avi",
+    "sha256": "8c3ffc500adee7aff421a18f0f1ec5246236228d72dbde882bc28265bb84d66b",
+    "source_frames": [
+      [
+        1,
+        80
+      ],
+      [
+        112,
+        180
+      ],
+      [
+        181,
+        260
+      ],
+      [
+        292,
+        359
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 14.36,
+    "inspect_start": 0.0,
+    "inspect_end": 3.2,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person jogging",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person clapping their hands",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person02_jogging_d1",
+    "file": "videos/person02_jogging_d1_uncomp.avi",
+    "action": "jogging",
+    "person": "person02",
+    "scenario": "d1",
+    "split": "held-out",
+    "url": "https://www.csc.kth.se/cvap/actions/jogging.zip",
+    "archive_member": "person02_jogging_d1_uncomp.avi",
+    "sha256": "a7c70601fa5889663acc0b854a27314d9db4c353e5d163b9a7b2a535b978c6d6",
+    "source_frames": [
+      [
+        1,
+        54
+      ],
+      [
+        112,
+        164
+      ],
+      [
+        185,
+        240
+      ],
+      [
+        294,
+        345
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 13.8,
+    "inspect_start": 0.0,
+    "inspect_end": 2.16,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person jogging",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person clapping their hands",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person02_jogging_d4",
+    "file": "videos/person02_jogging_d4_uncomp.avi",
+    "action": "jogging",
+    "person": "person02",
+    "scenario": "d4",
+    "split": "held-out",
+    "url": "https://www.csc.kth.se/cvap/actions/jogging.zip",
+    "archive_member": "person02_jogging_d4_uncomp.avi",
+    "sha256": "bc1b09358baf586b9987dfec014e2efa61c13c0979c5c797e973945051f78820",
+    "source_frames": [
+      [
+        1,
+        72
+      ],
+      [
+        82,
+        150
+      ],
+      [
+        175,
+        240
+      ],
+      [
+        258,
+        324
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 12.96,
+    "inspect_start": 0.0,
+    "inspect_end": 2.88,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person jogging",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person clapping their hands",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person03_jogging_d1",
+    "file": "videos/person03_jogging_d1_uncomp.avi",
+    "action": "jogging",
+    "person": "person03",
+    "scenario": "d1",
+    "split": "held-out",
+    "url": "https://www.csc.kth.se/cvap/actions/jogging.zip",
+    "archive_member": "person03_jogging_d1_uncomp.avi",
+    "sha256": "aaf378c08dce6ca46cf486b22351c5625acbbaac19fa758c75291b340c55e415",
+    "source_frames": [
+      [
+        1,
+        58
+      ],
+      [
+        122,
+        175
+      ],
+      [
+        300,
+        355
+      ],
+      [
+        435,
+        492
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 19.68,
+    "inspect_start": 0.0,
+    "inspect_end": 2.32,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person jogging",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person clapping their hands",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person03_jogging_d4",
+    "file": "videos/person03_jogging_d4_uncomp.avi",
+    "action": "jogging",
+    "person": "person03",
+    "scenario": "d4",
+    "split": "held-out",
+    "url": "https://www.csc.kth.se/cvap/actions/jogging.zip",
+    "archive_member": "person03_jogging_d4_uncomp.avi",
+    "sha256": "e0ea08670a199903214480886e0f8a06e2c2f3202774d1f75c6da0087c8d7a25",
+    "source_frames": [
+      [
+        1,
+        64
+      ],
+      [
+        114,
+        174
+      ],
+      [
+        192,
+        252
+      ],
+      [
+        300,
+        360
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 14.4,
+    "inspect_start": 0.0,
+    "inspect_end": 2.56,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person jogging",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person clapping their hands",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person11_running_d1",
+    "file": "videos/person11_running_d1_uncomp.avi",
+    "action": "running",
+    "person": "person11",
+    "scenario": "d1",
+    "split": "development",
+    "url": "https://www.csc.kth.se/cvap/actions/running.zip",
+    "archive_member": "person11_running_d1_uncomp.avi",
+    "sha256": "44ef82efe9eb7e523010a6eed28f6b0e9e631a9e1ee70d9fd501994006005057",
+    "source_frames": [
+      [
+        1,
+        35
+      ],
+      [
+        140,
+        180
+      ],
+      [
+        274,
+        310
+      ],
+      [
+        415,
+        450
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 18.0,
+    "inspect_start": 0.0,
+    "inspect_end": 1.4,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person running",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person waving their arms",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person11_running_d4",
+    "file": "videos/person11_running_d4_uncomp.avi",
+    "action": "running",
+    "person": "person11",
+    "scenario": "d4",
+    "split": "development",
+    "url": "https://www.csc.kth.se/cvap/actions/running.zip",
+    "archive_member": "person11_running_d4_uncomp.avi",
+    "sha256": "45cdb1861dafc543164e4cfcc9ec091485cdcf56f584d0aac7c689dc5c8283dd",
+    "source_frames": [
+      [
+        1,
+        45
+      ],
+      [
+        110,
+        155
+      ],
+      [
+        188,
+        245
+      ],
+      [
+        280,
+        320
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 12.8,
+    "inspect_start": 0.0,
+    "inspect_end": 1.8,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person running",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person waving their arms",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person12_running_d1",
+    "file": "videos/person12_running_d1_uncomp.avi",
+    "action": "running",
+    "person": "person12",
+    "scenario": "d1",
+    "split": "development",
+    "url": "https://www.csc.kth.se/cvap/actions/running.zip",
+    "archive_member": "person12_running_d1_uncomp.avi",
+    "sha256": "71baf5608d5015bdf4c6e4c5d426f83e3bf1c49e38aefe8cd210e3ae19d95d95",
+    "source_frames": [
+      [
+        1,
+        30
+      ],
+      [
+        75,
+        105
+      ],
+      [
+        160,
+        190
+      ],
+      [
+        245,
+        280
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 11.2,
+    "inspect_start": 0.0,
+    "inspect_end": 1.2,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person running",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person waving their arms",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person12_running_d4",
+    "file": "videos/person12_running_d4_uncomp.avi",
+    "action": "running",
+    "person": "person12",
+    "scenario": "d4",
+    "split": "development",
+    "url": "https://www.csc.kth.se/cvap/actions/running.zip",
+    "archive_member": "person12_running_d4_uncomp.avi",
+    "sha256": "d61ede818044998ce8dca10a2537d784e3367da070427df2debd3d5c0875c617",
+    "source_frames": [
+      [
+        1,
+        50
+      ],
+      [
+        90,
+        135
+      ],
+      [
+        155,
+        205
+      ],
+      [
+        250,
+        294
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 11.76,
+    "inspect_start": 0.0,
+    "inspect_end": 2.0,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person running",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person waving their arms",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person02_running_d1",
+    "file": "videos/person02_running_d1_uncomp.avi",
+    "action": "running",
+    "person": "person02",
+    "scenario": "d1",
+    "split": "held-out",
+    "url": "https://www.csc.kth.se/cvap/actions/running.zip",
+    "archive_member": "person02_running_d1_uncomp.avi",
+    "sha256": "76fd34e0906ecf8101f929e2d4a013c7d1d8dab106959dfa2cd33d7c47baa936",
+    "source_frames": [
+      [
+        1,
+        45
+      ],
+      [
+        94,
+        145
+      ],
+      [
+        160,
+        212
+      ],
+      [
+        265,
+        314
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 12.56,
+    "inspect_start": 0.0,
+    "inspect_end": 1.8,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person running",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person waving their arms",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person02_running_d4",
+    "file": "videos/person02_running_d4_uncomp.avi",
+    "action": "running",
+    "person": "person02",
+    "scenario": "d4",
+    "split": "held-out",
+    "url": "https://www.csc.kth.se/cvap/actions/running.zip",
+    "archive_member": "person02_running_d4_uncomp.avi",
+    "sha256": "cb65de1930161dc9f49505935d3a2c6194c5e38414da1151cdf78aca884f1c47",
+    "source_frames": [
+      [
+        1,
+        62
+      ],
+      [
+        74,
+        134
+      ],
+      [
+        168,
+        234
+      ],
+      [
+        246,
+        300
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 12.0,
+    "inspect_start": 0.0,
+    "inspect_end": 2.48,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person running",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person waving their arms",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person03_running_d1",
+    "file": "videos/person03_running_d1_uncomp.avi",
+    "action": "running",
+    "person": "person03",
+    "scenario": "d1",
+    "split": "held-out",
+    "url": "https://www.csc.kth.se/cvap/actions/running.zip",
+    "archive_member": "person03_running_d1_uncomp.avi",
+    "sha256": "bf01cbe22babfe5175577446bcc63568c55e1220d7fb39d9b4de742ee3490fa3",
+    "source_frames": [
+      [
+        1,
+        38
+      ],
+      [
+        104,
+        142
+      ],
+      [
+        222,
+        262
+      ],
+      [
+        336,
+        380
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 15.2,
+    "inspect_start": 0.0,
+    "inspect_end": 1.52,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person running",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person waving their arms",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person03_running_d4",
+    "file": "videos/person03_running_d4_uncomp.avi",
+    "action": "running",
+    "person": "person03",
+    "scenario": "d4",
+    "split": "held-out",
+    "url": "https://www.csc.kth.se/cvap/actions/running.zip",
+    "archive_member": "person03_running_d4_uncomp.avi",
+    "sha256": "f69a5854910a0f048ead90d32d1076c6b9c068be32b5621360ec7c52e369a91d",
+    "source_frames": [
+      [
+        1,
+        45
+      ],
+      [
+        78,
+        116
+      ],
+      [
+        135,
+        180
+      ],
+      [
+        214,
+        265
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 10.6,
+    "inspect_start": 0.0,
+    "inspect_end": 1.8,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person running",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person waving their arms",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person05_boxing_d1",
+    "file": "extra/videos/person05_boxing_d1_uncomp.avi",
+    "action": "boxing",
+    "person": "person05",
+    "scenario": "d1",
+    "split": "final-held-out",
+    "url": "https://www.csc.kth.se/cvap/actions/boxing.zip",
+    "archive_member": "person05_boxing_d1_uncomp.avi",
+    "sha256": "ab7c0c2cbebc145d66b4ac0afb383f9ef60e6ecc496799f970461fd2102b512e",
+    "source_frames": [
+      [
+        1,
+        136
+      ],
+      [
+        137,
+        237
+      ],
+      [
+        238,
+        372
+      ],
+      [
+        373,
+        438
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 17.52,
+    "inspect_start": 0.0,
+    "inspect_end": 5.44,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person boxing",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person clapping their hands",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person05_boxing_d4",
+    "file": "extra/videos/person05_boxing_d4_uncomp.avi",
+    "action": "boxing",
+    "person": "person05",
+    "scenario": "d4",
+    "split": "final-held-out",
+    "url": "https://www.csc.kth.se/cvap/actions/boxing.zip",
+    "archive_member": "person05_boxing_d4_uncomp.avi",
+    "sha256": "7f9db5bb99ae3fe35e15f1687eecabc03d2c4b3a73a3c1b58cbce9cd9d3f6986",
+    "source_frames": [
+      [
+        1,
+        126
+      ],
+      [
+        127,
+        232
+      ],
+      [
+        233,
+        338
+      ],
+      [
+        339,
+        450
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 18.0,
+    "inspect_start": 0.0,
+    "inspect_end": 5.04,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person boxing",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person clapping their hands",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person06_boxing_d1",
+    "file": "extra/videos/person06_boxing_d1_uncomp.avi",
+    "action": "boxing",
+    "person": "person06",
+    "scenario": "d1",
+    "split": "final-held-out",
+    "url": "https://www.csc.kth.se/cvap/actions/boxing.zip",
+    "archive_member": "person06_boxing_d1_uncomp.avi",
+    "sha256": "10fc56764a7f095cba0c4fabc23e83d43f114f619866d276bc28221481187dca",
+    "source_frames": [
+      [
+        1,
+        102
+      ],
+      [
+        103,
+        220
+      ],
+      [
+        221,
+        302
+      ],
+      [
+        303,
+        412
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 16.48,
+    "inspect_start": 0.0,
+    "inspect_end": 4.08,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person boxing",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person clapping their hands",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person06_boxing_d4",
+    "file": "extra/videos/person06_boxing_d4_uncomp.avi",
+    "action": "boxing",
+    "person": "person06",
+    "scenario": "d4",
+    "split": "final-held-out",
+    "url": "https://www.csc.kth.se/cvap/actions/boxing.zip",
+    "archive_member": "person06_boxing_d4_uncomp.avi",
+    "sha256": "70a2991fea87d71f2928857bcec8f495c7662e4c8af7a35a0f1fcccccba08c7f",
+    "source_frames": [
+      [
+        1,
+        96
+      ],
+      [
+        97,
+        195
+      ],
+      [
+        196,
+        288
+      ],
+      [
+        289,
+        392
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 15.68,
+    "inspect_start": 0.0,
+    "inspect_end": 3.84,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person boxing",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person clapping their hands",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person05_handclapping_d1",
+    "file": "extra/videos/person05_handclapping_d1_uncomp.avi",
+    "action": "handclapping",
+    "person": "person05",
+    "scenario": "d1",
+    "split": "final-held-out",
+    "url": "https://www.csc.kth.se/cvap/actions/handclapping.zip",
+    "archive_member": "person05_handclapping_d1_uncomp.avi",
+    "sha256": "2b41c5cd9e0ecbd35dd015d76489fe87e0cff781eefb4fc0c9f5d7978cf6e0c0",
+    "source_frames": [
+      [
+        1,
+        128
+      ],
+      [
+        129,
+        220
+      ],
+      [
+        221,
+        330
+      ],
+      [
+        331,
+        422
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 16.88,
+    "inspect_start": 0.0,
+    "inspect_end": 5.12,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person clapping their hands",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person boxing",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person05_handclapping_d4",
+    "file": "extra/videos/person05_handclapping_d4_uncomp.avi",
+    "action": "handclapping",
+    "person": "person05",
+    "scenario": "d4",
+    "split": "final-held-out",
+    "url": "https://www.csc.kth.se/cvap/actions/handclapping.zip",
+    "archive_member": "person05_handclapping_d4_uncomp.avi",
+    "sha256": "e1fc4f5a9fd8490859c9ccbd67bf798f0f63587d00773f018ffde415dea1c033",
+    "source_frames": [
+      [
+        1,
+        100
+      ],
+      [
+        101,
+        198
+      ],
+      [
+        199,
+        328
+      ],
+      [
+        329,
+        455
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 18.2,
+    "inspect_start": 0.0,
+    "inspect_end": 4.0,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person clapping their hands",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person boxing",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person06_handclapping_d1",
+    "file": "extra/videos/person06_handclapping_d1_uncomp.avi",
+    "action": "handclapping",
+    "person": "person06",
+    "scenario": "d1",
+    "split": "final-held-out",
+    "url": "https://www.csc.kth.se/cvap/actions/handclapping.zip",
+    "archive_member": "person06_handclapping_d1_uncomp.avi",
+    "sha256": "a2c471aac8cf1acecb64fc28af69ebde2f755741f2c991952cf732aedeb12d13",
+    "source_frames": [
+      [
+        1,
+        108
+      ],
+      [
+        109,
+        222
+      ],
+      [
+        223,
+        308
+      ],
+      [
+        309,
+        416
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 16.64,
+    "inspect_start": 0.0,
+    "inspect_end": 4.32,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person clapping their hands",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person boxing",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person06_handclapping_d4",
+    "file": "extra/videos/person06_handclapping_d4_uncomp.avi",
+    "action": "handclapping",
+    "person": "person06",
+    "scenario": "d4",
+    "split": "final-held-out",
+    "url": "https://www.csc.kth.se/cvap/actions/handclapping.zip",
+    "archive_member": "person06_handclapping_d4_uncomp.avi",
+    "sha256": "9b6cf7d3f6af67d46c40f4a3fe8fa6f4dfd40a3492970fa7ee2a69ff89712d3e",
+    "source_frames": [
+      [
+        1,
+        88
+      ],
+      [
+        89,
+        196
+      ],
+      [
+        197,
+        282
+      ],
+      [
+        283,
+        372
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 14.88,
+    "inspect_start": 0.0,
+    "inspect_end": 3.52,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person clapping their hands",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person boxing",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person05_handwaving_d1",
+    "file": "extra/videos/person05_handwaving_d1_uncomp.avi",
+    "action": "handwaving",
+    "person": "person05",
+    "scenario": "d1",
+    "split": "final-held-out",
+    "url": "https://www.csc.kth.se/cvap/actions/handwaving.zip",
+    "archive_member": "person05_handwaving_d1_uncomp.avi",
+    "sha256": "b681d2d64a457705799dc588a4a43374612a1ec6655d70f3bded8d2e16beacbf",
+    "source_frames": [
+      [
+        1,
+        140
+      ],
+      [
+        141,
+        246
+      ],
+      [
+        247,
+        352
+      ],
+      [
+        353,
+        460
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 18.4,
+    "inspect_start": 0.0,
+    "inspect_end": 5.6,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person waving their arms",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person clapping their hands",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person05_handwaving_d4",
+    "file": "extra/videos/person05_handwaving_d4_uncomp.avi",
+    "action": "handwaving",
+    "person": "person05",
+    "scenario": "d4",
+    "split": "final-held-out",
+    "url": "https://www.csc.kth.se/cvap/actions/handwaving.zip",
+    "archive_member": "person05_handwaving_d4_uncomp.avi",
+    "sha256": "6207e03cd49e85dc9b17b85aace978f6013d3622b97791d16bfb20b0bffa670e",
+    "source_frames": [
+      [
+        1,
+        138
+      ],
+      [
+        139,
+        236
+      ],
+      [
+        237,
+        332
+      ],
+      [
+        333,
+        432
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 17.28,
+    "inspect_start": 0.0,
+    "inspect_end": 5.52,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person waving their arms",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person clapping their hands",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person06_handwaving_d1",
+    "file": "extra/videos/person06_handwaving_d1_uncomp.avi",
+    "action": "handwaving",
+    "person": "person06",
+    "scenario": "d1",
+    "split": "final-held-out",
+    "url": "https://www.csc.kth.se/cvap/actions/handwaving.zip",
+    "archive_member": "person06_handwaving_d1_uncomp.avi",
+    "sha256": "c523d7332926b2d9f46383deb5dcded7f4bd3e42ca640748a8fa0c4d50e8423d",
+    "source_frames": [
+      [
+        1,
+        110
+      ],
+      [
+        111,
+        264
+      ],
+      [
+        265,
+        382
+      ],
+      [
+        383,
+        460
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 18.4,
+    "inspect_start": 0.0,
+    "inspect_end": 4.4,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person waving their arms",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person clapping their hands",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person06_handwaving_d4",
+    "file": "extra/videos/person06_handwaving_d4_uncomp.avi",
+    "action": "handwaving",
+    "person": "person06",
+    "scenario": "d4",
+    "split": "final-held-out",
+    "url": "https://www.csc.kth.se/cvap/actions/handwaving.zip",
+    "archive_member": "person06_handwaving_d4_uncomp.avi",
+    "sha256": "3a2d905ae21aa78f2f375cb7cc2ef1253d4cacc4007bd66f327c3d3e10c53b2b",
+    "source_frames": [
+      [
+        1,
+        112
+      ],
+      [
+        113,
+        256
+      ],
+      [
+        257,
+        359
+      ],
+      [
+        360,
+        430
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 17.2,
+    "inspect_start": 0.0,
+    "inspect_end": 4.48,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person waving their arms",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person clapping their hands",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person05_walking_d1",
+    "file": "extra/videos/person05_walking_d1_uncomp.avi",
+    "action": "walking",
+    "person": "person05",
+    "scenario": "d1",
+    "split": "final-held-out",
+    "url": "https://www.csc.kth.se/cvap/actions/walking.zip",
+    "archive_member": "person05_walking_d1_uncomp.avi",
+    "sha256": "ec21190d6d3d962375a93f7638922dd513ed961b368d805e00d253c917c4ebe0",
+    "source_frames": [
+      [
+        1,
+        75
+      ],
+      [
+        140,
+        215
+      ],
+      [
+        312,
+        382
+      ],
+      [
+        452,
+        535
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 21.4,
+    "inspect_start": 0.0,
+    "inspect_end": 3.0,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person walking",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person boxing",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person05_walking_d4",
+    "file": "extra/videos/person05_walking_d4_uncomp.avi",
+    "action": "walking",
+    "person": "person05",
+    "scenario": "d4",
+    "split": "final-held-out",
+    "url": "https://www.csc.kth.se/cvap/actions/walking.zip",
+    "archive_member": "person05_walking_d4_uncomp.avi",
+    "sha256": "6b5e0c405bdb7bec333e61b1e42ab543eeb23857d6458b0b3002df6d093923fe",
+    "source_frames": [
+      [
+        1,
+        102
+      ],
+      [
+        142,
+        240
+      ],
+      [
+        252,
+        348
+      ],
+      [
+        408,
+        515
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 20.6,
+    "inspect_start": 0.0,
+    "inspect_end": 4.08,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person walking",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person boxing",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person06_walking_d1",
+    "file": "extra/videos/person06_walking_d1_uncomp.avi",
+    "action": "walking",
+    "person": "person06",
+    "scenario": "d1",
+    "split": "final-held-out",
+    "url": "https://www.csc.kth.se/cvap/actions/walking.zip",
+    "archive_member": "person06_walking_d1_uncomp.avi",
+    "sha256": "09e4c586f6e3c2052debc4858a2794e69242374d54a3c6fa9dda8ce36b91963a",
+    "source_frames": [
+      [
+        1,
+        72
+      ],
+      [
+        126,
+        192
+      ],
+      [
+        240,
+        308
+      ],
+      [
+        350,
+        420
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 16.8,
+    "inspect_start": 0.0,
+    "inspect_end": 2.88,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person walking",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person boxing",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person06_walking_d4",
+    "file": "extra/videos/person06_walking_d4_uncomp.avi",
+    "action": "walking",
+    "person": "person06",
+    "scenario": "d4",
+    "split": "final-held-out",
+    "url": "https://www.csc.kth.se/cvap/actions/walking.zip",
+    "archive_member": "person06_walking_d4_uncomp.avi",
+    "sha256": "c034f0d7bf79a72e89aedf4bf3eb73d45cf90562d8658de811a4de4757434872",
+    "source_frames": [
+      [
+        1,
+        100
+      ],
+      [
+        132,
+        230
+      ],
+      [
+        240,
+        332
+      ],
+      [
+        382,
+        478
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 19.12,
+    "inspect_start": 0.0,
+    "inspect_end": 4.0,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person walking",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person boxing",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person05_jogging_d1",
+    "file": "extra/videos/person05_jogging_d1_uncomp.avi",
+    "action": "jogging",
+    "person": "person05",
+    "scenario": "d1",
+    "split": "final-held-out",
+    "url": "https://www.csc.kth.se/cvap/actions/jogging.zip",
+    "archive_member": "person05_jogging_d1_uncomp.avi",
+    "sha256": "cb2a2478289889fd427eb0004d7def8c688dfce54ce2fe72422b6cf9d423e688",
+    "source_frames": [
+      [
+        1,
+        45
+      ],
+      [
+        110,
+        156
+      ],
+      [
+        212,
+        260
+      ],
+      [
+        330,
+        378
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 15.12,
+    "inspect_start": 0.0,
+    "inspect_end": 1.8,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person jogging",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person clapping their hands",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person05_jogging_d4",
+    "file": "extra/videos/person05_jogging_d4_uncomp.avi",
+    "action": "jogging",
+    "person": "person05",
+    "scenario": "d4",
+    "split": "final-held-out",
+    "url": "https://www.csc.kth.se/cvap/actions/jogging.zip",
+    "archive_member": "person05_jogging_d4_uncomp.avi",
+    "sha256": "28053be8c4808acf4fd3fcd4f7a9f6eb36f43077f8cb6e001f64b737b076afea",
+    "source_frames": [
+      [
+        1,
+        64
+      ],
+      [
+        106,
+        170
+      ],
+      [
+        180,
+        240
+      ],
+      [
+        300,
+        365
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 14.6,
+    "inspect_start": 0.0,
+    "inspect_end": 2.56,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person jogging",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person clapping their hands",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person06_jogging_d1",
+    "file": "extra/videos/person06_jogging_d1_uncomp.avi",
+    "action": "jogging",
+    "person": "person06",
+    "scenario": "d1",
+    "split": "final-held-out",
+    "url": "https://www.csc.kth.se/cvap/actions/jogging.zip",
+    "archive_member": "person06_jogging_d1_uncomp.avi",
+    "sha256": "50e78fec140cc3f2897a6362b9a464519bb865f7472340773de12f58b683e390",
+    "source_frames": [
+      [
+        1,
+        50
+      ],
+      [
+        78,
+        128
+      ],
+      [
+        186,
+        242
+      ],
+      [
+        243,
+        305
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 12.2,
+    "inspect_start": 0.0,
+    "inspect_end": 2.0,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person jogging",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person clapping their hands",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person06_jogging_d4",
+    "file": "extra/videos/person06_jogging_d4_uncomp.avi",
+    "action": "jogging",
+    "person": "person06",
+    "scenario": "d4",
+    "split": "final-held-out",
+    "url": "https://www.csc.kth.se/cvap/actions/jogging.zip",
+    "archive_member": "person06_jogging_d4_uncomp.avi",
+    "sha256": "234c28b80cfd9fb6433f87a864138ae8581f019ebefd590045a93eb156223205",
+    "source_frames": [
+      [
+        1,
+        75
+      ],
+      [
+        102,
+        168
+      ],
+      [
+        176,
+        238
+      ],
+      [
+        272,
+        340
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 13.6,
+    "inspect_start": 0.0,
+    "inspect_end": 3.0,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person jogging",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person clapping their hands",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person05_running_d1",
+    "file": "extra/videos/person05_running_d1_uncomp.avi",
+    "action": "running",
+    "person": "person05",
+    "scenario": "d1",
+    "split": "final-held-out",
+    "url": "https://www.csc.kth.se/cvap/actions/running.zip",
+    "archive_member": "person05_running_d1_uncomp.avi",
+    "sha256": "5839aa214cf2b007a2d4946cacbe13d98f8241ddf834e151aeaa50c9ed8dac6f",
+    "source_frames": [
+      [
+        1,
+        36
+      ],
+      [
+        80,
+        118
+      ],
+      [
+        170,
+        202
+      ],
+      [
+        252,
+        285
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 11.4,
+    "inspect_start": 0.0,
+    "inspect_end": 1.44,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person running",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person waving their arms",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person05_running_d4",
+    "file": "extra/videos/person05_running_d4_uncomp.avi",
+    "action": "running",
+    "person": "person05",
+    "scenario": "d4",
+    "split": "final-held-out",
+    "url": "https://www.csc.kth.se/cvap/actions/running.zip",
+    "archive_member": "person05_running_d4_uncomp.avi",
+    "sha256": "85b2deb9149e3d038ca5e570722a1d1d7c24e7a69217ff169d4492448ebc94df",
+    "source_frames": [
+      [
+        1,
+        52
+      ],
+      [
+        98,
+        145
+      ],
+      [
+        155,
+        202
+      ],
+      [
+        260,
+        312
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 12.48,
+    "inspect_start": 0.0,
+    "inspect_end": 2.08,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person running",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person waving their arms",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person06_running_d1",
+    "file": "extra/videos/person06_running_d1_uncomp.avi",
+    "action": "running",
+    "person": "person06",
+    "scenario": "d1",
+    "split": "final-held-out",
+    "url": "https://www.csc.kth.se/cvap/actions/running.zip",
+    "archive_member": "person06_running_d1_uncomp.avi",
+    "sha256": "046f917eb843335fb97f4ef550c24cc42952174f741ddcef7fd79eeffc5b8c23",
+    "source_frames": [
+      [
+        1,
+        35
+      ],
+      [
+        75,
+        115
+      ],
+      [
+        164,
+        205
+      ],
+      [
+        242,
+        285
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 11.4,
+    "inspect_start": 0.0,
+    "inspect_end": 1.4,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person running",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person waving their arms",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  },
+  {
+    "id": "person06_running_d4",
+    "file": "extra/videos/person06_running_d4_uncomp.avi",
+    "action": "running",
+    "person": "person06",
+    "scenario": "d4",
+    "split": "final-held-out",
+    "url": "https://www.csc.kth.se/cvap/actions/running.zip",
+    "archive_member": "person06_running_d4_uncomp.avi",
+    "sha256": "b4a90c7d5ad60f268593bea60112f49ae322a7fd5117f147720dc10980291b6c",
+    "source_frames": [
+      [
+        1,
+        48
+      ],
+      [
+        72,
+        118
+      ],
+      [
+        310,
+        360
+      ],
+      [
+        392,
+        442
+      ]
+    ],
+    "published_fps": 25,
+    "source_page": "https://www.csc.kth.se/cvap/actions/",
+    "usage": "KTH dataset: non-commercial research; do not include downloaded media in the source bundle.",
+    "fps": 25.0,
+    "duration": 17.68,
+    "inspect_start": 0.0,
+    "inspect_end": 1.92,
+    "inspection_note": "Eight full-frame samples reviewed across first published action subsequence; action category visually consistent. Boundary times come from published KTH frame spans, not frame-by-frame human onset labels.",
+    "queries": [
+      {
+        "text": "a person running",
+        "expected": true,
+        "type": "present"
+      },
+      {
+        "text": "a person waving their arms",
+        "expected": false,
+        "type": "different-action"
+      },
+      {
+        "text": "a person dropping plates",
+        "expected": false,
+        "type": "absent-object"
+      },
+      {
+        "text": "a person slapping another person in the face",
+        "expected": false,
+        "type": "absent-interaction"
+      }
+    ]
+  }
+]

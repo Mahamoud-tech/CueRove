@@ -1,0 +1,12 @@
+{
+  "query": "crying",
+  "model": "google/videoprism-lvt-base-f16r288",
+  "primary_description_preserved": true,
+  "ending_first": true,
+  "first_range": [
+    127.0,
+    128.95833333333334
+  ],
+  "checker_loaded": false,
+  "no_rendering_exceptions": true
+}

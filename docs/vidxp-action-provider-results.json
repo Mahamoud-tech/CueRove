@@ -1,0 +1,2927 @@
+{
+  "scope": "24 queries across 12 already-used labelled excerpts; exact source top-1/top-3 using maximum window similarity. Not an independent held-out product benchmark.",
+  "competitor_commit": "3acd301a75dd5e17da4c8b1fd83a945a6f78f649",
+  "competitor_execution": "Unmodified native action sampling, indexing and query functions; in-memory index adapter and shared already-installed checkpoint/runtime. Not the complete desktop product or its other modalities.",
+  "shared_model": "google/videoprism-lvt-base-f16r288",
+  "shared_revision": "fb6de9f0eb7bc285be86bdca1cf7daa3e3ef51ff",
+  "device": "cuda",
+  "new_model_download_bytes": 0,
+  "source_samples": [
+    {
+      "id": "set2-3_11_0",
+      "action": "handshake",
+      "original_sha256": "8d43b99f12af9f5def1cd652b18488f1c882f63ce095b5c40960c36867e6bb2f",
+      "start": 0.0,
+      "end": 4.233333333333333
+    },
+    {
+      "id": "set2-5_11_1",
+      "action": "hug",
+      "original_sha256": "2e95d1c000bc5579b030bafe582c882198a04949d5e91f607d6db9f0e6550249",
+      "start": 0.0,
+      "end": 4.433333333333334
+    },
+    {
+      "id": "set2-1_11_2",
+      "action": "kick",
+      "original_sha256": "8c1071b25a4fb336b34be6fae82cae5fc30bcc6c1d5eec5edf97e952b7c88f82",
+      "start": 0.0,
+      "end": 3.1666666666666665
+    },
+    {
+      "id": "set2-4_11_3",
+      "action": "point",
+      "original_sha256": "0288f5e53a56e5e1286c1480e13ebba214325ed890436b76cfdf53ab353a733c",
+      "start": 0.0,
+      "end": 3.6
+    },
+    {
+      "id": "set2-0_11_4",
+      "action": "punch",
+      "original_sha256": "1abcfafeaaa72a38b1e3e8c7ba234d26c546536e0e323b1575f0162b7f13b57a",
+      "start": 0.0,
+      "end": 3.2666666666666666
+    },
+    {
+      "id": "set2-2_11_5",
+      "action": "push",
+      "original_sha256": "585602304ffa2c2401ecd996fb48b6132f7214e76383d8807b22914e94a392f6",
+      "start": 0.0,
+      "end": 2.8666666666666667
+    },
+    {
+      "id": "person02_boxing_d1",
+      "action": "boxing",
+      "original_sha256": "e8512309bb2a21295157d5de11a4ee371204e6e88f24678b8b9b1744b2500be7",
+      "start": 0.0,
+      "end": 4.2
+    },
+    {
+      "id": "person02_handclapping_d1",
+      "action": "handclapping",
+      "original_sha256": "a4c3fa088a6175695411e7a957e8365e0370faa73e63f02ddb2203da87afd0f4",
+      "start": 0.0,
+      "end": 4.08
+    },
+    {
+      "id": "person02_handwaving_d1",
+      "action": "handwaving",
+      "original_sha256": "13e0ee38be59976638c96818ecd7c782d070e76627f4881cf9199bbd6af1336d",
+      "start": 0.0,
+      "end": 4.6
+    },
+    {
+      "id": "person02_walking_d1",
+      "action": "walking",
+      "original_sha256": "7b72486c2b424885a7d0839210023bc225c99c6a385fa63874d191ef60d853a7",
+      "start": 0.0,
+      "end": 2.88
+    },
+    {
+      "id": "person02_running_d1",
+      "action": "running",
+      "original_sha256": "76fd34e0906ecf8101f929e2d4a013c7d1d8dab106959dfa2cd33d7c47baa936",
+      "start": 0.0,
+      "end": 1.8
+    },
+    {
+      "id": "person02_jogging_d1",
+      "action": "jogging",
+      "original_sha256": "a7c70601fa5889663acc0b854a27314d9db4c353e5d163b9a7b2a535b978c6d6",
+      "start": 0.0,
+      "end": 2.16
+    }
+  ],
+  "summary": {
+    "CueSeek": {
+      "top1": 19,
+      "top3": 23,
+      "queries": 24,
+      "indexing_seconds": 14.560342099990521,
+      "windows": 36
+    },
+    "VidXP action provider": {
+      "top1": 17,
+      "top3": 24,
+      "queries": 24,
+      "indexing_seconds": 4.579499899995426,
+      "windows": 12
+    }
+  },
+  "limitations": [
+    "Development regression excerpts were previously examined; these are not new independent test data.",
+    "No natural-video absence detection, crying/slap accuracy, speech/sound/face parity or UI comparison measured.",
+    "Unequal temporal windows are each implementation defaults; shared GPU/runtime and fixed run order prevent general speed claims.",
+    "Current declared VidXP extra dependency versions were not fully installed; execution used compatible existing ML libraries."
+  ],
+  "rows": [
+    {
+      "action": "handshake",
+      "query": "a person shaking hands with another person",
+      "kind": "canonical",
+      "providers": {
+        "CueSeek": {
+          "top1": "handshake",
+          "correct_top1": true,
+          "correct_top3": true,
+          "ranking": [
+            {
+              "action": "handshake",
+              "score": 0.13329210877418518
+            },
+            {
+              "action": "hug",
+              "score": 0.12107086181640625
+            },
+            {
+              "action": "punch",
+              "score": 0.10681255906820297
+            },
+            {
+              "action": "push",
+              "score": 0.10350029915571213
+            },
+            {
+              "action": "kick",
+              "score": 0.10175465792417526
+            },
+            {
+              "action": "point",
+              "score": 0.0880967304110527
+            },
+            {
+              "action": "boxing",
+              "score": 0.08752293884754181
+            },
+            {
+              "action": "walking",
+              "score": 0.08220019936561584
+            },
+            {
+              "action": "jogging",
+              "score": 0.07902324199676514
+            },
+            {
+              "action": "running",
+              "score": 0.07777868211269379
+            },
+            {
+              "action": "handclapping",
+              "score": 0.07056410610675812
+            },
+            {
+              "action": "handwaving",
+              "score": 0.06270140409469604
+            }
+          ]
+        },
+        "VidXP action provider": {
+          "top1": "handshake",
+          "correct_top1": true,
+          "correct_top3": true,
+          "ranking": [
+            {
+              "action": "handshake",
+              "score": 0.13207761943340302
+            },
+            {
+              "action": "hug",
+              "score": 0.11466081440448761
+            },
+            {
+              "action": "push",
+              "score": 0.11105164885520935
+            },
+            {
+              "action": "punch",
+              "score": 0.10795912146568298
+            },
+            {
+              "action": "kick",
+              "score": 0.10454347729682922
+            },
+            {
+              "action": "walking",
+              "score": 0.09240652620792389
+            },
+            {
+              "action": "running",
+              "score": 0.0909188836812973
+            },
+            {
+              "action": "point",
+              "score": 0.08951227366924286
+            },
+            {
+              "action": "boxing",
+              "score": 0.08622199296951294
+            },
+            {
+              "action": "jogging",
+              "score": 0.07775752246379852
+            },
+            {
+              "action": "handclapping",
+              "score": 0.07610440254211426
+            },
+            {
+              "action": "handwaving",
+              "score": 0.06888407468795776
+            }
+          ]
+        }
+      }
+    },
+    {
+      "action": "handshake",
+      "query": "two people greeting each other with a handshake",
+      "kind": "paraphrase",
+      "providers": {
+        "CueSeek": {
+          "top1": "handshake",
+          "correct_top1": true,
+          "correct_top3": true,
+          "ranking": [
+            {
+              "action": "handshake",
+              "score": 0.14011040329933167
+            },
+            {
+              "action": "hug",
+              "score": 0.13431403040885925
+            },
+            {
+              "action": "punch",
+              "score": 0.11114953458309174
+            },
+            {
+              "action": "push",
+              "score": 0.10781694948673248
+            },
+            {
+              "action": "kick",
+              "score": 0.10239569842815399
+            },
+            {
+              "action": "point",
+              "score": 0.0889463797211647
+            },
+            {
+              "action": "boxing",
+              "score": 0.08788730204105377
+            },
+            {
+              "action": "walking",
+              "score": 0.08004411309957504
+            },
+            {
+              "action": "jogging",
+              "score": 0.07859591394662857
+            },
+            {
+              "action": "running",
+              "score": 0.07531054317951202
+            },
+            {
+              "action": "handclapping",
+              "score": 0.07048535346984863
+            },
+            {
+              "action": "handwaving",
+              "score": 0.06739749014377594
+            }
+          ]
+        },
+        "VidXP action provider": {
+          "top1": "handshake",
+          "correct_top1": true,
+          "correct_top3": true,
+          "ranking": [
+            {
+              "action": "handshake",
+              "score": 0.13502620160579681
+            },
+            {
+              "action": "hug",
+              "score": 0.1287054419517517
+            },
+            {
+              "action": "push",
+              "score": 0.11416996270418167
+            },
+            {
+              "action": "punch",
+              "score": 0.11077451705932617
+            },
+            {
+              "action": "kick",
+              "score": 0.10838315635919571
+            },
+            {
+              "action": "running",
+              "score": 0.09166724979877472
+            },
+            {
+              "action": "walking",
+              "score": 0.09055100381374359
+            },
+            {
+              "action": "boxing",
+              "score": 0.08975690603256226
+            },
+            {
+              "action": "point",
+              "score": 0.08774109929800034
+            },
+            {
+              "action": "jogging",
+              "score": 0.07681100815534592
+            },
+            {
+              "action": "handclapping",
+              "score": 0.0763252004981041
+            },
+            {
+              "action": "handwaving",
+              "score": 0.07507313787937164
+            }
+          ]
+        }
+      }
+    },
+    {
+      "action": "hug",
+      "query": "a person hugging another person",
+      "kind": "canonical",
+      "providers": {
+        "CueSeek": {
+          "top1": "hug",
+          "correct_top1": true,
+          "correct_top3": true,
+          "ranking": [
+            {
+              "action": "hug",
+              "score": 0.13589608669281006
+            },
+            {
+              "action": "punch",
+              "score": 0.10500447452068329
+            },
+            {
+              "action": "handshake",
+              "score": 0.10391509532928467
+            },
+            {
+              "action": "push",
+              "score": 0.09781458228826523
+            },
+            {
+              "action": "kick",
+              "score": 0.09122052788734436
+            },
+            {
+              "action": "point",
+              "score": 0.08707249909639359
+            },
+            {
+              "action": "jogging",
+              "score": 0.08572957664728165
+            },
+            {
+              "action": "boxing",
+              "score": 0.08460968732833862
+            },
+            {
+              "action": "walking",
+              "score": 0.08215916156768799
+            },
+            {
+              "action": "running",
+              "score": 0.08207888156175613
+            },
+            {
+              "action": "handwaving",
+              "score": 0.08026999235153198
+            },
+            {
+              "action": "handclapping",
+              "score": 0.07132986187934875
+            }
+          ]
+        },
+        "VidXP action provider": {
+          "top1": "hug",
+          "correct_top1": true,
+          "correct_top3": true,
+          "ranking": [
+            {
+              "action": "hug",
+              "score": 0.12951236963272095
+            },
+            {
+              "action": "push",
+              "score": 0.10029222071170807
+            },
+            {
+              "action": "handshake",
+              "score": 0.09773552417755127
+            },
+            {
+              "action": "running",
+              "score": 0.09386955201625824
+            },
+            {
+              "action": "walking",
+              "score": 0.09251610934734344
+            },
+            {
+              "action": "punch",
+              "score": 0.09186787158250809
+            },
+            {
+              "action": "point",
+              "score": 0.09090673923492432
+            },
+            {
+              "action": "boxing",
+              "score": 0.08931504189968109
+            },
+            {
+              "action": "kick",
+              "score": 0.08858108520507812
+            },
+            {
+              "action": "jogging",
+              "score": 0.08626224100589752
+            },
+            {
+              "action": "handwaving",
+              "score": 0.08208577334880829
+            },
+            {
+              "action": "handclapping",
+              "score": 0.07534614205360413
+            }
+          ]
+        }
+      }
+    },
+    {
+      "action": "hug",
+      "query": "two people embracing each other",
+      "kind": "paraphrase",
+      "providers": {
+        "CueSeek": {
+          "top1": "hug",
+          "correct_top1": true,
+          "correct_top3": true,
+          "ranking": [
+            {
+              "action": "hug",
+              "score": 0.13930465281009674
+            },
+            {
+              "action": "handshake",
+              "score": 0.1041494831442833
+            },
+            {
+              "action": "punch",
+              "score": 0.10024870932102203
+            },
+            {
+              "action": "push",
+              "score": 0.09654697775840759
+            },
+            {
+              "action": "kick",
+              "score": 0.08915287256240845
+            },
+            {
+              "action": "point",
+              "score": 0.08061826974153519
+            },
+            {
+              "action": "jogging",
+              "score": 0.07981748878955841
+            },
+            {
+              "action": "boxing",
+              "score": 0.07620035856962204
+            },
+            {
+              "action": "running",
+              "score": 0.07559514045715332
+            },
+            {
+              "action": "walking",
+              "score": 0.07488877326250076
+            },
+            {
+              "action": "handwaving",
+              "score": 0.07264194637537003
+            },
+            {
+              "action": "handclapping",
+              "score": 0.06629232317209244
+            }
+          ]
+        },
+        "VidXP action provider": {
+          "top1": "hug",
+          "correct_top1": true,
+          "correct_top3": true,
+          "ranking": [
+            {
+              "action": "hug",
+              "score": 0.1280103623867035
+            },
+            {
+              "action": "push",
+              "score": 0.10113798081874847
+            },
+            {
+              "action": "handshake",
+              "score": 0.09493601322174072
+            },
+            {
+              "action": "running",
+              "score": 0.09357002377510071
+            },
+            {
+              "action": "kick",
+              "score": 0.08728104084730148
+            },
+            {
+              "action": "punch",
+              "score": 0.08709342032670975
+            },
+            {
+              "action": "walking",
+              "score": 0.08671323210000992
+            },
+            {
+              "action": "boxing",
+              "score": 0.08200483024120331
+            },
+            {
+              "action": "jogging",
+              "score": 0.08144597709178925
+            },
+            {
+              "action": "point",
+              "score": 0.08116815984249115
+            },
+            {
+              "action": "handwaving",
+              "score": 0.07654053717851639
+            },
+            {
+              "action": "handclapping",
+              "score": 0.07275378704071045
+            }
+          ]
+        }
+      }
+    },
+    {
+      "action": "kick",
+      "query": "a person kicking another person",
+      "kind": "canonical",
+      "providers": {
+        "CueSeek": {
+          "top1": "kick",
+          "correct_top1": true,
+          "correct_top3": true,
+          "ranking": [
+            {
+              "action": "kick",
+              "score": 0.14372658729553223
+            },
+            {
+              "action": "punch",
+              "score": 0.12705694139003754
+            },
+            {
+              "action": "push",
+              "score": 0.12013453245162964
+            },
+            {
+              "action": "hug",
+              "score": 0.1055682972073555
+            },
+            {
+              "action": "handshake",
+              "score": 0.10300789773464203
+            },
+            {
+              "action": "running",
+              "score": 0.10296603292226791
+            },
+            {
+              "action": "jogging",
+              "score": 0.1017640233039856
+            },
+            {
+              "action": "walking",
+              "score": 0.0979154109954834
+            },
+            {
+              "action": "point",
+              "score": 0.09726190567016602
+            },
+            {
+              "action": "boxing",
+              "score": 0.09532193839550018
+            },
+            {
+              "action": "handclapping",
+              "score": 0.07888797670602798
+            },
+            {
+              "action": "handwaving",
+              "score": 0.07835227996110916
+            }
+          ]
+        },
+        "VidXP action provider": {
+          "top1": "kick",
+          "correct_top1": true,
+          "correct_top3": true,
+          "ranking": [
+            {
+              "action": "kick",
+              "score": 0.12444813549518585
+            },
+            {
+              "action": "push",
+              "score": 0.12156937271356583
+            },
+            {
+              "action": "punch",
+              "score": 0.11726021021604538
+            },
+            {
+              "action": "running",
+              "score": 0.1124071329832077
+            },
+            {
+              "action": "walking",
+              "score": 0.10740692913532257
+            },
+            {
+              "action": "handshake",
+              "score": 0.10424018651247025
+            },
+            {
+              "action": "boxing",
+              "score": 0.10224826633930206
+            },
+            {
+              "action": "hug",
+              "score": 0.1019304096698761
+            },
+            {
+              "action": "point",
+              "score": 0.09975062310695648
+            },
+            {
+              "action": "jogging",
+              "score": 0.09645452350378036
+            },
+            {
+              "action": "handclapping",
+              "score": 0.08113132417201996
+            },
+            {
+              "action": "handwaving",
+              "score": 0.07982340455055237
+            }
+          ]
+        }
+      }
+    },
+    {
+      "action": "kick",
+      "query": "someone striking another person with their foot",
+      "kind": "paraphrase",
+      "providers": {
+        "CueSeek": {
+          "top1": "kick",
+          "correct_top1": true,
+          "correct_top3": true,
+          "ranking": [
+            {
+              "action": "kick",
+              "score": 0.13223475217819214
+            },
+            {
+              "action": "punch",
+              "score": 0.1253163367509842
+            },
+            {
+              "action": "push",
+              "score": 0.12145878374576569
+            },
+            {
+              "action": "point",
+              "score": 0.10605037212371826
+            },
+            {
+              "action": "running",
+              "score": 0.09782659262418747
+            },
+            {
+              "action": "hug",
+              "score": 0.09748555719852448
+            },
+            {
+              "action": "handshake",
+              "score": 0.09719685465097427
+            },
+            {
+              "action": "jogging",
+              "score": 0.09483484923839569
+            },
+            {
+              "action": "boxing",
+              "score": 0.09428256750106812
+            },
+            {
+              "action": "walking",
+              "score": 0.09415414184331894
+            },
+            {
+              "action": "handclapping",
+              "score": 0.07257087528705597
+            },
+            {
+              "action": "handwaving",
+              "score": 0.06793291866779327
+            }
+          ]
+        },
+        "VidXP action provider": {
+          "top1": "kick",
+          "correct_top1": true,
+          "correct_top3": true,
+          "ranking": [
+            {
+              "action": "kick",
+              "score": 0.11702200025320053
+            },
+            {
+              "action": "push",
+              "score": 0.11281013488769531
+            },
+            {
+              "action": "punch",
+              "score": 0.11268479377031326
+            },
+            {
+              "action": "running",
+              "score": 0.1065559983253479
+            },
+            {
+              "action": "walking",
+              "score": 0.10588732361793518
+            },
+            {
+              "action": "handshake",
+              "score": 0.10319974273443222
+            },
+            {
+              "action": "boxing",
+              "score": 0.10297337174415588
+            },
+            {
+              "action": "point",
+              "score": 0.10253097862005234
+            },
+            {
+              "action": "hug",
+              "score": 0.09379059076309204
+            },
+            {
+              "action": "jogging",
+              "score": 0.09220895171165466
+            },
+            {
+              "action": "handclapping",
+              "score": 0.07754316926002502
+            },
+            {
+              "action": "handwaving",
+              "score": 0.07473501563072205
+            }
+          ]
+        }
+      }
+    },
+    {
+      "action": "point",
+      "query": "a person pointing",
+      "kind": "canonical",
+      "providers": {
+        "CueSeek": {
+          "top1": "point",
+          "correct_top1": true,
+          "correct_top3": true,
+          "ranking": [
+            {
+              "action": "point",
+              "score": 0.12745818495750427
+            },
+            {
+              "action": "boxing",
+              "score": 0.10000158846378326
+            },
+            {
+              "action": "punch",
+              "score": 0.09415377676486969
+            },
+            {
+              "action": "handwaving",
+              "score": 0.08702903240919113
+            },
+            {
+              "action": "kick",
+              "score": 0.08556576073169708
+            },
+            {
+              "action": "push",
+              "score": 0.08437112718820572
+            },
+            {
+              "action": "handshake",
+              "score": 0.08400040864944458
+            },
+            {
+              "action": "handclapping",
+              "score": 0.0794408917427063
+            },
+            {
+              "action": "walking",
+              "score": 0.07701493799686432
+            },
+            {
+              "action": "jogging",
+              "score": 0.07582796365022659
+            },
+            {
+              "action": "running",
+              "score": 0.07522954046726227
+            },
+            {
+              "action": "hug",
+              "score": 0.07333487272262573
+            }
+          ]
+        },
+        "VidXP action provider": {
+          "top1": "point",
+          "correct_top1": true,
+          "correct_top3": true,
+          "ranking": [
+            {
+              "action": "point",
+              "score": 0.11500333249568939
+            },
+            {
+              "action": "boxing",
+              "score": 0.0996721014380455
+            },
+            {
+              "action": "punch",
+              "score": 0.09025239944458008
+            },
+            {
+              "action": "handwaving",
+              "score": 0.08764594048261642
+            },
+            {
+              "action": "walking",
+              "score": 0.08523499965667725
+            },
+            {
+              "action": "handshake",
+              "score": 0.08485225588083267
+            },
+            {
+              "action": "running",
+              "score": 0.08226748555898666
+            },
+            {
+              "action": "kick",
+              "score": 0.0805642232298851
+            },
+            {
+              "action": "handclapping",
+              "score": 0.07959405332803726
+            },
+            {
+              "action": "jogging",
+              "score": 0.07650206983089447
+            },
+            {
+              "action": "push",
+              "score": 0.07593223452568054
+            },
+            {
+              "action": "hug",
+              "score": 0.06392619758844376
+            }
+          ]
+        }
+      }
+    },
+    {
+      "action": "point",
+      "query": "someone extending a finger to indicate a direction",
+      "kind": "paraphrase",
+      "providers": {
+        "CueSeek": {
+          "top1": "point",
+          "correct_top1": true,
+          "correct_top3": true,
+          "ranking": [
+            {
+              "action": "point",
+              "score": 0.11875699460506439
+            },
+            {
+              "action": "boxing",
+              "score": 0.09399524331092834
+            },
+            {
+              "action": "punch",
+              "score": 0.08769530057907104
+            },
+            {
+              "action": "handwaving",
+              "score": 0.08763233572244644
+            },
+            {
+              "action": "handshake",
+              "score": 0.0858733057975769
+            },
+            {
+              "action": "handclapping",
+              "score": 0.0834433063864708
+            },
+            {
+              "action": "push",
+              "score": 0.08005227893590927
+            },
+            {
+              "action": "kick",
+              "score": 0.07710083574056625
+            },
+            {
+              "action": "running",
+              "score": 0.0727599561214447
+            },
+            {
+              "action": "jogging",
+              "score": 0.07264015823602676
+            },
+            {
+              "action": "walking",
+              "score": 0.07168654352426529
+            },
+            {
+              "action": "hug",
+              "score": 0.0710282176733017
+            }
+          ]
+        },
+        "VidXP action provider": {
+          "top1": "point",
+          "correct_top1": true,
+          "correct_top3": true,
+          "ranking": [
+            {
+              "action": "point",
+              "score": 0.10589327663183212
+            },
+            {
+              "action": "boxing",
+              "score": 0.10047377645969391
+            },
+            {
+              "action": "handwaving",
+              "score": 0.08931328356266022
+            },
+            {
+              "action": "handclapping",
+              "score": 0.08373664319515228
+            },
+            {
+              "action": "punch",
+              "score": 0.08271623402833939
+            },
+            {
+              "action": "handshake",
+              "score": 0.08202064037322998
+            },
+            {
+              "action": "walking",
+              "score": 0.0813593715429306
+            },
+            {
+              "action": "running",
+              "score": 0.08118797093629837
+            },
+            {
+              "action": "jogging",
+              "score": 0.07705496996641159
+            },
+            {
+              "action": "kick",
+              "score": 0.07184504717588425
+            },
+            {
+              "action": "push",
+              "score": 0.06940626353025436
+            },
+            {
+              "action": "hug",
+              "score": 0.059050124138593674
+            }
+          ]
+        }
+      }
+    },
+    {
+      "action": "punch",
+      "query": "a person punching another person",
+      "kind": "canonical",
+      "providers": {
+        "CueSeek": {
+          "top1": "push",
+          "correct_top1": false,
+          "correct_top3": true,
+          "ranking": [
+            {
+              "action": "push",
+              "score": 0.1332331895828247
+            },
+            {
+              "action": "punch",
+              "score": 0.1328665316104889
+            },
+            {
+              "action": "kick",
+              "score": 0.1251208782196045
+            },
+            {
+              "action": "boxing",
+              "score": 0.1147940531373024
+            },
+            {
+              "action": "handshake",
+              "score": 0.1100037544965744
+            },
+            {
+              "action": "hug",
+              "score": 0.10903261601924896
+            },
+            {
+              "action": "point",
+              "score": 0.10837814956903458
+            },
+            {
+              "action": "jogging",
+              "score": 0.09896708279848099
+            },
+            {
+              "action": "running",
+              "score": 0.0929657444357872
+            },
+            {
+              "action": "walking",
+              "score": 0.08850058913230896
+            },
+            {
+              "action": "handwaving",
+              "score": 0.0804106593132019
+            },
+            {
+              "action": "handclapping",
+              "score": 0.07505132257938385
+            }
+          ]
+        },
+        "VidXP action provider": {
+          "top1": "push",
+          "correct_top1": false,
+          "correct_top3": true,
+          "ranking": [
+            {
+              "action": "push",
+              "score": 0.1257033497095108
+            },
+            {
+              "action": "punch",
+              "score": 0.121418297290802
+            },
+            {
+              "action": "kick",
+              "score": 0.1160922646522522
+            },
+            {
+              "action": "handshake",
+              "score": 0.11424976587295532
+            },
+            {
+              "action": "boxing",
+              "score": 0.11319512873888016
+            },
+            {
+              "action": "point",
+              "score": 0.109238401055336
+            },
+            {
+              "action": "hug",
+              "score": 0.10765770077705383
+            },
+            {
+              "action": "running",
+              "score": 0.10268409550189972
+            },
+            {
+              "action": "walking",
+              "score": 0.10121755301952362
+            },
+            {
+              "action": "handwaving",
+              "score": 0.08458754420280457
+            },
+            {
+              "action": "jogging",
+              "score": 0.08341819047927856
+            },
+            {
+              "action": "handclapping",
+              "score": 0.07717182487249374
+            }
+          ]
+        }
+      }
+    },
+    {
+      "action": "punch",
+      "query": "someone striking another person with their fist",
+      "kind": "paraphrase",
+      "providers": {
+        "CueSeek": {
+          "top1": "punch",
+          "correct_top1": true,
+          "correct_top3": true,
+          "ranking": [
+            {
+              "action": "punch",
+              "score": 0.12981748580932617
+            },
+            {
+              "action": "push",
+              "score": 0.12307949364185333
+            },
+            {
+              "action": "kick",
+              "score": 0.12155809998512268
+            },
+            {
+              "action": "point",
+              "score": 0.1212759017944336
+            },
+            {
+              "action": "boxing",
+              "score": 0.11445968598127365
+            },
+            {
+              "action": "handshake",
+              "score": 0.10642170906066895
+            },
+            {
+              "action": "hug",
+              "score": 0.09824402630329132
+            },
+            {
+              "action": "jogging",
+              "score": 0.09094487130641937
+            },
+            {
+              "action": "running",
+              "score": 0.08787806332111359
+            },
+            {
+              "action": "handwaving",
+              "score": 0.08398105204105377
+            },
+            {
+              "action": "walking",
+              "score": 0.08115118741989136
+            },
+            {
+              "action": "handclapping",
+              "score": 0.07526770234107971
+            }
+          ]
+        },
+        "VidXP action provider": {
+          "top1": "punch",
+          "correct_top1": true,
+          "correct_top3": true,
+          "ranking": [
+            {
+              "action": "punch",
+              "score": 0.11373059451580048
+            },
+            {
+              "action": "point",
+              "score": 0.11354947090148926
+            },
+            {
+              "action": "boxing",
+              "score": 0.11328521370887756
+            },
+            {
+              "action": "push",
+              "score": 0.10877485573291779
+            },
+            {
+              "action": "kick",
+              "score": 0.10846614837646484
+            },
+            {
+              "action": "handshake",
+              "score": 0.10689897835254669
+            },
+            {
+              "action": "running",
+              "score": 0.09970247745513916
+            },
+            {
+              "action": "walking",
+              "score": 0.09812998026609421
+            },
+            {
+              "action": "hug",
+              "score": 0.09336380660533905
+            },
+            {
+              "action": "handwaving",
+              "score": 0.0895317792892456
+            },
+            {
+              "action": "jogging",
+              "score": 0.07953857630491257
+            },
+            {
+              "action": "handclapping",
+              "score": 0.07883483171463013
+            }
+          ]
+        }
+      }
+    },
+    {
+      "action": "push",
+      "query": "a person pushing another person",
+      "kind": "canonical",
+      "providers": {
+        "CueSeek": {
+          "top1": "punch",
+          "correct_top1": false,
+          "correct_top3": true,
+          "ranking": [
+            {
+              "action": "punch",
+              "score": 0.13536469638347626
+            },
+            {
+              "action": "push",
+              "score": 0.13141104578971863
+            },
+            {
+              "action": "hug",
+              "score": 0.12430364638566971
+            },
+            {
+              "action": "handshake",
+              "score": 0.11977548897266388
+            },
+            {
+              "action": "kick",
+              "score": 0.11755897104740143
+            },
+            {
+              "action": "point",
+              "score": 0.10570183396339417
+            },
+            {
+              "action": "walking",
+              "score": 0.10189651697874069
+            },
+            {
+              "action": "jogging",
+              "score": 0.09975382685661316
+            },
+            {
+              "action": "running",
+              "score": 0.09769707173109055
+            },
+            {
+              "action": "boxing",
+              "score": 0.09668925404548645
+            },
+            {
+              "action": "handwaving",
+              "score": 0.0855117216706276
+            },
+            {
+              "action": "handclapping",
+              "score": 0.07667559385299683
+            }
+          ]
+        },
+        "VidXP action provider": {
+          "top1": "push",
+          "correct_top1": true,
+          "correct_top3": true,
+          "ranking": [
+            {
+              "action": "push",
+              "score": 0.12710139155387878
+            },
+            {
+              "action": "punch",
+              "score": 0.11939498782157898
+            },
+            {
+              "action": "handshake",
+              "score": 0.11727528274059296
+            },
+            {
+              "action": "hug",
+              "score": 0.11574643105268478
+            },
+            {
+              "action": "walking",
+              "score": 0.11231104284524918
+            },
+            {
+              "action": "running",
+              "score": 0.11005032062530518
+            },
+            {
+              "action": "kick",
+              "score": 0.10913832485675812
+            },
+            {
+              "action": "boxing",
+              "score": 0.1047796979546547
+            },
+            {
+              "action": "point",
+              "score": 0.10191553086042404
+            },
+            {
+              "action": "jogging",
+              "score": 0.09893663227558136
+            },
+            {
+              "action": "handwaving",
+              "score": 0.09006993472576141
+            },
+            {
+              "action": "handclapping",
+              "score": 0.08356092870235443
+            }
+          ]
+        }
+      }
+    },
+    {
+      "action": "push",
+      "query": "someone shoving another person",
+      "kind": "paraphrase",
+      "providers": {
+        "CueSeek": {
+          "top1": "push",
+          "correct_top1": true,
+          "correct_top3": true,
+          "ranking": [
+            {
+              "action": "push",
+              "score": 0.10790561139583588
+            },
+            {
+              "action": "punch",
+              "score": 0.10769921541213989
+            },
+            {
+              "action": "point",
+              "score": 0.10693333297967911
+            },
+            {
+              "action": "handshake",
+              "score": 0.10636378824710846
+            },
+            {
+              "action": "hug",
+              "score": 0.10284799337387085
+            },
+            {
+              "action": "kick",
+              "score": 0.101091668009758
+            },
+            {
+              "action": "boxing",
+              "score": 0.09398889541625977
+            },
+            {
+              "action": "walking",
+              "score": 0.08495796471834183
+            },
+            {
+              "action": "running",
+              "score": 0.08243201673030853
+            },
+            {
+              "action": "handwaving",
+              "score": 0.08085886389017105
+            },
+            {
+              "action": "jogging",
+              "score": 0.07996019721031189
+            },
+            {
+              "action": "handclapping",
+              "score": 0.07577146589756012
+            }
+          ]
+        },
+        "VidXP action provider": {
+          "top1": "handshake",
+          "correct_top1": false,
+          "correct_top3": true,
+          "ranking": [
+            {
+              "action": "handshake",
+              "score": 0.10899697244167328
+            },
+            {
+              "action": "push",
+              "score": 0.10498518496751785
+            },
+            {
+              "action": "hug",
+              "score": 0.10461731255054474
+            },
+            {
+              "action": "punch",
+              "score": 0.10385921597480774
+            },
+            {
+              "action": "point",
+              "score": 0.10165179520845413
+            },
+            {
+              "action": "kick",
+              "score": 0.0979347974061966
+            },
+            {
+              "action": "walking",
+              "score": 0.09151451289653778
+            },
+            {
+              "action": "boxing",
+              "score": 0.09113085269927979
+            },
+            {
+              "action": "running",
+              "score": 0.08798201382160187
+            },
+            {
+              "action": "handwaving",
+              "score": 0.08062879741191864
+            },
+            {
+              "action": "jogging",
+              "score": 0.08052565157413483
+            },
+            {
+              "action": "handclapping",
+              "score": 0.07495515048503876
+            }
+          ]
+        }
+      }
+    },
+    {
+      "action": "boxing",
+      "query": "a person boxing",
+      "kind": "canonical",
+      "providers": {
+        "CueSeek": {
+          "top1": "boxing",
+          "correct_top1": true,
+          "correct_top3": true,
+          "ranking": [
+            {
+              "action": "boxing",
+              "score": 0.11438344419002533
+            },
+            {
+              "action": "jogging",
+              "score": 0.1044263243675232
+            },
+            {
+              "action": "running",
+              "score": 0.09386927634477615
+            },
+            {
+              "action": "push",
+              "score": 0.09276431798934937
+            },
+            {
+              "action": "kick",
+              "score": 0.091942697763443
+            },
+            {
+              "action": "punch",
+              "score": 0.09152734279632568
+            },
+            {
+              "action": "walking",
+              "score": 0.08720463514328003
+            },
+            {
+              "action": "handwaving",
+              "score": 0.0835353434085846
+            },
+            {
+              "action": "handclapping",
+              "score": 0.08224791288375854
+            },
+            {
+              "action": "point",
+              "score": 0.08087121695280075
+            },
+            {
+              "action": "handshake",
+              "score": 0.07781727612018585
+            },
+            {
+              "action": "hug",
+              "score": 0.0742727518081665
+            }
+          ]
+        },
+        "VidXP action provider": {
+          "top1": "boxing",
+          "correct_top1": true,
+          "correct_top3": true,
+          "ranking": [
+            {
+              "action": "boxing",
+              "score": 0.10343438386917114
+            },
+            {
+              "action": "running",
+              "score": 0.08820803463459015
+            },
+            {
+              "action": "walking",
+              "score": 0.08743320405483246
+            },
+            {
+              "action": "handclapping",
+              "score": 0.0841902643442154
+            },
+            {
+              "action": "punch",
+              "score": 0.08330824226140976
+            },
+            {
+              "action": "point",
+              "score": 0.08306168019771576
+            },
+            {
+              "action": "push",
+              "score": 0.08248349279165268
+            },
+            {
+              "action": "handwaving",
+              "score": 0.08027715981006622
+            },
+            {
+              "action": "jogging",
+              "score": 0.08015554398298264
+            },
+            {
+              "action": "kick",
+              "score": 0.0765986517071724
+            },
+            {
+              "action": "handshake",
+              "score": 0.07394425570964813
+            },
+            {
+              "action": "hug",
+              "score": 0.07109203189611435
+            }
+          ]
+        }
+      }
+    },
+    {
+      "action": "boxing",
+      "query": "someone practicing punches in the air",
+      "kind": "paraphrase",
+      "providers": {
+        "CueSeek": {
+          "top1": "boxing",
+          "correct_top1": true,
+          "correct_top3": true,
+          "ranking": [
+            {
+              "action": "boxing",
+              "score": 0.1333450824022293
+            },
+            {
+              "action": "punch",
+              "score": 0.11406780034303665
+            },
+            {
+              "action": "kick",
+              "score": 0.11256062984466553
+            },
+            {
+              "action": "push",
+              "score": 0.1096782311797142
+            },
+            {
+              "action": "point",
+              "score": 0.10791551321744919
+            },
+            {
+              "action": "handwaving",
+              "score": 0.10086646676063538
+            },
+            {
+              "action": "jogging",
+              "score": 0.09770992398262024
+            },
+            {
+              "action": "handclapping",
+              "score": 0.09417042136192322
+            },
+            {
+              "action": "handshake",
+              "score": 0.08990036696195602
+            },
+            {
+              "action": "running",
+              "score": 0.08785417675971985
+            },
+            {
+              "action": "hug",
+              "score": 0.08332561701536179
+            },
+            {
+              "action": "walking",
+              "score": 0.08172792196273804
+            }
+          ]
+        },
+        "VidXP action provider": {
+          "top1": "boxing",
+          "correct_top1": true,
+          "correct_top3": true,
+          "ranking": [
+            {
+              "action": "boxing",
+              "score": 0.12301965057849884
+            },
+            {
+              "action": "point",
+              "score": 0.10232134163379669
+            },
+            {
+              "action": "handwaving",
+              "score": 0.0988563671708107
+            },
+            {
+              "action": "punch",
+              "score": 0.09623084962368011
+            },
+            {
+              "action": "push",
+              "score": 0.0959581732749939
+            },
+            {
+              "action": "running",
+              "score": 0.09523169696331024
+            },
+            {
+              "action": "handclapping",
+              "score": 0.09493321180343628
+            },
+            {
+              "action": "kick",
+              "score": 0.09254107624292374
+            },
+            {
+              "action": "walking",
+              "score": 0.0910252183675766
+            },
+            {
+              "action": "handshake",
+              "score": 0.08885826170444489
+            },
+            {
+              "action": "jogging",
+              "score": 0.07725522667169571
+            },
+            {
+              "action": "hug",
+              "score": 0.07304291427135468
+            }
+          ]
+        }
+      }
+    },
+    {
+      "action": "handclapping",
+      "query": "a person clapping their hands",
+      "kind": "canonical",
+      "providers": {
+        "CueSeek": {
+          "top1": "boxing",
+          "correct_top1": false,
+          "correct_top3": true,
+          "ranking": [
+            {
+              "action": "boxing",
+              "score": 0.10512939095497131
+            },
+            {
+              "action": "handwaving",
+              "score": 0.10329844057559967
+            },
+            {
+              "action": "handclapping",
+              "score": 0.10105551779270172
+            },
+            {
+              "action": "handshake",
+              "score": 0.09492825716733932
+            },
+            {
+              "action": "point",
+              "score": 0.08266014605760574
+            },
+            {
+              "action": "running",
+              "score": 0.08188926428556442
+            },
+            {
+              "action": "jogging",
+              "score": 0.08018366992473602
+            },
+            {
+              "action": "walking",
+              "score": 0.07769657671451569
+            },
+            {
+              "action": "hug",
+              "score": 0.07557270675897598
+            },
+            {
+              "action": "punch",
+              "score": 0.07361085712909698
+            },
+            {
+              "action": "kick",
+              "score": 0.0683385357260704
+            },
+            {
+              "action": "push",
+              "score": 0.06571516394615173
+            }
+          ]
+        },
+        "VidXP action provider": {
+          "top1": "handwaving",
+          "correct_top1": false,
+          "correct_top3": true,
+          "ranking": [
+            {
+              "action": "handwaving",
+              "score": 0.10632206499576569
+            },
+            {
+              "action": "handclapping",
+              "score": 0.09886986017227173
+            },
+            {
+              "action": "boxing",
+              "score": 0.09470880031585693
+            },
+            {
+              "action": "handshake",
+              "score": 0.08924295008182526
+            },
+            {
+              "action": "point",
+              "score": 0.08160760998725891
+            },
+            {
+              "action": "walking",
+              "score": 0.08047373592853546
+            },
+            {
+              "action": "jogging",
+              "score": 0.07999907433986664
+            },
+            {
+              "action": "punch",
+              "score": 0.07825523614883423
+            },
+            {
+              "action": "running",
+              "score": 0.07787033170461655
+            },
+            {
+              "action": "kick",
+              "score": 0.07727943360805511
+            },
+            {
+              "action": "hug",
+              "score": 0.07626912742853165
+            },
+            {
+              "action": "push",
+              "score": 0.06939930468797684
+            }
+          ]
+        }
+      }
+    },
+    {
+      "action": "handclapping",
+      "query": "someone repeatedly bringing their palms together",
+      "kind": "paraphrase",
+      "providers": {
+        "CueSeek": {
+          "top1": "handshake",
+          "correct_top1": false,
+          "correct_top3": false,
+          "ranking": [
+            {
+              "action": "handshake",
+              "score": 0.11132530868053436
+            },
+            {
+              "action": "handwaving",
+              "score": 0.1076737493276596
+            },
+            {
+              "action": "point",
+              "score": 0.09896834194660187
+            },
+            {
+              "action": "handclapping",
+              "score": 0.09867966175079346
+            },
+            {
+              "action": "hug",
+              "score": 0.09830030053853989
+            },
+            {
+              "action": "boxing",
+              "score": 0.09372114390134811
+            },
+            {
+              "action": "punch",
+              "score": 0.0932571142911911
+            },
+            {
+              "action": "push",
+              "score": 0.08755739778280258
+            },
+            {
+              "action": "kick",
+              "score": 0.08192316442728043
+            },
+            {
+              "action": "walking",
+              "score": 0.07658737897872925
+            },
+            {
+              "action": "jogging",
+              "score": 0.07284097373485565
+            },
+            {
+              "action": "running",
+              "score": 0.07146089524030685
+            }
+          ]
+        },
+        "VidXP action provider": {
+          "top1": "handshake",
+          "correct_top1": false,
+          "correct_top3": true,
+          "ranking": [
+            {
+              "action": "handshake",
+              "score": 0.10798954963684082
+            },
+            {
+              "action": "handwaving",
+              "score": 0.10779975354671478
+            },
+            {
+              "action": "handclapping",
+              "score": 0.09358615428209305
+            },
+            {
+              "action": "hug",
+              "score": 0.09323787689208984
+            },
+            {
+              "action": "point",
+              "score": 0.08956874907016754
+            },
+            {
+              "action": "boxing",
+              "score": 0.08858633041381836
+            },
+            {
+              "action": "push",
+              "score": 0.08801145106554031
+            },
+            {
+              "action": "punch",
+              "score": 0.08531656861305237
+            },
+            {
+              "action": "kick",
+              "score": 0.08292146772146225
+            },
+            {
+              "action": "walking",
+              "score": 0.08196432888507843
+            },
+            {
+              "action": "running",
+              "score": 0.07875065505504608
+            },
+            {
+              "action": "jogging",
+              "score": 0.07738892734050751
+            }
+          ]
+        }
+      }
+    },
+    {
+      "action": "handwaving",
+      "query": "a person waving",
+      "kind": "canonical",
+      "providers": {
+        "CueSeek": {
+          "top1": "handwaving",
+          "correct_top1": true,
+          "correct_top3": true,
+          "ranking": [
+            {
+              "action": "handwaving",
+              "score": 0.12024993449449539
+            },
+            {
+              "action": "point",
+              "score": 0.10684385895729065
+            },
+            {
+              "action": "boxing",
+              "score": 0.10462723672389984
+            },
+            {
+              "action": "handclapping",
+              "score": 0.10131610929965973
+            },
+            {
+              "action": "handshake",
+              "score": 0.09348040074110031
+            },
+            {
+              "action": "walking",
+              "score": 0.09185030311346054
+            },
+            {
+              "action": "running",
+              "score": 0.08984440565109253
+            },
+            {
+              "action": "jogging",
+              "score": 0.08974288403987885
+            },
+            {
+              "action": "punch",
+              "score": 0.08766277134418488
+            },
+            {
+              "action": "kick",
+              "score": 0.08286152780056
+            },
+            {
+              "action": "hug",
+              "score": 0.08240040391683578
+            },
+            {
+              "action": "push",
+              "score": 0.08117702603340149
+            }
+          ]
+        },
+        "VidXP action provider": {
+          "top1": "handwaving",
+          "correct_top1": true,
+          "correct_top3": true,
+          "ranking": [
+            {
+              "action": "handwaving",
+              "score": 0.12205016613006592
+            },
+            {
+              "action": "point",
+              "score": 0.1046295315027237
+            },
+            {
+              "action": "boxing",
+              "score": 0.09688866883516312
+            },
+            {
+              "action": "handclapping",
+              "score": 0.09673603624105453
+            },
+            {
+              "action": "handshake",
+              "score": 0.09353798627853394
+            },
+            {
+              "action": "walking",
+              "score": 0.09233557432889938
+            },
+            {
+              "action": "punch",
+              "score": 0.09163486957550049
+            },
+            {
+              "action": "running",
+              "score": 0.08946564793586731
+            },
+            {
+              "action": "jogging",
+              "score": 0.08771956712007523
+            },
+            {
+              "action": "kick",
+              "score": 0.08720522373914719
+            },
+            {
+              "action": "hug",
+              "score": 0.07974065840244293
+            },
+            {
+              "action": "push",
+              "score": 0.07713796943426132
+            }
+          ]
+        }
+      }
+    },
+    {
+      "action": "handwaving",
+      "query": "someone repeatedly waving their arms",
+      "kind": "paraphrase",
+      "providers": {
+        "CueSeek": {
+          "top1": "handwaving",
+          "correct_top1": true,
+          "correct_top3": true,
+          "ranking": [
+            {
+              "action": "handwaving",
+              "score": 0.13571739196777344
+            },
+            {
+              "action": "point",
+              "score": 0.11694774031639099
+            },
+            {
+              "action": "handclapping",
+              "score": 0.11210106313228607
+            },
+            {
+              "action": "boxing",
+              "score": 0.10948048532009125
+            },
+            {
+              "action": "handshake",
+              "score": 0.10308578610420227
+            },
+            {
+              "action": "punch",
+              "score": 0.10213670134544373
+            },
+            {
+              "action": "push",
+              "score": 0.09489326179027557
+            },
+            {
+              "action": "kick",
+              "score": 0.0931033045053482
+            },
+            {
+              "action": "hug",
+              "score": 0.09156791865825653
+            },
+            {
+              "action": "walking",
+              "score": 0.08937349170446396
+            },
+            {
+              "action": "running",
+              "score": 0.08875296264886856
+            },
+            {
+              "action": "jogging",
+              "score": 0.0878833755850792
+            }
+          ]
+        },
+        "VidXP action provider": {
+          "top1": "handwaving",
+          "correct_top1": true,
+          "correct_top3": true,
+          "ranking": [
+            {
+              "action": "handwaving",
+              "score": 0.13217522203922272
+            },
+            {
+              "action": "point",
+              "score": 0.11623780429363251
+            },
+            {
+              "action": "handclapping",
+              "score": 0.10443075746297836
+            },
+            {
+              "action": "handshake",
+              "score": 0.10235017538070679
+            },
+            {
+              "action": "boxing",
+              "score": 0.10167098045349121
+            },
+            {
+              "action": "punch",
+              "score": 0.10127447545528412
+            },
+            {
+              "action": "kick",
+              "score": 0.09532977640628815
+            },
+            {
+              "action": "walking",
+              "score": 0.09188107401132584
+            },
+            {
+              "action": "push",
+              "score": 0.09088131785392761
+            },
+            {
+              "action": "hug",
+              "score": 0.09048482775688171
+            },
+            {
+              "action": "running",
+              "score": 0.08962108194828033
+            },
+            {
+              "action": "jogging",
+              "score": 0.08720016479492188
+            }
+          ]
+        }
+      }
+    },
+    {
+      "action": "walking",
+      "query": "a person walking",
+      "kind": "canonical",
+      "providers": {
+        "CueSeek": {
+          "top1": "walking",
+          "correct_top1": true,
+          "correct_top3": true,
+          "ranking": [
+            {
+              "action": "walking",
+              "score": 0.12820760905742645
+            },
+            {
+              "action": "jogging",
+              "score": 0.1249971017241478
+            },
+            {
+              "action": "running",
+              "score": 0.12234071642160416
+            },
+            {
+              "action": "punch",
+              "score": 0.11017954349517822
+            },
+            {
+              "action": "push",
+              "score": 0.1088595986366272
+            },
+            {
+              "action": "handclapping",
+              "score": 0.10164912045001984
+            },
+            {
+              "action": "kick",
+              "score": 0.10076682269573212
+            },
+            {
+              "action": "hug",
+              "score": 0.09962308406829834
+            },
+            {
+              "action": "point",
+              "score": 0.09877680242061615
+            },
+            {
+              "action": "handwaving",
+              "score": 0.097828209400177
+            },
+            {
+              "action": "handshake",
+              "score": 0.09728871285915375
+            },
+            {
+              "action": "boxing",
+              "score": 0.09592077881097794
+            }
+          ]
+        },
+        "VidXP action provider": {
+          "top1": "walking",
+          "correct_top1": true,
+          "correct_top3": true,
+          "ranking": [
+            {
+              "action": "walking",
+              "score": 0.11946070194244385
+            },
+            {
+              "action": "jogging",
+              "score": 0.11807677149772644
+            },
+            {
+              "action": "running",
+              "score": 0.1128835529088974
+            },
+            {
+              "action": "punch",
+              "score": 0.10848626494407654
+            },
+            {
+              "action": "handclapping",
+              "score": 0.1047266349196434
+            },
+            {
+              "action": "push",
+              "score": 0.10400088131427765
+            },
+            {
+              "action": "handwaving",
+              "score": 0.10052883625030518
+            },
+            {
+              "action": "point",
+              "score": 0.10039211064577103
+            },
+            {
+              "action": "kick",
+              "score": 0.09919245541095734
+            },
+            {
+              "action": "boxing",
+              "score": 0.0986226499080658
+            },
+            {
+              "action": "handshake",
+              "score": 0.09640562534332275
+            },
+            {
+              "action": "hug",
+              "score": 0.0912218764424324
+            }
+          ]
+        }
+      }
+    },
+    {
+      "action": "walking",
+      "query": "someone traveling on foot at a walking pace",
+      "kind": "paraphrase",
+      "providers": {
+        "CueSeek": {
+          "top1": "walking",
+          "correct_top1": true,
+          "correct_top3": true,
+          "ranking": [
+            {
+              "action": "walking",
+              "score": 0.1020718514919281
+            },
+            {
+              "action": "running",
+              "score": 0.10099656879901886
+            },
+            {
+              "action": "jogging",
+              "score": 0.09802497923374176
+            },
+            {
+              "action": "punch",
+              "score": 0.09153544157743454
+            },
+            {
+              "action": "kick",
+              "score": 0.08751137554645538
+            },
+            {
+              "action": "push",
+              "score": 0.08493328094482422
+            },
+            {
+              "action": "point",
+              "score": 0.08437847346067429
+            },
+            {
+              "action": "handshake",
+              "score": 0.08039885759353638
+            },
+            {
+              "action": "hug",
+              "score": 0.07347090542316437
+            },
+            {
+              "action": "handclapping",
+              "score": 0.06866978108882904
+            },
+            {
+              "action": "boxing",
+              "score": 0.06188970059156418
+            },
+            {
+              "action": "handwaving",
+              "score": 0.05855930969119072
+            }
+          ]
+        },
+        "VidXP action provider": {
+          "top1": "jogging",
+          "correct_top1": false,
+          "correct_top3": true,
+          "ranking": [
+            {
+              "action": "jogging",
+              "score": 0.10231006890535355
+            },
+            {
+              "action": "walking",
+              "score": 0.09791242331266403
+            },
+            {
+              "action": "running",
+              "score": 0.09221076965332031
+            },
+            {
+              "action": "punch",
+              "score": 0.08429622650146484
+            },
+            {
+              "action": "handclapping",
+              "score": 0.08108504116535187
+            },
+            {
+              "action": "push",
+              "score": 0.08057945221662521
+            },
+            {
+              "action": "point",
+              "score": 0.0788961797952652
+            },
+            {
+              "action": "kick",
+              "score": 0.07823488861322403
+            },
+            {
+              "action": "boxing",
+              "score": 0.07348752021789551
+            },
+            {
+              "action": "handshake",
+              "score": 0.0693446546792984
+            },
+            {
+              "action": "handwaving",
+              "score": 0.0691169947385788
+            },
+            {
+              "action": "hug",
+              "score": 0.06067138910293579
+            }
+          ]
+        }
+      }
+    },
+    {
+      "action": "running",
+      "query": "a person running",
+      "kind": "canonical",
+      "providers": {
+        "CueSeek": {
+          "top1": "running",
+          "correct_top1": true,
+          "correct_top3": true,
+          "ranking": [
+            {
+              "action": "running",
+              "score": 0.13103890419006348
+            },
+            {
+              "action": "jogging",
+              "score": 0.1305672526359558
+            },
+            {
+              "action": "walking",
+              "score": 0.11798595637083054
+            },
+            {
+              "action": "punch",
+              "score": 0.10725235939025879
+            },
+            {
+              "action": "handclapping",
+              "score": 0.1020355075597763
+            },
+            {
+              "action": "kick",
+              "score": 0.10167109966278076
+            },
+            {
+              "action": "push",
+              "score": 0.09793676435947418
+            },
+            {
+              "action": "handwaving",
+              "score": 0.0955776795744896
+            },
+            {
+              "action": "boxing",
+              "score": 0.09257501363754272
+            },
+            {
+              "action": "point",
+              "score": 0.08849355578422546
+            },
+            {
+              "action": "handshake",
+              "score": 0.08756990730762482
+            },
+            {
+              "action": "hug",
+              "score": 0.08360281586647034
+            }
+          ]
+        },
+        "VidXP action provider": {
+          "top1": "jogging",
+          "correct_top1": false,
+          "correct_top3": true,
+          "ranking": [
+            {
+              "action": "jogging",
+              "score": 0.1247948557138443
+            },
+            {
+              "action": "running",
+              "score": 0.12272956967353821
+            },
+            {
+              "action": "walking",
+              "score": 0.11611130833625793
+            },
+            {
+              "action": "handclapping",
+              "score": 0.10679834336042404
+            },
+            {
+              "action": "boxing",
+              "score": 0.09969620406627655
+            },
+            {
+              "action": "handwaving",
+              "score": 0.09908385574817657
+            },
+            {
+              "action": "punch",
+              "score": 0.09697799384593964
+            },
+            {
+              "action": "kick",
+              "score": 0.08928647637367249
+            },
+            {
+              "action": "push",
+              "score": 0.08754537999629974
+            },
+            {
+              "action": "point",
+              "score": 0.08714944124221802
+            },
+            {
+              "action": "handshake",
+              "score": 0.07799714058637619
+            },
+            {
+              "action": "hug",
+              "score": 0.07272142171859741
+            }
+          ]
+        }
+      }
+    },
+    {
+      "action": "running",
+      "query": "someone moving on foot at a running pace",
+      "kind": "paraphrase",
+      "providers": {
+        "CueSeek": {
+          "top1": "running",
+          "correct_top1": true,
+          "correct_top3": true,
+          "ranking": [
+            {
+              "action": "running",
+              "score": 0.11041226983070374
+            },
+            {
+              "action": "jogging",
+              "score": 0.10462423413991928
+            },
+            {
+              "action": "walking",
+              "score": 0.09449389576911926
+            },
+            {
+              "action": "kick",
+              "score": 0.0869532972574234
+            },
+            {
+              "action": "punch",
+              "score": 0.083448626101017
+            },
+            {
+              "action": "point",
+              "score": 0.07980120182037354
+            },
+            {
+              "action": "handclapping",
+              "score": 0.07759759575128555
+            },
+            {
+              "action": "handshake",
+              "score": 0.0724366158246994
+            },
+            {
+              "action": "boxing",
+              "score": 0.07050725072622299
+            },
+            {
+              "action": "push",
+              "score": 0.06883528083562851
+            },
+            {
+              "action": "handwaving",
+              "score": 0.06042801961302757
+            },
+            {
+              "action": "hug",
+              "score": 0.05818348750472069
+            }
+          ]
+        },
+        "VidXP action provider": {
+          "top1": "jogging",
+          "correct_top1": false,
+          "correct_top3": true,
+          "ranking": [
+            {
+              "action": "jogging",
+              "score": 0.11085130274295807
+            },
+            {
+              "action": "running",
+              "score": 0.10164377093315125
+            },
+            {
+              "action": "walking",
+              "score": 0.09755070507526398
+            },
+            {
+              "action": "handclapping",
+              "score": 0.08593452721834183
+            },
+            {
+              "action": "boxing",
+              "score": 0.07716287672519684
+            },
+            {
+              "action": "punch",
+              "score": 0.0726584643125534
+            },
+            {
+              "action": "kick",
+              "score": 0.0715164840221405
+            },
+            {
+              "action": "handwaving",
+              "score": 0.07037071883678436
+            },
+            {
+              "action": "point",
+              "score": 0.0681217834353447
+            },
+            {
+              "action": "push",
+              "score": 0.06458009034395218
+            },
+            {
+              "action": "handshake",
+              "score": 0.06081356108188629
+            },
+            {
+              "action": "hug",
+              "score": 0.04343094304203987
+            }
+          ]
+        }
+      }
+    },
+    {
+      "action": "jogging",
+      "query": "a person jogging",
+      "kind": "canonical",
+      "providers": {
+        "CueSeek": {
+          "top1": "jogging",
+          "correct_top1": true,
+          "correct_top3": true,
+          "ranking": [
+            {
+              "action": "jogging",
+              "score": 0.12879492342472076
+            },
+            {
+              "action": "running",
+              "score": 0.12761041522026062
+            },
+            {
+              "action": "walking",
+              "score": 0.11440342664718628
+            },
+            {
+              "action": "punch",
+              "score": 0.09807737916707993
+            },
+            {
+              "action": "kick",
+              "score": 0.09752937406301498
+            },
+            {
+              "action": "handclapping",
+              "score": 0.09611941874027252
+            },
+            {
+              "action": "boxing",
+              "score": 0.09123530983924866
+            },
+            {
+              "action": "handwaving",
+              "score": 0.08978214114904404
+            },
+            {
+              "action": "push",
+              "score": 0.0895194411277771
+            },
+            {
+              "action": "point",
+              "score": 0.0861840546131134
+            },
+            {
+              "action": "handshake",
+              "score": 0.0856224000453949
+            },
+            {
+              "action": "hug",
+              "score": 0.07850012928247452
+            }
+          ]
+        },
+        "VidXP action provider": {
+          "top1": "jogging",
+          "correct_top1": true,
+          "correct_top3": true,
+          "ranking": [
+            {
+              "action": "jogging",
+              "score": 0.12317708879709244
+            },
+            {
+              "action": "running",
+              "score": 0.12006979435682297
+            },
+            {
+              "action": "walking",
+              "score": 0.11455792933702469
+            },
+            {
+              "action": "handclapping",
+              "score": 0.10148120671510696
+            },
+            {
+              "action": "boxing",
+              "score": 0.09762302786111832
+            },
+            {
+              "action": "handwaving",
+              "score": 0.09437911212444305
+            },
+            {
+              "action": "punch",
+              "score": 0.08955512195825577
+            },
+            {
+              "action": "kick",
+              "score": 0.0836402177810669
+            },
+            {
+              "action": "point",
+              "score": 0.08080988377332687
+            },
+            {
+              "action": "push",
+              "score": 0.0796690583229065
+            },
+            {
+              "action": "handshake",
+              "score": 0.07383709400892258
+            },
+            {
+              "action": "hug",
+              "score": 0.06536535918712616
+            }
+          ]
+        }
+      }
+    },
+    {
+      "action": "jogging",
+      "query": "someone running at an easy steady pace",
+      "kind": "paraphrase",
+      "providers": {
+        "CueSeek": {
+          "top1": "running",
+          "correct_top1": false,
+          "correct_top3": true,
+          "ranking": [
+            {
+              "action": "running",
+              "score": 0.121451236307621
+            },
+            {
+              "action": "jogging",
+              "score": 0.11843910068273544
+            },
+            {
+              "action": "walking",
+              "score": 0.10552213340997696
+            },
+            {
+              "action": "punch",
+              "score": 0.09563886374235153
+            },
+            {
+              "action": "kick",
+              "score": 0.09357963502407074
+            },
+            {
+              "action": "handclapping",
+              "score": 0.08731578290462494
+            },
+            {
+              "action": "point",
+              "score": 0.08343558013439178
+            },
+            {
+              "action": "push",
+              "score": 0.08078347891569138
+            },
+            {
+              "action": "handshake",
+              "score": 0.07994198054075241
+            },
+            {
+              "action": "boxing",
+              "score": 0.07783543318510056
+            },
+            {
+              "action": "handwaving",
+              "score": 0.07524530589580536
+            },
+            {
+              "action": "hug",
+              "score": 0.06999358534812927
+            }
+          ]
+        },
+        "VidXP action provider": {
+          "top1": "jogging",
+          "correct_top1": true,
+          "correct_top3": true,
+          "ranking": [
+            {
+              "action": "jogging",
+              "score": 0.11858802288770676
+            },
+            {
+              "action": "running",
+              "score": 0.11249220371246338
+            },
+            {
+              "action": "walking",
+              "score": 0.106751449406147
+            },
+            {
+              "action": "handclapping",
+              "score": 0.09621024131774902
+            },
+            {
+              "action": "boxing",
+              "score": 0.08667393028736115
+            },
+            {
+              "action": "punch",
+              "score": 0.08405083417892456
+            },
+            {
+              "action": "handwaving",
+              "score": 0.08361890912055969
+            },
+            {
+              "action": "kick",
+              "score": 0.07498031109571457
+            },
+            {
+              "action": "push",
+              "score": 0.07348901778459549
+            },
+            {
+              "action": "point",
+              "score": 0.07183175534009933
+            },
+            {
+              "action": "handshake",
+              "score": 0.06333772838115692
+            },
+            {
+              "action": "hug",
+              "score": 0.05394422635436058
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

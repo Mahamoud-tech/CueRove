@@ -1,0 +1,28 @@
+name: Bug report
+description: Report something that does not work as expected
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: Do not include private recordings, transcripts, tokens or full personal paths. Use a private channel for security findings.
+  - type: textarea
+    id: behavior
+    attributes:
+      label: What happened?
+      description: Describe expected and observed behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include mode, exact query and expected interval when relevant. Use a shareable example.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: CueRove version, Windows version, CPU/GPU and installer or source checkout.
+    validations:
+      required: true

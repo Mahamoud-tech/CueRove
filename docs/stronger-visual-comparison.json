@@ -1,0 +1,52 @@
+{
+  "model": {
+    "id": "Qwen/Qwen3-VL-2B-Instruct",
+    "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+    "license": "apache-2.0",
+    "files": [
+      {
+        "name": "model.safetensors",
+        "size": 4255140312
+      }
+    ]
+  },
+  "experiments": {
+    "8 frames, 224px": {
+      "checks": 96,
+      "TP": 15,
+      "FN": 9,
+      "FP": 0,
+      "TN": 72,
+      "peak_gpu_allocated_bytes": 4337611264
+    },
+    "32 frames, 224px": {
+      "checks": 96,
+      "TP": 17,
+      "FN": 7,
+      "FP": 0,
+      "TN": 72,
+      "peak_gpu_allocated_bytes": 4615112192
+    },
+    "32 frames, higher-detail source views": {
+      "checks": 96,
+      "TP": 18,
+      "FN": 6,
+      "FP": 0,
+      "TN": 72,
+      "peak_gpu_allocated_bytes": 5393328640
+    }
+  },
+  "development_only": true,
+  "enabled_in_app": false,
+  "weight_checksum_verified": true,
+  "weights_retained": false,
+  "reported_slap_still_missed": true,
+  "private_diagnostic_checks": 29,
+  "source_inspection": "Original upload content matched locally; dense full-resolution observations place the brief hand-to-face movement around 43.0\u201343.1 seconds. This is an approximate inspected interval, not frame-exact action ground truth.",
+  "notes": [
+    "The official 2.2B SmolVLM checkpoint was not downloaded because its roughly 9GB files exceeded the available space.",
+    "The pinned Qwen 2B comparison was downloaded and its publisher checksum verified; its experimental weight file was removed after rejection, retaining configurations, metadata, scripts and results.",
+    "Higher-density and higher-detail checks improved some development detections but both tested models continued to reject the reported slapping query. No new production model or dense-source pipeline was enabled."
+  ],
+  "weight_sha256": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0"
+}

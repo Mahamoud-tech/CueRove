@@ -1,0 +1,439 @@
+{
+  "complete": true,
+  "source_count": 12,
+  "queries": [
+    {
+      "id": "set2-3_11_0",
+      "query": "a person shaking hands with another person",
+      "kind": "canonical",
+      "expected_action": "handshake",
+      "top_actions": [
+        "handshake",
+        "hug",
+        "push"
+      ],
+      "top_scores": [
+        0.7167609930038452,
+        0.6203123927116394,
+        0.5484554767608643
+      ],
+      "top1_exact": true,
+      "top1_action_compatible": true
+    },
+    {
+      "id": "set2-3_11_0",
+      "query": "two people greeting each other with a handshake",
+      "kind": "paraphrase",
+      "expected_action": "handshake",
+      "top_actions": [
+        "handshake",
+        "hug",
+        "push"
+      ],
+      "top_scores": [
+        0.7702887058258057,
+        0.678178071975708,
+        0.5658465623855591
+      ],
+      "top1_exact": true,
+      "top1_action_compatible": true
+    },
+    {
+      "id": "set2-5_11_1",
+      "query": "a person hugging another person",
+      "kind": "canonical",
+      "expected_action": "hug",
+      "top_actions": [
+        "hug",
+        "push",
+        "handshake"
+      ],
+      "top_scores": [
+        0.6284101009368896,
+        0.4894370138645172,
+        0.4683832824230194
+      ],
+      "top1_exact": true,
+      "top1_action_compatible": true
+    },
+    {
+      "id": "set2-5_11_1",
+      "query": "two people embracing each other",
+      "kind": "paraphrase",
+      "expected_action": "hug",
+      "top_actions": [
+        "hug",
+        "handshake",
+        "push"
+      ],
+      "top_scores": [
+        0.6401000022888184,
+        0.5087940692901611,
+        0.4988684058189392
+      ],
+      "top1_exact": true,
+      "top1_action_compatible": true
+    },
+    {
+      "id": "set2-1_11_2",
+      "query": "a person kicking another person",
+      "kind": "canonical",
+      "expected_action": "kick",
+      "top_actions": [
+        "kick",
+        "push",
+        "punch"
+      ],
+      "top_scores": [
+        0.7402963042259216,
+        0.6370677351951599,
+        0.6342445611953735
+      ],
+      "top1_exact": true,
+      "top1_action_compatible": true
+    },
+    {
+      "id": "set2-1_11_2",
+      "query": "someone striking another person with their foot",
+      "kind": "paraphrase",
+      "expected_action": "kick",
+      "top_actions": [
+        "kick",
+        "punch",
+        "push"
+      ],
+      "top_scores": [
+        0.6762253046035767,
+        0.6265076398849487,
+        0.6176282167434692
+      ],
+      "top1_exact": true,
+      "top1_action_compatible": true
+    },
+    {
+      "id": "set2-4_11_3",
+      "query": "a person pointing",
+      "kind": "canonical",
+      "expected_action": "point",
+      "top_actions": [
+        "point",
+        "boxing",
+        "handclapping"
+      ],
+      "top_scores": [
+        0.7130153179168701,
+        0.6615339517593384,
+        0.5780333280563354
+      ],
+      "top1_exact": true,
+      "top1_action_compatible": true
+    },
+    {
+      "id": "set2-4_11_3",
+      "query": "someone extending a finger to indicate a direction",
+      "kind": "paraphrase",
+      "expected_action": "point",
+      "top_actions": [
+        "point",
+        "boxing",
+        "handclapping"
+      ],
+      "top_scores": [
+        0.6672358512878418,
+        0.6447817087173462,
+        0.5521122217178345
+      ],
+      "top1_exact": true,
+      "top1_action_compatible": true
+    },
+    {
+      "id": "set2-0_11_4",
+      "query": "a person punching another person",
+      "kind": "canonical",
+      "expected_action": "punch",
+      "top_actions": [
+        "push",
+        "punch",
+        "kick"
+      ],
+      "top_scores": [
+        0.6932744383811951,
+        0.6760381460189819,
+        0.629081666469574
+      ],
+      "top1_exact": false,
+      "top1_action_compatible": false
+    },
+    {
+      "id": "set2-0_11_4",
+      "query": "someone striking another person with their fist",
+      "kind": "paraphrase",
+      "expected_action": "punch",
+      "top_actions": [
+        "push",
+        "punch",
+        "kick"
+      ],
+      "top_scores": [
+        0.67505943775177,
+        0.6536052823066711,
+        0.6076701283454895
+      ],
+      "top1_exact": false,
+      "top1_action_compatible": false
+    },
+    {
+      "id": "set2-2_11_5",
+      "query": "a person pushing another person",
+      "kind": "canonical",
+      "expected_action": "push",
+      "top_actions": [
+        "push",
+        "punch",
+        "hug"
+      ],
+      "top_scores": [
+        0.5876979827880859,
+        0.5786404609680176,
+        0.5575525760650635
+      ],
+      "top1_exact": true,
+      "top1_action_compatible": true
+    },
+    {
+      "id": "set2-2_11_5",
+      "query": "someone shoving another person",
+      "kind": "paraphrase",
+      "expected_action": "push",
+      "top_actions": [
+        "punch",
+        "push",
+        "kick"
+      ],
+      "top_scores": [
+        0.6429933309555054,
+        0.6376579999923706,
+        0.5969348549842834
+      ],
+      "top1_exact": false,
+      "top1_action_compatible": false
+    },
+    {
+      "id": "person02_boxing_d1",
+      "query": "a person boxing",
+      "kind": "canonical",
+      "expected_action": "boxing",
+      "top_actions": [
+        "punch",
+        "push",
+        "kick"
+      ],
+      "top_scores": [
+        0.5458378195762634,
+        0.537835955619812,
+        0.5303555727005005
+      ],
+      "top1_exact": false,
+      "top1_action_compatible": false
+    },
+    {
+      "id": "person02_boxing_d1",
+      "query": "someone practicing punches in the air",
+      "kind": "paraphrase",
+      "expected_action": "boxing",
+      "top_actions": [
+        "punch",
+        "handwaving",
+        "handclapping"
+      ],
+      "top_scores": [
+        0.5786903500556946,
+        0.5747674703598022,
+        0.5740910172462463
+      ],
+      "top1_exact": false,
+      "top1_action_compatible": false
+    },
+    {
+      "id": "person02_handclapping_d1",
+      "query": "a person clapping their hands",
+      "kind": "canonical",
+      "expected_action": "handclapping",
+      "top_actions": [
+        "handclapping",
+        "handwaving",
+        "handshake"
+      ],
+      "top_scores": [
+        0.5174286365509033,
+        0.5118534564971924,
+        0.47528618574142456
+      ],
+      "top1_exact": true,
+      "top1_action_compatible": true
+    },
+    {
+      "id": "person02_handclapping_d1",
+      "query": "someone repeatedly bringing their palms together",
+      "kind": "paraphrase",
+      "expected_action": "handclapping",
+      "top_actions": [
+        "handclapping",
+        "handwaving",
+        "handshake"
+      ],
+      "top_scores": [
+        0.555610716342926,
+        0.5535500049591064,
+        0.46832871437072754
+      ],
+      "top1_exact": true,
+      "top1_action_compatible": true
+    },
+    {
+      "id": "person02_handwaving_d1",
+      "query": "a person waving",
+      "kind": "canonical",
+      "expected_action": "handwaving",
+      "top_actions": [
+        "point",
+        "handclapping",
+        "handwaving"
+      ],
+      "top_scores": [
+        0.5686146020889282,
+        0.5514596104621887,
+        0.5460352897644043
+      ],
+      "top1_exact": false,
+      "top1_action_compatible": false
+    },
+    {
+      "id": "person02_handwaving_d1",
+      "query": "someone repeatedly waving their arms",
+      "kind": "paraphrase",
+      "expected_action": "handwaving",
+      "top_actions": [
+        "handwaving",
+        "handclapping",
+        "boxing"
+      ],
+      "top_scores": [
+        0.5927064418792725,
+        0.5676225423812866,
+        0.46350744366645813
+      ],
+      "top1_exact": true,
+      "top1_action_compatible": true
+    },
+    {
+      "id": "person02_walking_d1",
+      "query": "a person walking",
+      "kind": "canonical",
+      "expected_action": "walking",
+      "top_actions": [
+        "walking",
+        "jogging",
+        "running"
+      ],
+      "top_scores": [
+        0.7090487480163574,
+        0.685673713684082,
+        0.652359127998352
+      ],
+      "top1_exact": true,
+      "top1_action_compatible": true
+    },
+    {
+      "id": "person02_walking_d1",
+      "query": "someone traveling on foot at a walking pace",
+      "kind": "paraphrase",
+      "expected_action": "walking",
+      "top_actions": [
+        "walking",
+        "jogging",
+        "running"
+      ],
+      "top_scores": [
+        0.6469224095344543,
+        0.6275711059570312,
+        0.5826746225357056
+      ],
+      "top1_exact": true,
+      "top1_action_compatible": true
+    },
+    {
+      "id": "person02_running_d1",
+      "query": "a person running",
+      "kind": "canonical",
+      "expected_action": "running",
+      "top_actions": [
+        "running",
+        "jogging",
+        "walking"
+      ],
+      "top_scores": [
+        0.7285823225975037,
+        0.7135752439498901,
+        0.6425288915634155
+      ],
+      "top1_exact": true,
+      "top1_action_compatible": true
+    },
+    {
+      "id": "person02_running_d1",
+      "query": "someone moving on foot at a running pace",
+      "kind": "paraphrase",
+      "expected_action": "running",
+      "top_actions": [
+        "jogging",
+        "running",
+        "walking"
+      ],
+      "top_scores": [
+        0.7081882953643799,
+        0.7000973224639893,
+        0.6740797758102417
+      ],
+      "top1_exact": false,
+      "top1_action_compatible": true
+    },
+    {
+      "id": "person02_jogging_d1",
+      "query": "a person jogging",
+      "kind": "canonical",
+      "expected_action": "jogging",
+      "top_actions": [
+        "jogging",
+        "running",
+        "walking"
+      ],
+      "top_scores": [
+        0.7321223020553589,
+        0.7281879782676697,
+        0.6539125442504883
+      ],
+      "top1_exact": true,
+      "top1_action_compatible": true
+    },
+    {
+      "id": "person02_jogging_d1",
+      "query": "someone running at an easy steady pace",
+      "kind": "paraphrase",
+      "expected_action": "jogging",
+      "top_actions": [
+        "running",
+        "jogging",
+        "walking"
+      ],
+      "top_scores": [
+        0.6554301977157593,
+        0.6509066224098206,
+        0.5749723315238953
+      ],
+      "top1_exact": false,
+      "top1_action_compatible": true
+    }
+  ],
+  "note": "Max-window cosine ranking; running/jogging compatibility is reported separately from exact source top1. No acceptance threshold or correctness probability is inferred."
+}

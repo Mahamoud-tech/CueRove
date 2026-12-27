@@ -1,0 +1,89 @@
+{
+  "automated_tests_passed": 117,
+  "lint": "Ruff F passed",
+  "initial_fresh_speech_browser": {
+    "real_video_search": true,
+    "direct_mp4_download": true,
+    "clip_duration_seconds": 1.5,
+    "feedback_preserves_player": true,
+    "feedback_notice_auto_dismisses": true,
+    "json_label_explains_nonvideo": true,
+    "navigation": [
+      {
+        "destination": "Sources",
+        "seconds": 0.027830500001073233
+      },
+      {
+        "destination": "Review",
+        "seconds": 0.8747955999988335
+      },
+      {
+        "destination": "Find moments",
+        "seconds": 0.02689299999838113
+      }
+    ],
+    "silent_video_explained": true,
+    "real_speech_prepared_and_searched_in_one_click": true,
+    "mobile_speech_seconds": 47.84426469999926,
+    "mobile_download_button_height": 44,
+    "mobile_no_overflow": true,
+    "no_rendering_exceptions": true,
+    "new_models_downloaded": false
+  },
+  "final_cached_browser": {
+    "real_video_search": true,
+    "direct_mp4_download": true,
+    "clip_duration_seconds": 1.5,
+    "feedback_preserves_player": true,
+    "feedback_notice_auto_dismisses": true,
+    "json_label_explains_nonvideo": true,
+    "navigation": [
+      {
+        "destination": "Sources",
+        "seconds": 0.08678250000048138
+      },
+      {
+        "destination": "Review",
+        "seconds": 0.8626954999999725
+      },
+      {
+        "destination": "Find moments",
+        "seconds": 0.02735670000038226
+      }
+    ],
+    "silent_video_explained": true,
+    "real_speech_prepared_and_searched_in_one_click": false,
+    "mobile_speech_seconds": 0.684016100000008,
+    "mobile_download_button_height": 44,
+    "mobile_no_overflow": true,
+    "no_rendering_exceptions": true,
+    "new_models_downloaded": false
+  },
+  "face_browser": {
+    "source_card_faces_button": true,
+    "faces_tab_selected": true,
+    "visible_first_page": 12,
+    "gallery_playback": {
+      "currentTime": 49,
+      "error": null,
+      "ready": 3
+    },
+    "no_rendering_exceptions": true,
+    "layouts": [
+      {
+        "width": 768,
+        "horizontal_overflow": false
+      },
+      {
+        "width": 390,
+        "horizontal_overflow": false
+      }
+    ],
+    "gallery_source": "Existing local gallery; browsing and timestamp playback exercised without a fresh inference claim."
+  },
+  "dependency_files_unchanged": true,
+  "new_model_weights": false,
+  "source_and_private_footage_included": false,
+  "speech_fixture": "Previously downloaded NASA/JPL-Caltech archival speech; container metadata changed to exercise a fresh transcript cache.",
+  "limits": "Local small-fixture interaction checks, not a complete accessibility audit or a new recognition benchmark."
+}

@@ -1,0 +1,2834 @@
+[
+  {
+    "id": "seq1",
+    "file": "continuous\\set1\\seq1.avi",
+    "split": "development",
+    "fps": 30.0,
+    "frame_count": 2031.0,
+    "duration": 67.7,
+    "sha256": "aa86ddf19e07556d768315d271931a3f863f9cf5a3d092f6fc6def4f30398957",
+    "events": [
+      {
+        "class_id": 4,
+        "label": "punching",
+        "start_frame": 762,
+        "end_frame": 841,
+        "start": 25.4,
+        "end": 28.033333333333335,
+        "box": [
+          220.0,
+          113.0,
+          620.0,
+          410.0
+        ],
+        "main_actor": 1.0,
+        "selected": true
+      },
+      {
+        "class_id": 2,
+        "label": "kicking",
+        "start_frame": 919,
+        "end_frame": 1008,
+        "start": 30.633333333333333,
+        "end": 33.6,
+        "box": [
+          185.0,
+          90.0,
+          673.0,
+          423.0
+        ],
+        "main_actor": 1.0,
+        "selected": true
+      },
+      {
+        "class_id": 1,
+        "label": "hugging",
+        "start_frame": 1064,
+        "end_frame": 1207,
+        "start": 35.46666666666667,
+        "end": 40.233333333333334,
+        "box": [
+          225.0,
+          105.0,
+          655.0,
+          420.0
+        ],
+        "main_actor": -1.0,
+        "selected": true
+      },
+      {
+        "class_id": 3,
+        "label": "pointing",
+        "start_frame": 1311,
+        "end_frame": 1408,
+        "start": 43.7,
+        "end": 46.93333333333333,
+        "box": [
+          210.0,
+          122.0,
+          433.0,
+          422.0
+        ],
+        "main_actor": 0.0,
+        "selected": true
+      },
+      {
+        "class_id": 0,
+        "label": "shaking hands",
+        "start_frame": 1408,
+        "end_frame": 1562,
+        "start": 46.93333333333333,
+        "end": 52.06666666666667,
+        "box": [
+          225.0,
+          110.0,
+          655.0,
+          423.0
+        ],
+        "main_actor": -1.0,
+        "selected": true
+      },
+      {
+        "class_id": 5,
+        "label": "pushing",
+        "start_frame": 1593,
+        "end_frame": 1675,
+        "start": 53.1,
+        "end": 55.833333333333336,
+        "box": [
+          200.0,
+          110.0,
+          640.0,
+          410.0
+        ],
+        "main_actor": 1.0,
+        "selected": true
+      },
+      {
+        "class_id": 3,
+        "label": "pointing",
+        "start_frame": 1250,
+        "end_frame": 1359,
+        "start": 41.666666666666664,
+        "end": 45.3,
+        "box": [
+          448.0,
+          120.0,
+          660.0,
+          400.0
+        ],
+        "main_actor": "",
+        "selected": false
+      }
+    ],
+    "others": []
+  },
+  {
+    "id": "seq10",
+    "file": "continuous\\set1\\seq10.avi",
+    "split": "development",
+    "fps": 30.0,
+    "frame_count": 2168.0,
+    "duration": 72.26666666666667,
+    "sha256": "cf19771f596f96623986746a6d2ce90b9a75fd5338aa08acc18c6ad10d82b47e",
+    "events": [
+      {
+        "class_id": 0,
+        "label": "shaking hands",
+        "start_frame": 500,
+        "end_frame": 590,
+        "start": 16.666666666666668,
+        "end": 19.666666666666668,
+        "box": [
+          200.0,
+          230.0,
+          444.0,
+          447.0
+        ],
+        "main_actor": -1.0,
+        "selected": true
+      },
+      {
+        "class_id": 4,
+        "label": "punching",
+        "start_frame": 610,
+        "end_frame": 668,
+        "start": 20.333333333333332,
+        "end": 22.266666666666666,
+        "box": [
+          100.0,
+          222.0,
+          430.0,
+          445.0
+        ],
+        "main_actor": 1.0,
+        "selected": true
+      },
+      {
+        "class_id": 5,
+        "label": "pushing",
+        "start_frame": 722,
+        "end_frame": 780,
+        "start": 24.066666666666666,
+        "end": 26.0,
+        "box": [
+          50.0,
+          233.0,
+          430.0,
+          450.0
+        ],
+        "main_actor": 1.0,
+        "selected": true
+      },
+      {
+        "class_id": 3,
+        "label": "pointing",
+        "start_frame": 820,
+        "end_frame": 880,
+        "start": 27.333333333333332,
+        "end": 29.333333333333332,
+        "box": [
+          269.0,
+          220.0,
+          405.0,
+          450.0
+        ],
+        "main_actor": 1.0,
+        "selected": true
+      },
+      {
+        "class_id": 1,
+        "label": "hugging",
+        "start_frame": 910,
+        "end_frame": 1013,
+        "start": 30.333333333333332,
+        "end": 33.766666666666666,
+        "box": [
+          155.0,
+          215.0,
+          400.0,
+          455.0
+        ],
+        "main_actor": -1.0,
+        "selected": true
+      },
+      {
+        "class_id": 2,
+        "label": "kicking",
+        "start_frame": 1064,
+        "end_frame": 1129,
+        "start": 35.46666666666667,
+        "end": 37.63333333333333,
+        "box": [
+          88.0,
+          220.0,
+          385.0,
+          455.0
+        ],
+        "main_actor": 1.0,
+        "selected": true
+      },
+      {
+        "class_id": 4,
+        "label": "punching",
+        "start_frame": 510,
+        "end_frame": 615,
+        "start": 17.0,
+        "end": 20.5,
+        "box": [
+          343.0,
+          42.0,
+          630.0,
+          290.0
+        ],
+        "main_actor": "",
+        "selected": false
+      },
+      {
+        "class_id": 1,
+        "label": "hugging",
+        "start_frame": 615,
+        "end_frame": 755,
+        "start": 20.5,
+        "end": 25.166666666666668,
+        "box": [
+          343.0,
+          43.0,
+          595.0,
+          278.0
+        ],
+        "main_actor": "",
+        "selected": false
+      },
+      {
+        "class_id": 0,
+        "label": "shaking hands",
+        "start_frame": 755,
+        "end_frame": 860,
+        "start": 25.166666666666668,
+        "end": 28.666666666666668,
+        "box": [
+          340.0,
+          45.0,
+          600.0,
+          280.0
+        ],
+        "main_actor": "",
+        "selected": false
+      },
+      {
+        "class_id": 5,
+        "label": "pushing",
+        "start_frame": 860,
+        "end_frame": 1020,
+        "start": 28.666666666666668,
+        "end": 34.0,
+        "box": [
+          350.0,
+          45.0,
+          720.0,
+          288.0
+        ],
+        "main_actor": "",
+        "selected": false
+      },
+      {
+        "class_id": 2,
+        "label": "kicking",
+        "start_frame": 1020,
+        "end_frame": 1125,
+        "start": 34.0,
+        "end": 37.5,
+        "box": [
+          290.0,
+          43.0,
+          563.0,
+          267.0
+        ],
+        "main_actor": "",
+        "selected": false
+      },
+      {
+        "class_id": 3,
+        "label": "pointing",
+        "start_frame": 1125,
+        "end_frame": 1240,
+        "start": 37.5,
+        "end": 41.333333333333336,
+        "box": [
+          297.0,
+          45.0,
+          560.0,
+          273.0
+        ],
+        "main_actor": "",
+        "selected": false
+      }
+    ],
+    "others": []
+  },
+  {
+    "id": "seq2",
+    "file": "continuous\\set1\\seq2.avi",
+    "split": "development",
+    "fps": 30.0,
+    "frame_count": 1535.0,
+    "duration": 51.166666666666664,
+    "sha256": "b43e82a66f66825cd2c0012221e4f39f38a882be6e2c31393437f983aa089f4d",
+    "events": [
+      {
+        "class_id": 4,
+        "label": "punching",
+        "start_frame": 420,
+        "end_frame": 492,
+        "start": 14.0,
+        "end": 16.4,
+        "box": [
+          237.0,
+          100.0,
+          700.0,
+          400.0
+        ],
+        "main_actor": 0.0,
+        "selected": true
+      },
+      {
+        "class_id": 5,
+        "label": "pushing",
+        "start_frame": 630,
+        "end_frame": 700,
+        "start": 21.0,
+        "end": 23.333333333333332,
+        "box": [
+          231.0,
+          108.0,
+          708.0,
+          400.0
+        ],
+        "main_actor": 0.0,
+        "selected": true
+      },
+      {
+        "class_id": 0,
+        "label": "shaking hands",
+        "start_frame": 765,
+        "end_frame": 859,
+        "start": 25.5,
+        "end": 28.633333333333333,
+        "box": [
+          273.0,
+          108.0,
+          652.0,
+          400.0
+        ],
+        "main_actor": -1.0,
+        "selected": true
+      },
+      {
+        "class_id": 2,
+        "label": "kicking",
+        "start_frame": 924,
+        "end_frame": 986,
+        "start": 30.8,
+        "end": 32.86666666666667,
+        "box": [
+          276.0,
+          102.0,
+          719.0,
+          400.0
+        ],
+        "main_actor": 0.0,
+        "selected": true
+      },
+      {
+        "class_id": 1,
+        "label": "hugging",
+        "start_frame": 1090,
+        "end_frame": 1194,
+        "start": 36.333333333333336,
+        "end": 39.8,
+        "box": [
+          236.0,
+          102.0,
+          673.0,
+          390.0
+        ],
+        "main_actor": -1.0,
+        "selected": true
+      },
+      {
+        "class_id": 3,
+        "label": "pointing",
+        "start_frame": 1226,
+        "end_frame": 1330,
+        "start": 40.86666666666667,
+        "end": 44.333333333333336,
+        "box": [
+          250.0,
+          115.0,
+          435.0,
+          390.0
+        ],
+        "main_actor": 0.0,
+        "selected": true
+      },
+      {
+        "class_id": 3,
+        "label": "pointing",
+        "start_frame": 1259,
+        "end_frame": 1319,
+        "start": 41.96666666666667,
+        "end": 43.96666666666667,
+        "box": [
+          475.0,
+          85.0,
+          660.0,
+          370.0
+        ],
+        "main_actor": "",
+        "selected": false
+      }
+    ],
+    "others": []
+  },
+  {
+    "id": "seq3",
+    "file": "continuous\\set1\\seq3.avi",
+    "split": "development",
+    "fps": 30.0,
+    "frame_count": 2096.0,
+    "duration": 69.86666666666666,
+    "sha256": "c6762a775d748b281670cf531c94232feef346b3d001451c1757a3cafb80320c",
+    "events": [
+      {
+        "class_id": 4,
+        "label": "punching",
+        "start_frame": 1120,
+        "end_frame": 1186,
+        "start": 37.333333333333336,
+        "end": 39.53333333333333,
+        "box": [
+          180.0,
+          135.0,
+          570.0,
+          416.0
+        ],
+        "main_actor": 1.0,
+        "selected": true
+      },
+      {
+        "class_id": 2,
+        "label": "kicking",
+        "start_frame": 1250,
+        "end_frame": 1319,
+        "start": 41.666666666666664,
+        "end": 43.96666666666667,
+        "box": [
+          150.0,
+          140.0,
+          577.0,
+          433.0
+        ],
+        "main_actor": 1.0,
+        "selected": true
+      },
+      {
+        "class_id": 1,
+        "label": "hugging",
+        "start_frame": 1353,
+        "end_frame": 1492,
+        "start": 45.1,
+        "end": 49.733333333333334,
+        "box": [
+          221.0,
+          145.0,
+          624.0,
+          423.0
+        ],
+        "main_actor": -1.0,
+        "selected": true
+      },
+      {
+        "class_id": 3,
+        "label": "pointing",
+        "start_frame": 1508,
+        "end_frame": 1618,
+        "start": 50.266666666666666,
+        "end": 53.93333333333333,
+        "box": [
+          448.0,
+          143.0,
+          643.0,
+          414.0
+        ],
+        "main_actor": 1.0,
+        "selected": true
+      },
+      {
+        "class_id": 5,
+        "label": "pushing",
+        "start_frame": 1618,
+        "end_frame": 1732,
+        "start": 53.93333333333333,
+        "end": 57.733333333333334,
+        "box": [
+          32.0,
+          149.0,
+          647.0,
+          440.0
+        ],
+        "main_actor": 1.0,
+        "selected": true
+      },
+      {
+        "class_id": 0,
+        "label": "shaking hands",
+        "start_frame": 1820,
+        "end_frame": 1912,
+        "start": 60.666666666666664,
+        "end": 63.733333333333334,
+        "box": [
+          209.0,
+          142.0,
+          660.0,
+          442.0
+        ],
+        "main_actor": -1.0,
+        "selected": true
+      }
+    ],
+    "others": []
+  },
+  {
+    "id": "seq4",
+    "file": "continuous\\set1\\seq4.avi",
+    "split": "development",
+    "fps": 30.0,
+    "frame_count": 1242.0,
+    "duration": 41.4,
+    "sha256": "1152814fa087125e940d94d50d8190652b76cc9bf923e6df5584826c92606c29",
+    "events": [
+      {
+        "class_id": 4,
+        "label": "punching",
+        "start_frame": 146,
+        "end_frame": 223,
+        "start": 4.866666666666666,
+        "end": 7.433333333333334,
+        "box": [
+          135.0,
+          150.0,
+          425.0,
+          433.0
+        ],
+        "main_actor": 1.0,
+        "selected": true
+      },
+      {
+        "class_id": 1,
+        "label": "hugging",
+        "start_frame": 235,
+        "end_frame": 363,
+        "start": 7.833333333333333,
+        "end": 12.1,
+        "box": [
+          115.0,
+          150.0,
+          490.0,
+          428.0
+        ],
+        "main_actor": -1.0,
+        "selected": true
+      },
+      {
+        "class_id": 2,
+        "label": "kicking",
+        "start_frame": 435,
+        "end_frame": 526,
+        "start": 14.5,
+        "end": 17.533333333333335,
+        "box": [
+          123.0,
+          145.0,
+          526.0,
+          432.0
+        ],
+        "main_actor": 1.0,
+        "selected": true
+      },
+      {
+        "class_id": 0,
+        "label": "shaking hands",
+        "start_frame": 555,
+        "end_frame": 673,
+        "start": 18.5,
+        "end": 22.433333333333334,
+        "box": [
+          116.0,
+          143.0,
+          500.0,
+          432.0
+        ],
+        "main_actor": -1.0,
+        "selected": true
+      },
+      {
+        "class_id": 3,
+        "label": "pointing",
+        "start_frame": 690,
+        "end_frame": 742,
+        "start": 23.0,
+        "end": 24.733333333333334,
+        "box": [
+          112.0,
+          153.0,
+          280.0,
+          428.0
+        ],
+        "main_actor": 0.0,
+        "selected": true
+      },
+      {
+        "class_id": 5,
+        "label": "pushing",
+        "start_frame": 860,
+        "end_frame": 940,
+        "start": 28.666666666666668,
+        "end": 31.333333333333332,
+        "box": [
+          1.0,
+          147.0,
+          483.0,
+          428.0
+        ],
+        "main_actor": 1.0,
+        "selected": true
+      },
+      {
+        "class_id": 3,
+        "label": "pointing",
+        "start_frame": 678,
+        "end_frame": 761,
+        "start": 22.6,
+        "end": 25.366666666666667,
+        "box": [
+          276.0,
+          138.0,
+          485.0,
+          425.0
+        ],
+        "main_actor": "",
+        "selected": false
+      }
+    ],
+    "others": []
+  },
+  {
+    "id": "seq5",
+    "file": "continuous\\set1\\seq5.avi",
+    "split": "development",
+    "fps": 30.0,
+    "frame_count": 1816.0,
+    "duration": 60.53333333333333,
+    "sha256": "3ffe064bbff05bce72deda459fe56eab6db93755228083fac67f546eff546bec",
+    "events": [
+      {
+        "class_id": 0,
+        "label": "shaking hands",
+        "start_frame": 600,
+        "end_frame": 710,
+        "start": 20.0,
+        "end": 23.666666666666668,
+        "box": [
+          199.0,
+          144.0,
+          555.0,
+          404.0
+        ],
+        "main_actor": -1.0,
+        "selected": true
+      },
+      {
+        "class_id": 4,
+        "label": "punching",
+        "start_frame": 786,
+        "end_frame": 817,
+        "start": 26.2,
+        "end": 27.233333333333334,
+        "box": [
+          192.0,
+          137.0,
+          630.0,
+          410.0
+        ],
+        "main_actor": 0.0,
+        "selected": true
+      },
+      {
+        "class_id": 2,
+        "label": "kicking",
+        "start_frame": 932,
+        "end_frame": 980,
+        "start": 31.066666666666666,
+        "end": 32.666666666666664,
+        "box": [
+          193.0,
+          140.0,
+          711.0,
+          411.0
+        ],
+        "main_actor": 0.0,
+        "selected": true
+      },
+      {
+        "class_id": 1,
+        "label": "hugging",
+        "start_frame": 1070,
+        "end_frame": 1186,
+        "start": 35.666666666666664,
+        "end": 39.53333333333333,
+        "box": [
+          170.0,
+          136.0,
+          583.0,
+          405.0
+        ],
+        "main_actor": -1.0,
+        "selected": true
+      },
+      {
+        "class_id": 3,
+        "label": "pointing",
+        "start_frame": 1233,
+        "end_frame": 1350,
+        "start": 41.1,
+        "end": 45.0,
+        "box": [
+          166.0,
+          136.0,
+          350.0,
+          413.0
+        ],
+        "main_actor": 0.0,
+        "selected": true
+      },
+      {
+        "class_id": 5,
+        "label": "pushing",
+        "start_frame": 1451,
+        "end_frame": 1527,
+        "start": 48.36666666666667,
+        "end": 50.9,
+        "box": [
+          172.0,
+          138.0,
+          719.0,
+          414.0
+        ],
+        "main_actor": 0.0,
+        "selected": true
+      }
+    ],
+    "others": []
+  },
+  {
+    "id": "seq6",
+    "file": "continuous\\set1\\seq6.avi",
+    "split": "development",
+    "fps": 30.0,
+    "frame_count": 1458.0,
+    "duration": 48.6,
+    "sha256": "3c020a74b87cf397dddc4e121e522689ad99f0aa4c5dcb24664122aedb107d80",
+    "events": [
+      {
+        "class_id": 2,
+        "label": "kicking",
+        "start_frame": 190,
+        "end_frame": 250,
+        "start": 6.333333333333333,
+        "end": 8.333333333333334,
+        "box": [
+          113.0,
+          155.0,
+          505.0,
+          386.0
+        ],
+        "main_actor": 1.0,
+        "selected": true
+      },
+      {
+        "class_id": 5,
+        "label": "pushing",
+        "start_frame": 325,
+        "end_frame": 418,
+        "start": 10.833333333333334,
+        "end": 13.933333333333334,
+        "box": [
+          32.0,
+          160.0,
+          500.0,
+          400.0
+        ],
+        "main_actor": 1.0,
+        "selected": true
+      },
+      {
+        "class_id": 1,
+        "label": "hugging",
+        "start_frame": 460,
+        "end_frame": 600,
+        "start": 15.333333333333334,
+        "end": 20.0,
+        "box": [
+          123.0,
+          160.0,
+          480.0,
+          400.0
+        ],
+        "main_actor": -1.0,
+        "selected": true
+      },
+      {
+        "class_id": 3,
+        "label": "pointing",
+        "start_frame": 630,
+        "end_frame": 728,
+        "start": 21.0,
+        "end": 24.266666666666666,
+        "box": [
+          317.0,
+          168.0,
+          500.0,
+          387.0
+        ],
+        "main_actor": 1.0,
+        "selected": true
+      },
+      {
+        "class_id": 0,
+        "label": "shaking hands",
+        "start_frame": 750,
+        "end_frame": 865,
+        "start": 25.0,
+        "end": 28.833333333333332,
+        "box": [
+          144.0,
+          170.0,
+          460.0,
+          390.0
+        ],
+        "main_actor": -1.0,
+        "selected": true
+      },
+      {
+        "class_id": 5,
+        "label": "pushing",
+        "start_frame": 891,
+        "end_frame": 1092,
+        "start": 29.7,
+        "end": 36.4,
+        "box": [
+          34.0,
+          167.0,
+          472.0,
+          411.0
+        ],
+        "main_actor": "",
+        "selected": false
+      }
+    ],
+    "others": []
+  },
+  {
+    "id": "seq7",
+    "file": "continuous\\set1\\seq7.avi",
+    "split": "development",
+    "fps": 30.0,
+    "frame_count": 2168.0,
+    "duration": 72.26666666666667,
+    "sha256": "4cd0e991c8919627626c8fac1ce5a9b9415b27099f02b50be19873f4514cdcf0",
+    "events": [
+      {
+        "class_id": 0,
+        "label": "shaking hands",
+        "start_frame": 790,
+        "end_frame": 900,
+        "start": 26.333333333333332,
+        "end": 30.0,
+        "box": [
+          70.0,
+          160.0,
+          345.0,
+          400.0
+        ],
+        "main_actor": -1.0,
+        "selected": true
+      },
+      {
+        "class_id": 5,
+        "label": "pushing",
+        "start_frame": 935,
+        "end_frame": 1013,
+        "start": 31.166666666666668,
+        "end": 33.766666666666666,
+        "box": [
+          60.0,
+          160.0,
+          465.0,
+          400.0
+        ],
+        "main_actor": 0.0,
+        "selected": true
+      },
+      {
+        "class_id": 4,
+        "label": "punching",
+        "start_frame": 1089,
+        "end_frame": 1170,
+        "start": 36.3,
+        "end": 39.0,
+        "box": [
+          45.0,
+          150.0,
+          385.0,
+          400.0
+        ],
+        "main_actor": 0.0,
+        "selected": true
+      },
+      {
+        "class_id": 2,
+        "label": "kicking",
+        "start_frame": 1195,
+        "end_frame": 1258,
+        "start": 39.833333333333336,
+        "end": 41.93333333333333,
+        "box": [
+          30.0,
+          155.0,
+          345.0,
+          400.0
+        ],
+        "main_actor": 0.0,
+        "selected": true
+      },
+      {
+        "class_id": 3,
+        "label": "pointing",
+        "start_frame": 1300,
+        "end_frame": 1387,
+        "start": 43.333333333333336,
+        "end": 46.233333333333334,
+        "box": [
+          30.0,
+          160.0,
+          200.0,
+          390.0
+        ],
+        "main_actor": 0.0,
+        "selected": true
+      },
+      {
+        "class_id": 1,
+        "label": "hugging",
+        "start_frame": 1419,
+        "end_frame": 1537,
+        "start": 47.3,
+        "end": 51.233333333333334,
+        "box": [
+          35.0,
+          160.0,
+          330.0,
+          390.0
+        ],
+        "main_actor": -1.0,
+        "selected": true
+      }
+    ],
+    "others": []
+  },
+  {
+    "id": "seq8",
+    "file": "continuous\\set1\\seq8.avi",
+    "split": "development",
+    "fps": 30.0,
+    "frame_count": 2378.0,
+    "duration": 79.26666666666667,
+    "sha256": "a29ea333222a85c6d350b5a62c9b7de29b8199d78ecc94d2760b58e09a2679d6",
+    "events": [
+      {
+        "class_id": 0,
+        "label": "shaking hands",
+        "start_frame": 1080,
+        "end_frame": 1220,
+        "start": 36.0,
+        "end": 40.666666666666664,
+        "box": [
+          95.0,
+          155.0,
+          445.0,
+          400.0
+        ],
+        "main_actor": -1.0,
+        "selected": true
+      },
+      {
+        "class_id": 2,
+        "label": "kicking",
+        "start_frame": 1257,
+        "end_frame": 1324,
+        "start": 41.9,
+        "end": 44.13333333333333,
+        "box": [
+          100.0,
+          160.0,
+          405.0,
+          395.0
+        ],
+        "main_actor": 1.0,
+        "selected": true
+      },
+      {
+        "class_id": 4,
+        "label": "punching",
+        "start_frame": 1375,
+        "end_frame": 1430,
+        "start": 45.833333333333336,
+        "end": 47.666666666666664,
+        "box": [
+          10.0,
+          166.0,
+          400.0,
+          400.0
+        ],
+        "main_actor": 1.0,
+        "selected": true
+      },
+      {
+        "class_id": 4,
+        "label": "punching",
+        "start_frame": 1556,
+        "end_frame": 1586,
+        "start": 51.86666666666667,
+        "end": 52.86666666666667,
+        "box": [
+          120.0,
+          165.0,
+          430.0,
+          400.0
+        ],
+        "main_actor": 1.0,
+        "selected": true
+      },
+      {
+        "class_id": 5,
+        "label": "pushing",
+        "start_frame": 1634,
+        "end_frame": 1707,
+        "start": 54.46666666666667,
+        "end": 56.9,
+        "box": [
+          1.0,
+          165.0,
+          435.0,
+          400.0
+        ],
+        "main_actor": 1.0,
+        "selected": true
+      },
+      {
+        "class_id": 3,
+        "label": "pointing",
+        "start_frame": 1820,
+        "end_frame": 1924,
+        "start": 60.666666666666664,
+        "end": 64.13333333333334,
+        "box": [
+          205.0,
+          165.0,
+          360.0,
+          385.0
+        ],
+        "main_actor": 1.0,
+        "selected": true
+      },
+      {
+        "class_id": 1,
+        "label": "hugging",
+        "start_frame": 1960,
+        "end_frame": 2090,
+        "start": 65.33333333333333,
+        "end": 69.66666666666667,
+        "box": [
+          40.0,
+          165.0,
+          345.0,
+          390.0
+        ],
+        "main_actor": -1.0,
+        "selected": true
+      }
+    ],
+    "others": []
+  },
+  {
+    "id": "seq9",
+    "file": "continuous\\set1\\seq9.avi",
+    "split": "development",
+    "fps": 30.0,
+    "frame_count": 4013.0,
+    "duration": 133.76666666666668,
+    "sha256": "6dc46ecb7fd8caaa7b93164b6424c764c316429f58e198c31be2eb5801f9cb30",
+    "events": [
+      {
+        "class_id": 3,
+        "label": "pointing",
+        "start_frame": 2775,
+        "end_frame": 2875,
+        "start": 92.5,
+        "end": 95.83333333333333,
+        "box": [
+          466.0,
+          126.0,
+          619.0,
+          370.0
+        ],
+        "main_actor": 1.0,
+        "selected": true
+      },
+      {
+        "class_id": 5,
+        "label": "pushing",
+        "start_frame": 2880,
+        "end_frame": 2968,
+        "start": 96.0,
+        "end": 98.93333333333334,
+        "box": [
+          292.0,
+          133.0,
+          617.0,
+          366.0
+        ],
+        "main_actor": 1.0,
+        "selected": true
+      },
+      {
+        "class_id": 2,
+        "label": "kicking",
+        "start_frame": 3001,
+        "end_frame": 3061,
+        "start": 100.03333333333333,
+        "end": 102.03333333333333,
+        "box": [
+          328.0,
+          134.0,
+          612.0,
+          377.0
+        ],
+        "main_actor": 1.0,
+        "selected": true
+      },
+      {
+        "class_id": 4,
+        "label": "punching",
+        "start_frame": 3107,
+        "end_frame": 3192,
+        "start": 103.56666666666666,
+        "end": 106.4,
+        "box": [
+          307.0,
+          131.0,
+          629.0,
+          380.0
+        ],
+        "main_actor": 1.0,
+        "selected": true
+      },
+      {
+        "class_id": 0,
+        "label": "shaking hands",
+        "start_frame": 3235,
+        "end_frame": 3345,
+        "start": 107.83333333333333,
+        "end": 111.5,
+        "box": [
+          350.0,
+          135.0,
+          640.0,
+          360.0
+        ],
+        "main_actor": -1.0,
+        "selected": true
+      },
+      {
+        "class_id": 1,
+        "label": "hugging",
+        "start_frame": 3363,
+        "end_frame": 3480,
+        "start": 112.1,
+        "end": 116.0,
+        "box": [
+          330.0,
+          125.0,
+          630.0,
+          365.0
+        ],
+        "main_actor": -1.0,
+        "selected": true
+      },
+      {
+        "class_id": 4,
+        "label": "punching",
+        "start_frame": 2615,
+        "end_frame": 2740,
+        "start": 87.16666666666667,
+        "end": 91.33333333333333,
+        "box": [
+          30.0,
+          172.0,
+          275.0,
+          445.0
+        ],
+        "main_actor": "",
+        "selected": false
+      },
+      {
+        "class_id": 1,
+        "label": "hugging",
+        "start_frame": 2740,
+        "end_frame": 2875,
+        "start": 91.33333333333333,
+        "end": 95.83333333333333,
+        "box": [
+          60.0,
+          175.0,
+          285.0,
+          445.0
+        ],
+        "main_actor": "",
+        "selected": false
+      },
+      {
+        "class_id": 2,
+        "label": "kicking",
+        "start_frame": 2875,
+        "end_frame": 3000,
+        "start": 95.83333333333333,
+        "end": 100.0,
+        "box": [
+          35.0,
+          170.0,
+          285.0,
+          455.0
+        ],
+        "main_actor": "",
+        "selected": false
+      },
+      {
+        "class_id": 3,
+        "label": "pointing",
+        "start_frame": 3000,
+        "end_frame": 3095,
+        "start": 100.0,
+        "end": 103.16666666666667,
+        "box": [
+          45.0,
+          165.0,
+          280.0,
+          442.0
+        ],
+        "main_actor": "",
+        "selected": false
+      },
+      {
+        "class_id": 0,
+        "label": "shaking hands",
+        "start_frame": 3095,
+        "end_frame": 3200,
+        "start": 103.16666666666667,
+        "end": 106.66666666666667,
+        "box": [
+          45.0,
+          175.0,
+          292.0,
+          443.0
+        ],
+        "main_actor": "",
+        "selected": false
+      },
+      {
+        "class_id": 5,
+        "label": "pushing",
+        "start_frame": 3200,
+        "end_frame": 3365,
+        "start": 106.66666666666667,
+        "end": 112.16666666666667,
+        "box": [
+          0.0,
+          200.0,
+          250.0,
+          450.0
+        ],
+        "main_actor": "",
+        "selected": false
+      }
+    ],
+    "others": []
+  },
+  {
+    "id": "seq11",
+    "file": "continuous\\set2\\seq11.avi",
+    "split": "held-out",
+    "fps": 30.0,
+    "frame_count": 1204.0,
+    "duration": 40.13333333333333,
+    "sha256": "d8739306ae2c7410d279a7fc15c5324c0aaf5b4521697259559ef2816843ec7d",
+    "events": [
+      {
+        "class_id": 4,
+        "label": "punching",
+        "start_frame": 158,
+        "end_frame": 225,
+        "start": 5.266666666666667,
+        "end": 7.5,
+        "box": [
+          168.0,
+          119.0,
+          444.0,
+          357.0
+        ],
+        "main_actor": 1.0,
+        "selected": true
+      },
+      {
+        "class_id": 2,
+        "label": "kicking",
+        "start_frame": 326,
+        "end_frame": 390,
+        "start": 10.866666666666667,
+        "end": 13.0,
+        "box": [
+          214.0,
+          116.0,
+          500.0,
+          362.0
+        ],
+        "main_actor": 1.0,
+        "selected": true
+      },
+      {
+        "class_id": 5,
+        "label": "pushing",
+        "start_frame": 435,
+        "end_frame": 490,
+        "start": 14.5,
+        "end": 16.333333333333332,
+        "box": [
+          0.0,
+          120.0,
+          495.0,
+          375.0
+        ],
+        "main_actor": 1.0,
+        "selected": true
+      },
+      {
+        "class_id": 0,
+        "label": "shaking hands",
+        "start_frame": 568,
+        "end_frame": 664,
+        "start": 18.933333333333334,
+        "end": 22.133333333333333,
+        "box": [
+          245.0,
+          125.0,
+          478.0,
+          362.0
+        ],
+        "main_actor": -1.0,
+        "selected": true
+      },
+      {
+        "class_id": 3,
+        "label": "pointing",
+        "start_frame": 683,
+        "end_frame": 760,
+        "start": 22.766666666666666,
+        "end": 25.333333333333332,
+        "box": [
+          349.0,
+          125.0,
+          495.0,
+          368.0
+        ],
+        "main_actor": 1.0,
+        "selected": true
+      },
+      {
+        "class_id": 1,
+        "label": "hugging",
+        "start_frame": 798,
+        "end_frame": 900,
+        "start": 26.6,
+        "end": 30.0,
+        "box": [
+          240.0,
+          126.0,
+          488.0,
+          367.0
+        ],
+        "main_actor": -1.0,
+        "selected": true
+      }
+    ],
+    "others": []
+  },
+  {
+    "id": "seq12",
+    "file": "continuous\\set2\\seq12.avi",
+    "split": "held-out",
+    "fps": 30.0,
+    "frame_count": 2676.0,
+    "duration": 89.2,
+    "sha256": "ef9b93c16b716e9cf4c53404a1330c5b32c98e270c2f1d0d5b7d03cc95bd9bb4",
+    "events": [
+      {
+        "class_id": 0,
+        "label": "shaking hands",
+        "start_frame": 1205,
+        "end_frame": 1323,
+        "start": 40.166666666666664,
+        "end": 44.1,
+        "box": [
+          140.0,
+          114.0,
+          448.0,
+          381.0
+        ],
+        "main_actor": -1.0,
+        "selected": true
+      },
+      {
+        "class_id": 3,
+        "label": "pointing",
+        "start_frame": 1380,
+        "end_frame": 1475,
+        "start": 46.0,
+        "end": 49.166666666666664,
+        "box": [
+          180.0,
+          160.0,
+          320.0,
+          375.0
+        ],
+        "main_actor": 0.0,
+        "selected": true
+      },
+      {
+        "class_id": 5,
+        "label": "pushing",
+        "start_frame": 1540,
+        "end_frame": 1613,
+        "start": 51.333333333333336,
+        "end": 53.766666666666666,
+        "box": [
+          161.0,
+          123.0,
+          584.0,
+          368.0
+        ],
+        "main_actor": 0.0,
+        "selected": true
+      },
+      {
+        "class_id": 1,
+        "label": "hugging",
+        "start_frame": 1899,
+        "end_frame": 2006,
+        "start": 63.3,
+        "end": 66.86666666666666,
+        "box": [
+          184.0,
+          122.0,
+          434.0,
+          391.0
+        ],
+        "main_actor": -1.0,
+        "selected": true
+      },
+      {
+        "class_id": 4,
+        "label": "punching",
+        "start_frame": 2065,
+        "end_frame": 2087,
+        "start": 68.83333333333333,
+        "end": 69.56666666666666,
+        "box": [
+          165.0,
+          127.0,
+          507.0,
+          388.0
+        ],
+        "main_actor": 0.0,
+        "selected": true
+      },
+      {
+        "class_id": 2,
+        "label": "kicking",
+        "start_frame": 2276,
+        "end_frame": 2320,
+        "start": 75.86666666666666,
+        "end": 77.33333333333333,
+        "box": [
+          110.0,
+          101.0,
+          415.0,
+          395.0
+        ],
+        "main_actor": 0.0,
+        "selected": true
+      }
+    ],
+    "others": []
+  },
+  {
+    "id": "seq13",
+    "file": "continuous\\set2\\seq13.avi",
+    "split": "held-out",
+    "fps": 30.0,
+    "frame_count": 2229.0,
+    "duration": 74.3,
+    "sha256": "12038510ae1da09acea2cd83b0f61443a765121f53b9d7a22ea711c18a5d559f",
+    "events": [
+      {
+        "class_id": 4,
+        "label": "punching",
+        "start_frame": 920,
+        "end_frame": 970,
+        "start": 30.666666666666668,
+        "end": 32.333333333333336,
+        "box": [
+          10.0,
+          117.0,
+          500.0,
+          418.0
+        ],
+        "main_actor": 1.0,
+        "selected": true
+      },
+      {
+        "class_id": 2,
+        "label": "kicking",
+        "start_frame": 1056,
+        "end_frame": 1109,
+        "start": 35.2,
+        "end": 36.96666666666667,
+        "box": [
+          10.0,
+          136.0,
+          526.0,
+          400.0
+        ],
+        "main_actor": 1.0,
+        "selected": true
+      },
+      {
+        "class_id": 1,
+        "label": "hugging",
+        "start_frame": 1257,
+        "end_frame": 1350,
+        "start": 41.9,
+        "end": 45.0,
+        "box": [
+          177.0,
+          134.0,
+          566.0,
+          409.0
+        ],
+        "main_actor": -1.0,
+        "selected": true
+      },
+      {
+        "class_id": 3,
+        "label": "pointing",
+        "start_frame": 1409,
+        "end_frame": 1530,
+        "start": 46.96666666666667,
+        "end": 51.0,
+        "box": [
+          408.0,
+          175.0,
+          614.0,
+          425.0
+        ],
+        "main_actor": 1.0,
+        "selected": true
+      },
+      {
+        "class_id": 5,
+        "label": "pushing",
+        "start_frame": 1634,
+        "end_frame": 1690,
+        "start": 54.46666666666667,
+        "end": 56.333333333333336,
+        "box": [
+          49.0,
+          147.0,
+          552.0,
+          410.0
+        ],
+        "main_actor": 1.0,
+        "selected": true
+      },
+      {
+        "class_id": 0,
+        "label": "shaking hands",
+        "start_frame": 1796,
+        "end_frame": 1885,
+        "start": 59.86666666666667,
+        "end": 62.833333333333336,
+        "box": [
+          201.0,
+          161.0,
+          602.0,
+          417.0
+        ],
+        "main_actor": -1.0,
+        "selected": true
+      }
+    ],
+    "others": []
+  },
+  {
+    "id": "seq14",
+    "file": "continuous\\set2\\seq14.avi",
+    "split": "held-out",
+    "fps": 30.0,
+    "frame_count": 2409.0,
+    "duration": 80.3,
+    "sha256": "59b4db7d96cd01914ac3ec30dd4276bf6134e1f714d15b3e44fcab1bca08654a",
+    "events": [
+      {
+        "class_id": 0,
+        "label": "shaking hands",
+        "start_frame": 1175,
+        "end_frame": 1275,
+        "start": 39.166666666666664,
+        "end": 42.5,
+        "box": [
+          202.0,
+          103.0,
+          495.0,
+          361.0
+        ],
+        "main_actor": -1.0,
+        "selected": true
+      },
+      {
+        "class_id": 1,
+        "label": "hugging",
+        "start_frame": 1335,
+        "end_frame": 1455,
+        "start": 44.5,
+        "end": 48.5,
+        "box": [
+          165.0,
+          97.0,
+          470.0,
+          365.0
+        ],
+        "main_actor": -1.0,
+        "selected": true
+      },
+      {
+        "class_id": 5,
+        "label": "pushing",
+        "start_frame": 1480,
+        "end_frame": 1555,
+        "start": 49.333333333333336,
+        "end": 51.833333333333336,
+        "box": [
+          1.0,
+          107.0,
+          479.0,
+          365.0
+        ],
+        "main_actor": 1.0,
+        "selected": true
+      },
+      {
+        "class_id": 3,
+        "label": "pointing",
+        "start_frame": 1645,
+        "end_frame": 1730,
+        "start": 54.833333333333336,
+        "end": 57.666666666666664,
+        "box": [
+          354.0,
+          122.0,
+          493.0,
+          363.0
+        ],
+        "main_actor": 1.0,
+        "selected": true
+      },
+      {
+        "class_id": 4,
+        "label": "punching",
+        "start_frame": 1757,
+        "end_frame": 1825,
+        "start": 58.56666666666667,
+        "end": 60.833333333333336,
+        "box": [
+          62.0,
+          112.0,
+          482.0,
+          350.0
+        ],
+        "main_actor": 1.0,
+        "selected": true
+      },
+      {
+        "class_id": 2,
+        "label": "kicking",
+        "start_frame": 1880,
+        "end_frame": 1925,
+        "start": 62.666666666666664,
+        "end": 64.16666666666667,
+        "box": [
+          182.0,
+          108.0,
+          500.0,
+          365.0
+        ],
+        "main_actor": 1.0,
+        "selected": true
+      },
+      {
+        "class_id": 0,
+        "label": "shaking hands",
+        "start_frame": 2010,
+        "end_frame": 2075,
+        "start": 67.0,
+        "end": 69.16666666666667,
+        "box": [
+          193.0,
+          89.0,
+          446.0,
+          357.0
+        ],
+        "main_actor": "",
+        "selected": false
+      }
+    ],
+    "others": []
+  },
+  {
+    "id": "seq15",
+    "file": "continuous\\set2\\seq15.avi",
+    "split": "held-out",
+    "fps": 30.0,
+    "frame_count": 2318.0,
+    "duration": 77.26666666666667,
+    "sha256": "24e51525202b87e66944d40c1476f3e5b9689c89968158b9c6b7d8643dba2d0d",
+    "events": [
+      {
+        "class_id": 1,
+        "label": "hugging",
+        "start_frame": 930,
+        "end_frame": 1032,
+        "start": 31.0,
+        "end": 34.4,
+        "box": [
+          191.0,
+          114.0,
+          506.0,
+          377.0
+        ],
+        "main_actor": -1.0,
+        "selected": true
+      },
+      {
+        "class_id": 0,
+        "label": "shaking hands",
+        "start_frame": 1137,
+        "end_frame": 1205,
+        "start": 37.9,
+        "end": 40.166666666666664,
+        "box": [
+          175.0,
+          114.0,
+          517.0,
+          383.0
+        ],
+        "main_actor": -1.0,
+        "selected": true
+      },
+      {
+        "class_id": 4,
+        "label": "punching",
+        "start_frame": 1260,
+        "end_frame": 1320,
+        "start": 42.0,
+        "end": 44.0,
+        "box": [
+          201.0,
+          129.0,
+          611.0,
+          375.0
+        ],
+        "main_actor": 0.0,
+        "selected": true
+      },
+      {
+        "class_id": 2,
+        "label": "kicking",
+        "start_frame": 1380,
+        "end_frame": 1430,
+        "start": 46.0,
+        "end": 47.666666666666664,
+        "box": [
+          202.0,
+          114.0,
+          616.0,
+          380.0
+        ],
+        "main_actor": 0.0,
+        "selected": true
+      },
+      {
+        "class_id": 3,
+        "label": "pointing",
+        "start_frame": 1500,
+        "end_frame": 1558,
+        "start": 50.0,
+        "end": 51.93333333333333,
+        "box": [
+          176.0,
+          130.0,
+          360.0,
+          370.0
+        ],
+        "main_actor": 0.0,
+        "selected": true
+      },
+      {
+        "class_id": 5,
+        "label": "pushing",
+        "start_frame": 1815,
+        "end_frame": 1885,
+        "start": 60.5,
+        "end": 62.833333333333336,
+        "box": [
+          190.0,
+          108.0,
+          619.0,
+          372.0
+        ],
+        "main_actor": 0.0,
+        "selected": true
+      }
+    ],
+    "others": []
+  },
+  {
+    "id": "seq16",
+    "file": "continuous\\set2\\seq16.avi",
+    "split": "held-out",
+    "fps": 30.0,
+    "frame_count": 2140.0,
+    "duration": 71.33333333333333,
+    "sha256": "c2aa45e1a80f8b9d30ecdc65af04dbcfb5325ffb2f081e9521827081974bff1d",
+    "events": [
+      {
+        "class_id": 3,
+        "label": "pointing",
+        "start_frame": 345,
+        "end_frame": 440,
+        "start": 11.5,
+        "end": 14.666666666666666,
+        "box": [
+          200.0,
+          150.0,
+          355.0,
+          395.0
+        ],
+        "main_actor": 0.0,
+        "selected": true
+      },
+      {
+        "class_id": 0,
+        "label": "shaking hands",
+        "start_frame": 470,
+        "end_frame": 570,
+        "start": 15.666666666666666,
+        "end": 19.0,
+        "box": [
+          131.0,
+          126.0,
+          482.0,
+          397.0
+        ],
+        "main_actor": -1.0,
+        "selected": true
+      },
+      {
+        "class_id": 1,
+        "label": "hugging",
+        "start_frame": 630,
+        "end_frame": 720,
+        "start": 21.0,
+        "end": 24.0,
+        "box": [
+          182.0,
+          147.0,
+          494.0,
+          416.0
+        ],
+        "main_actor": -1.0,
+        "selected": true
+      },
+      {
+        "class_id": 4,
+        "label": "punching",
+        "start_frame": 810,
+        "end_frame": 854,
+        "start": 27.0,
+        "end": 28.466666666666665,
+        "box": [
+          145.0,
+          155.0,
+          624.0,
+          392.0
+        ],
+        "main_actor": 0.0,
+        "selected": true
+      },
+      {
+        "class_id": 2,
+        "label": "kicking",
+        "start_frame": 1000,
+        "end_frame": 1075,
+        "start": 33.333333333333336,
+        "end": 35.833333333333336,
+        "box": [
+          151.0,
+          138.0,
+          536.0,
+          413.0
+        ],
+        "main_actor": 0.0,
+        "selected": true
+      },
+      {
+        "class_id": 5,
+        "label": "pushing",
+        "start_frame": 1360,
+        "end_frame": 1445,
+        "start": 45.333333333333336,
+        "end": 48.166666666666664,
+        "box": [
+          131.0,
+          147.0,
+          720.0,
+          400.0
+        ],
+        "main_actor": 0.0,
+        "selected": true
+      },
+      {
+        "class_id": 0,
+        "label": "shaking hands",
+        "start_frame": 1626,
+        "end_frame": 1727,
+        "start": 54.2,
+        "end": 57.56666666666667,
+        "box": [
+          131.0,
+          126.0,
+          482.0,
+          397.0
+        ],
+        "main_actor": "",
+        "selected": false
+      }
+    ],
+    "others": []
+  },
+  {
+    "id": "seq17",
+    "file": "continuous\\set2\\seq17.avi",
+    "split": "held-out",
+    "fps": 30.0,
+    "frame_count": 2141.0,
+    "duration": 71.36666666666666,
+    "sha256": "bb0f15b8ee20160b72a08da47f637d4c0061554b056cd2ba0f8209b9eba97198",
+    "events": [
+      {
+        "class_id": 1,
+        "label": "hugging",
+        "start_frame": 660,
+        "end_frame": 775,
+        "start": 22.0,
+        "end": 25.833333333333332,
+        "box": [
+          185.0,
+          153.0,
+          481.0,
+          385.0
+        ],
+        "main_actor": -1.0,
+        "selected": true
+      },
+      {
+        "class_id": 0,
+        "label": "shaking hands",
+        "start_frame": 800,
+        "end_frame": 908,
+        "start": 26.666666666666668,
+        "end": 30.266666666666666,
+        "box": [
+          185.0,
+          150.0,
+          465.0,
+          385.0
+        ],
+        "main_actor": -1.0,
+        "selected": true
+      },
+      {
+        "class_id": 3,
+        "label": "pointing",
+        "start_frame": 975,
+        "end_frame": 1025,
+        "start": 32.5,
+        "end": 34.166666666666664,
+        "box": [
+          315.0,
+          150.0,
+          465.0,
+          370.0
+        ],
+        "main_actor": 1.0,
+        "selected": true
+      },
+      {
+        "class_id": 5,
+        "label": "pushing",
+        "start_frame": 1060,
+        "end_frame": 1125,
+        "start": 35.333333333333336,
+        "end": 37.5,
+        "box": [
+          65.0,
+          140.0,
+          450.0,
+          400.0
+        ],
+        "main_actor": 1.0,
+        "selected": true
+      },
+      {
+        "class_id": 4,
+        "label": "punching",
+        "start_frame": 1358,
+        "end_frame": 1415,
+        "start": 45.266666666666666,
+        "end": 47.166666666666664,
+        "box": [
+          21.0,
+          145.0,
+          410.0,
+          385.0
+        ],
+        "main_actor": 1.0,
+        "selected": true
+      },
+      {
+        "class_id": 2,
+        "label": "kicking",
+        "start_frame": 1670,
+        "end_frame": 1720,
+        "start": 55.666666666666664,
+        "end": 57.333333333333336,
+        "box": [
+          140.0,
+          140.0,
+          485.0,
+          395.0
+        ],
+        "main_actor": 1.0,
+        "selected": true
+      },
+      {
+        "class_id": 3,
+        "label": "pointing",
+        "start_frame": 1200,
+        "end_frame": 1287,
+        "start": 40.0,
+        "end": 42.9,
+        "box": [
+          271.0,
+          147.0,
+          438.0,
+          368.0
+        ],
+        "main_actor": "",
+        "selected": false
+      },
+      {
+        "class_id": 2,
+        "label": "kicking",
+        "start_frame": 1515,
+        "end_frame": 1610,
+        "start": 50.5,
+        "end": 53.666666666666664,
+        "box": [
+          172.0,
+          149.0,
+          463.0,
+          381.0
+        ],
+        "main_actor": "",
+        "selected": false
+      }
+    ],
+    "others": []
+  },
+  {
+    "id": "seq18",
+    "file": "continuous\\set2\\seq18.avi",
+    "split": "held-out",
+    "fps": 30.0,
+    "frame_count": 2006.0,
+    "duration": 66.86666666666666,
+    "sha256": "82bc29de91e7698f48b78fb66ef42dc457592c397f48ceee17c5ca86390cbc8e",
+    "events": [
+      {
+        "class_id": 2,
+        "label": "kicking",
+        "start_frame": 220,
+        "end_frame": 285,
+        "start": 7.333333333333333,
+        "end": 9.5,
+        "box": [
+          168.0,
+          127.0,
+          507.0,
+          361.0
+        ],
+        "main_actor": 1.0,
+        "selected": true
+      },
+      {
+        "class_id": 4,
+        "label": "punching",
+        "start_frame": 315,
+        "end_frame": 383,
+        "start": 10.5,
+        "end": 12.766666666666667,
+        "box": [
+          115.0,
+          125.0,
+          530.0,
+          391.0
+        ],
+        "main_actor": 1.0,
+        "selected": true
+      },
+      {
+        "class_id": 1,
+        "label": "hugging",
+        "start_frame": 440,
+        "end_frame": 565,
+        "start": 14.666666666666666,
+        "end": 18.833333333333332,
+        "box": [
+          215.0,
+          130.0,
+          510.0,
+          380.0
+        ],
+        "main_actor": -1.0,
+        "selected": true
+      },
+      {
+        "class_id": 3,
+        "label": "pointing",
+        "start_frame": 595,
+        "end_frame": 698,
+        "start": 19.833333333333332,
+        "end": 23.266666666666666,
+        "box": [
+          370.0,
+          140.0,
+          520.0,
+          380.0
+        ],
+        "main_actor": 1.0,
+        "selected": true
+      },
+      {
+        "class_id": 5,
+        "label": "pushing",
+        "start_frame": 720,
+        "end_frame": 825,
+        "start": 24.0,
+        "end": 27.5,
+        "box": [
+          85.0,
+          138.0,
+          515.0,
+          380.0
+        ],
+        "main_actor": 1.0,
+        "selected": true
+      },
+      {
+        "class_id": 0,
+        "label": "shaking hands",
+        "start_frame": 875,
+        "end_frame": 970,
+        "start": 29.166666666666668,
+        "end": 32.333333333333336,
+        "box": [
+          170.0,
+          120.0,
+          520.0,
+          380.0
+        ],
+        "main_actor": -1.0,
+        "selected": true
+      },
+      {
+        "class_id": 1,
+        "label": "hugging",
+        "start_frame": 75,
+        "end_frame": 195,
+        "start": 2.5,
+        "end": 6.5,
+        "box": [
+          135.0,
+          39.0,
+          341.0,
+          261.0
+        ],
+        "main_actor": "",
+        "selected": false
+      },
+      {
+        "class_id": 0,
+        "label": "shaking hands",
+        "start_frame": 215,
+        "end_frame": 320,
+        "start": 7.166666666666667,
+        "end": 10.666666666666666,
+        "box": [
+          136.0,
+          33.0,
+          372.0,
+          256.0
+        ],
+        "main_actor": "",
+        "selected": false
+      },
+      {
+        "class_id": 3,
+        "label": "pointing",
+        "start_frame": 320,
+        "end_frame": 392,
+        "start": 10.666666666666666,
+        "end": 13.066666666666666,
+        "box": [
+          268.0,
+          41.0,
+          375.0,
+          247.0
+        ],
+        "main_actor": "",
+        "selected": false
+      },
+      {
+        "class_id": 3,
+        "label": "pointing",
+        "start_frame": 331,
+        "end_frame": 381,
+        "start": 11.033333333333333,
+        "end": 12.7,
+        "box": [
+          145.0,
+          43.0,
+          268.0,
+          257.0
+        ],
+        "main_actor": "",
+        "selected": false
+      },
+      {
+        "class_id": 3,
+        "label": "pointing",
+        "start_frame": 393,
+        "end_frame": 465,
+        "start": 13.1,
+        "end": 15.5,
+        "box": [
+          268.0,
+          41.0,
+          375.0,
+          247.0
+        ],
+        "main_actor": "",
+        "selected": false
+      },
+      {
+        "class_id": 3,
+        "label": "pointing",
+        "start_frame": 500,
+        "end_frame": 565,
+        "start": 16.666666666666668,
+        "end": 18.833333333333332,
+        "box": [
+          145.0,
+          43.0,
+          268.0,
+          257.0
+        ],
+        "main_actor": "",
+        "selected": false
+      },
+      {
+        "class_id": 0,
+        "label": "shaking hands",
+        "start_frame": 645,
+        "end_frame": 745,
+        "start": 21.5,
+        "end": 24.833333333333332,
+        "box": [
+          146.0,
+          36.0,
+          370.0,
+          254.0
+        ],
+        "main_actor": "",
+        "selected": false
+      },
+      {
+        "class_id": 5,
+        "label": "pushing",
+        "start_frame": 780,
+        "end_frame": 860,
+        "start": 26.0,
+        "end": 28.666666666666668,
+        "box": [
+          140.0,
+          25.0,
+          524.0,
+          253.0
+        ],
+        "main_actor": "",
+        "selected": false
+      },
+      {
+        "class_id": 5,
+        "label": "pushing",
+        "start_frame": 935,
+        "end_frame": 995,
+        "start": 31.166666666666668,
+        "end": 33.166666666666664,
+        "box": [
+          1.0,
+          25.0,
+          398.0,
+          253.0
+        ],
+        "main_actor": "",
+        "selected": false
+      }
+    ],
+    "others": []
+  },
+  {
+    "id": "seq19",
+    "file": "continuous\\set2\\seq19.avi",
+    "split": "held-out",
+    "fps": 30.0,
+    "frame_count": 1472.0,
+    "duration": 49.06666666666667,
+    "sha256": "76c9ec76b92c2db9b88810d94b8a3920fd451aafa0d352ff91f017a7ac8c3e7c",
+    "events": [
+      {
+        "class_id": 0,
+        "label": "shaking hands",
+        "start_frame": 285,
+        "end_frame": 390,
+        "start": 9.5,
+        "end": 13.0,
+        "box": [
+          240.0,
+          135.0,
+          535.0,
+          380.0
+        ],
+        "main_actor": -1.0,
+        "selected": true
+      },
+      {
+        "class_id": 1,
+        "label": "hugging",
+        "start_frame": 415,
+        "end_frame": 520,
+        "start": 13.833333333333334,
+        "end": 17.333333333333332,
+        "box": [
+          268.0,
+          137.0,
+          535.0,
+          380.0
+        ],
+        "main_actor": -1.0,
+        "selected": true
+      },
+      {
+        "class_id": 4,
+        "label": "punching",
+        "start_frame": 564,
+        "end_frame": 620,
+        "start": 18.8,
+        "end": 20.666666666666668,
+        "box": [
+          280.0,
+          143.0,
+          649.0,
+          386.0
+        ],
+        "main_actor": 0.0,
+        "selected": true
+      },
+      {
+        "class_id": 3,
+        "label": "pointing",
+        "start_frame": 670,
+        "end_frame": 750,
+        "start": 22.333333333333332,
+        "end": 25.0,
+        "box": [
+          278.0,
+          160.0,
+          420.0,
+          385.0
+        ],
+        "main_actor": 0.0,
+        "selected": true
+      },
+      {
+        "class_id": 5,
+        "label": "pushing",
+        "start_frame": 775,
+        "end_frame": 840,
+        "start": 25.833333333333332,
+        "end": 28.0,
+        "box": [
+          278.0,
+          144.0,
+          719.0,
+          380.0
+        ],
+        "main_actor": 0.0,
+        "selected": true
+      },
+      {
+        "class_id": 2,
+        "label": "kicking",
+        "start_frame": 931,
+        "end_frame": 988,
+        "start": 31.033333333333335,
+        "end": 32.93333333333333,
+        "box": [
+          230.0,
+          140.0,
+          640.0,
+          390.0
+        ],
+        "main_actor": 0.0,
+        "selected": true
+      },
+      {
+        "class_id": 3,
+        "label": "pointing",
+        "start_frame": 121,
+        "end_frame": 185,
+        "start": 4.033333333333333,
+        "end": 6.166666666666667,
+        "box": [
+          388.0,
+          142.0,
+          530.0,
+          366.0
+        ],
+        "main_actor": "",
+        "selected": false
+      },
+      {
+        "class_id": 0,
+        "label": "shaking hands",
+        "start_frame": 360,
+        "end_frame": 445,
+        "start": 12.0,
+        "end": 14.833333333333334,
+        "box": [
+          125.0,
+          42.0,
+          390.0,
+          270.0
+        ],
+        "main_actor": "",
+        "selected": false
+      },
+      {
+        "class_id": 3,
+        "label": "pointing",
+        "start_frame": 445,
+        "end_frame": 520,
+        "start": 14.833333333333334,
+        "end": 17.333333333333332,
+        "box": [
+          259.0,
+          48.0,
+          391.0,
+          255.0
+        ],
+        "main_actor": "",
+        "selected": false
+      },
+      {
+        "class_id": 3,
+        "label": "pointing",
+        "start_frame": 520,
+        "end_frame": 600,
+        "start": 17.333333333333332,
+        "end": 20.0,
+        "box": [
+          107.0,
+          50.0,
+          245.0,
+          268.0
+        ],
+        "main_actor": "",
+        "selected": false
+      },
+      {
+        "class_id": 5,
+        "label": "pushing",
+        "start_frame": 655,
+        "end_frame": 730,
+        "start": 21.833333333333332,
+        "end": 24.333333333333332,
+        "box": [
+          1.0,
+          41.0,
+          385.0,
+          270.0
+        ],
+        "main_actor": "",
+        "selected": false
+      },
+      {
+        "class_id": 5,
+        "label": "pushing",
+        "start_frame": 780,
+        "end_frame": 835,
+        "start": 26.0,
+        "end": 27.833333333333332,
+        "box": [
+          67.0,
+          40.0,
+          475.0,
+          270.0
+        ],
+        "main_actor": "",
+        "selected": false
+      },
+      {
+        "class_id": 2,
+        "label": "kicking",
+        "start_frame": 946,
+        "end_frame": 1008,
+        "start": 31.533333333333335,
+        "end": 33.6,
+        "box": [
+          1.0,
+          28.0,
+          470.0,
+          262.0
+        ],
+        "main_actor": "",
+        "selected": false
+      }
+    ],
+    "others": []
+  },
+  {
+    "id": "seq20",
+    "file": "continuous\\set2\\seq20.avi",
+    "split": "held-out",
+    "fps": 30.0,
+    "frame_count": 1873.0,
+    "duration": 62.43333333333333,
+    "sha256": "2f43979c5c00e7dae94246b88bf922cb01beaed9077a9bd57f39b2d03f4f2b87",
+    "events": [
+      {
+        "class_id": 1,
+        "label": "hugging",
+        "start_frame": 495,
+        "end_frame": 597,
+        "start": 16.5,
+        "end": 19.9,
+        "box": [
+          236.0,
+          175.0,
+          491.0,
+          400.0
+        ],
+        "main_actor": -1.0,
+        "selected": true
+      },
+      {
+        "class_id": 0,
+        "label": "shaking hands",
+        "start_frame": 635,
+        "end_frame": 710,
+        "start": 21.166666666666668,
+        "end": 23.666666666666668,
+        "box": [
+          236.0,
+          168.0,
+          530.0,
+          403.0
+        ],
+        "main_actor": -1.0,
+        "selected": true
+      },
+      {
+        "class_id": 5,
+        "label": "pushing",
+        "start_frame": 822,
+        "end_frame": 890,
+        "start": 27.4,
+        "end": 29.666666666666668,
+        "box": [
+          245.0,
+          168.0,
+          642.0,
+          400.0
+        ],
+        "main_actor": 0.0,
+        "selected": true
+      },
+      {
+        "class_id": 3,
+        "label": "pointing",
+        "start_frame": 1104,
+        "end_frame": 1165,
+        "start": 36.8,
+        "end": 38.833333333333336,
+        "box": [
+          240.0,
+          180.0,
+          370.0,
+          400.0
+        ],
+        "main_actor": 0.0,
+        "selected": true
+      },
+      {
+        "class_id": 4,
+        "label": "punching",
+        "start_frame": 1390,
+        "end_frame": 1435,
+        "start": 46.333333333333336,
+        "end": 47.833333333333336,
+        "box": [
+          270.0,
+          171.0,
+          620.0,
+          405.0
+        ],
+        "main_actor": 0.0,
+        "selected": true
+      },
+      {
+        "class_id": 2,
+        "label": "kicking",
+        "start_frame": 1506,
+        "end_frame": 1565,
+        "start": 50.2,
+        "end": 52.166666666666664,
+        "box": [
+          205.0,
+          162.0,
+          530.0,
+          410.0
+        ],
+        "main_actor": 0.0,
+        "selected": true
+      },
+      {
+        "class_id": 0,
+        "label": "shaking hands",
+        "start_frame": 560,
+        "end_frame": 670,
+        "start": 18.666666666666668,
+        "end": 22.333333333333332,
+        "box": [
+          127.0,
+          27.0,
+          435.0,
+          294.0
+        ],
+        "main_actor": "",
+        "selected": false
+      },
+      {
+        "class_id": 3,
+        "label": "pointing",
+        "start_frame": 700,
+        "end_frame": 791,
+        "start": 23.333333333333332,
+        "end": 26.366666666666667,
+        "box": [
+          245.0,
+          42.0,
+          428.0,
+          252.0
+        ],
+        "main_actor": "",
+        "selected": false
+      },
+      {
+        "class_id": 5,
+        "label": "pushing",
+        "start_frame": 837,
+        "end_frame": 890,
+        "start": 27.9,
+        "end": 29.666666666666668,
+        "box": [
+          130.0,
+          10.0,
+          513.0,
+          295.0
+        ],
+        "main_actor": "",
+        "selected": false
+      },
+      {
+        "class_id": 5,
+        "label": "pushing",
+        "start_frame": 938,
+        "end_frame": 1010,
+        "start": 31.266666666666666,
+        "end": 33.666666666666664,
+        "box": [
+          1.0,
+          35.0,
+          386.0,
+          305.0
+        ],
+        "main_actor": "",
+        "selected": false
+      },
+      {
+        "class_id": 3,
+        "label": "pointing",
+        "start_frame": 1047,
+        "end_frame": 1115,
+        "start": 34.9,
+        "end": 37.166666666666664,
+        "box": [
+          60.0,
+          62.0,
+          250.0,
+          300.0
+        ],
+        "main_actor": "",
+        "selected": false
+      },
+      {
+        "class_id": 4,
+        "label": "punching",
+        "start_frame": 1270,
+        "end_frame": 1325,
+        "start": 42.333333333333336,
+        "end": 44.166666666666664,
+        "box": [
+          1.0,
+          31.0,
+          372.0,
+          303.0
+        ],
+        "main_actor": "",
+        "selected": false
+      }
+    ],
+    "others": []
+  }
+]

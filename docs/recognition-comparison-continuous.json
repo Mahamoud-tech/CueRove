@@ -1,0 +1,94 @@
+{
+  "complete": true,
+  "inference": "Fresh complete production pipeline on a full 40.13-second annotated source; no mocks",
+  "rows": [
+    {
+      "id": "seq11",
+      "query": "a person shaking hands with another person",
+      "expected": [
+        [
+          18.933333333333334,
+          22.133333333333333
+        ]
+      ],
+      "predicted": [
+        [
+          18.0,
+          23.0
+        ],
+        [
+          28.0,
+          31.0
+        ]
+      ],
+      "checks": 40,
+      "at_03": {
+        "TP": 1,
+        "FP": 1,
+        "FN": 0,
+        "ignored": 0
+      },
+      "at_05": {
+        "TP": 1,
+        "FP": 1,
+        "FN": 0,
+        "ignored": 0
+      },
+      "seconds": 39.608932999981334
+    },
+    {
+      "id": "seq11",
+      "query": "a person punching another person",
+      "expected": [
+        [
+          5.266666666666667,
+          7.5
+        ]
+      ],
+      "predicted": [
+        [
+          10.0,
+          17.0
+        ],
+        [
+          4.0,
+          8.0
+        ]
+      ],
+      "checks": 40,
+      "at_03": {
+        "TP": 1,
+        "FP": 1,
+        "FN": 0,
+        "ignored": 0
+      },
+      "at_05": {
+        "TP": 1,
+        "FP": 1,
+        "FN": 0,
+        "ignored": 0
+      },
+      "seconds": 30.47709039997426
+    },
+    {
+      "id": "seq11",
+      "query": "a person drinking from a bottle",
+      "expected": [],
+      "predicted": [],
+      "checks": 40,
+      "at_03": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 0,
+        "ignored": 0
+      },
+      "at_05": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 0,
+        "ignored": 0
+      },
+      "seconds": 30.239502599986736
+    }
+  ]
+}

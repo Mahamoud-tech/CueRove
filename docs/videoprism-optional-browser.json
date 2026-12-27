@@ -1,0 +1,7 @@
+{
+  "model": "google/videoprism-lvt-base-f16r288",
+  "optional_checker": "quality",
+  "candidates_retained": 3,
+  "checked_windows": 3,
+  "no_rendering_exceptions": true
+}

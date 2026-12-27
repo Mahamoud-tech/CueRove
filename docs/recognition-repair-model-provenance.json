@@ -1,0 +1,20 @@
+[
+  {
+    "file": "model-00001-of-00002.safetensors",
+    "revision": "be92141c8d0ceb98596a923c308ac2bbb4a7c466",
+    "source_sha256": "7c88a90e78f567460b2369a0369cc4dafbfda5607c9cb090b30fa4437b0282f2",
+    "source_bytes": 4959390584,
+    "converted_sha256": "7bac06ae644044cb488660700d79c621fe6ce19931540eabd09ba30ecf8b733c",
+    "converted_bytes": 2479730280,
+    "dtype": "BF16"
+  },
+  {
+    "file": "model-00002-of-00002.safetensors",
+    "revision": "be92141c8d0ceb98596a923c308ac2bbb4a7c466",
+    "source_sha256": "cf3d0958a8240f71054a6812038f2a6bfbe2e5124573a3b363f6b120c9a52657",
+    "source_bytes": 4027833472,
+    "converted_sha256": "0eec9866164311c5fb5a26e1f8c1f9f9998c457fe63501b9726d95acdc4bf397",
+    "converted_bytes": 2013924536,
+    "dtype": "BF16"
+  }
+]

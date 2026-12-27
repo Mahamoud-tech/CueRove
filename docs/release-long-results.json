@@ -1,0 +1,37 @@
+{
+  "interruption_checkpoint": true,
+  "duration_seconds": 726,
+  "source_bytes": 230686720,
+  "windows": 725,
+  "preparation_seconds": 32.439680399998906,
+  "checkpoint_reused": true,
+  "preparation_rss_increase_bytes": 153415680,
+  "prepared_bytes": 8156616,
+  "search_seconds": 272.54158449999886,
+  "first_candidate": [
+    714.0,
+    716.0
+  ],
+  "top3_overlaps_insert": true,
+  "export_duration": 4.0,
+  "speech_seconds": 32.09325859999808,
+  "late_speech_words": [
+    {
+      "text": " Bye,",
+      "start": 721.616,
+      "end": 721.726
+    },
+    {
+      "text": " I'm",
+      "start": 721.726,
+      "end": 721.846
+    },
+    {
+      "text": " asleep.",
+      "start": 721.846,
+      "end": 722.006
+    }
+  ],
+  "source_unchanged": true,
+  "scope": "Engineering fixture: 12m06s composite, first six seconds of published waving footage at 11m55s and archival speech delayed to 11m55s, padded to 220 MiB. Not a natural long-video accuracy benchmark."
+}

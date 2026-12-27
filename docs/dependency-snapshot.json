@@ -1,0 +1,31 @@
+{
+  "visual": {
+    "packages_scanned": 72,
+    "findings": [
+      {
+        "package": "pillow",
+        "version": "13.0.0",
+        "id": "CVE-2026-137940",
+        "fix_versions": []
+      },
+      {
+        "package": "torch",
+        "version": "2.10.0",
+        "id": "PYSEC-2026-139",
+        "fix_versions": []
+      },
+      {
+        "package": "torch",
+        "version": "2.10.0",
+        "id": "PYSEC-2025-194",
+        "fix_versions": [
+          "2.13.0"
+        ]
+      }
+    ]
+  },
+  "speech": {
+    "packages_scanned": 26,
+    "findings": []
+  }
+}

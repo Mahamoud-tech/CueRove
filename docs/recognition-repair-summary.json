@@ -1,0 +1,91 @@
+{
+  "excerpt_queries": 768,
+  "labeled_intervals": 192,
+  "source_recordings": 92,
+  "short_intervals": {
+    "UT": {
+      "before": {
+        "positive_cases": 120,
+        "negative_cases": 360,
+        "TP": 74,
+        "FP": 16,
+        "FN": 46
+      },
+      "after": {
+        "positive_cases": 120,
+        "negative_cases": 360,
+        "TP": 94,
+        "FP": 0,
+        "FN": 26
+      }
+    },
+    "KTH": {
+      "before": {
+        "positive_cases": 72,
+        "negative_cases": 216,
+        "TP": 50,
+        "FP": 30,
+        "FN": 22
+      },
+      "after": {
+        "positive_cases": 72,
+        "negative_cases": 216,
+        "TP": 41,
+        "FP": 1,
+        "FN": 31
+      }
+    }
+  },
+  "aggregate": {
+    "before": {
+      "positive_cases": 192,
+      "negative_cases": 576,
+      "TP": 124,
+      "FP": 46,
+      "FN": 68
+    },
+    "after": {
+      "positive_cases": 192,
+      "negative_cases": 576,
+      "TP": 135,
+      "FP": 1,
+      "FN": 57
+    }
+  },
+  "continuous_recorded_response_replay": {
+    "at_03": {
+      "TP": 19,
+      "FP": 23,
+      "FN": 5,
+      "ignored": 2
+    },
+    "at_05": {
+      "TP": 15,
+      "FP": 27,
+      "FN": 9,
+      "ignored": 2
+    }
+  },
+  "automated_tests": 84,
+  "fresh_full_source_searches": 4,
+  "browser_reported_moment": {
+    "query": "slaps",
+    "upload": true,
+    "prepare": true,
+    "profile": "quality",
+    "direct_ranges": [],
+    "related_ranges": [
+      [
+        41.0,
+        44.0
+      ]
+    ],
+    "reported_moment_found": true,
+    "exact_action_confirmed": false,
+    "checks": 230,
+    "related_label_visible": true,
+    "playback": true,
+    "no_rendering_exception": true,
+    "source_unchanged": true
+  }
+}

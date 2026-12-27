@@ -1,0 +1,108 @@
+{
+  "application_tests": {
+    "run": 161,
+    "passed": 159,
+    "optional_protocol_skipped": 2
+  },
+  "mcp_tests": {
+    "run": 9,
+    "passed": 9,
+    "overlap": 7
+  },
+  "ruff_F": "passed",
+  "range_and_recovery_after_disconnect_fix": {
+    "run": 5,
+    "passed": 5
+  },
+  "bundled_install": "passed, private Python 3.13.17; no external Python needed",
+  "isolated_main_and_speech_pip_check": "passed",
+  "native_removal_test": "Automatic approval review rejected invocation: blocked by policy. Not executed. QA application folder retained for manual cleanup; models are external.",
+  "installer_unsigned": true,
+  "second_clean_machine_tested": false,
+  "github_pushed": false,
+  "gpu": {
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "seconds": 30.918672399999195,
+    "finite_result": true,
+    "peak_cuda_bytes": 1003595264,
+    "scope": "Single-window execution smoke; not accuracy or long-video performance."
+  },
+  "installed_cpu": {
+    "bundled_python": "3.13.17",
+    "cpu_inference": true,
+    "seconds": 45.610996700001124,
+    "scope": "One-window execution check; not accuracy."
+  },
+  "layouts": {
+    "layouts": [
+      {
+        "width": 390,
+        "height": 844,
+        "no_horizontal_overflow": true
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "no_horizontal_overflow": true
+      },
+      {
+        "width": 1280,
+        "height": 720,
+        "no_horizontal_overflow": true
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "no_horizontal_overflow": true
+      }
+    ],
+    "navigation_seconds": [
+      0.132,
+      0.203,
+      0.347,
+      0.046
+    ],
+    "keyboard_focus_visible_element": true,
+    "no_rendering_errors": true
+  },
+  "launch": {
+    "FirstExit": 0,
+    "SecondExit": 0,
+    "SameServer": true,
+    "Port": 8501
+  },
+  "installed_size": {
+    "ApplicationAndPrivateRuntimesBytes": 1791150752.0,
+    "ExternalModelsBytes": 4833219640,
+    "MeasuredCombinedGB": 6.624,
+    "Note": "Includes QA derived data; excludes original videos and system Windows components"
+  },
+  "visual_browser": {
+    "real_visual_search": true,
+    "result_export": true,
+    "seconds": 8.45648810000057,
+    "no_rendering_errors": true,
+    "scope": "Execution on a simple fixture, not action accuracy."
+  },
+  "speech_browser": {
+    "fresh_install": true,
+    "clicks": [
+      "Add folder",
+      "Prepare selected in background",
+      "Open selected in workspace",
+      "Search the whole library",
+      "Prepare & find speech",
+      "Download video clip",
+      "Sources",
+      "Review",
+      "Find moments"
+    ],
+    "speech_search_and_mp4_export": true,
+    "range_playback": {
+      "duration": 9.9099
+    },
+    "mobile_no_overflow": true,
+    "no_rendering_errors": true,
+    "original_unchanged": true
+  }
+}

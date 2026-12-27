@@ -1,0 +1,23 @@
+[
+  {
+    "source": "user-provided wide recording",
+    "width": 1504,
+    "height": 832,
+    "center_crop_retained_area": 0.5531914893617021,
+    "discarded_area": 0.44680851063829785
+  },
+  {
+    "source": "KTH running",
+    "width": 160,
+    "height": 120,
+    "center_crop_retained_area": 0.75,
+    "discarded_area": 0.25
+  },
+  {
+    "source": "UT interaction clip",
+    "width": 232,
+    "height": 236,
+    "center_crop_retained_area": 0.9830508474576272,
+    "discarded_area": 0.016949152542372836
+  }
+]

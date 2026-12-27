@@ -1,0 +1,69 @@
+"""Resumable first-run dependencies/models; progress is read by the Windows setup window."""
+from pathlib import Path
+import argparse,json,os,subprocess,sys,time
+
+
+def environment_ready(python,requirements,cpu=False):
+    """Check installed pins locally; resumed setup needn't resolve packages again."""
+    if not Path(python).is_file():return False
+    pins=[]
+    for line in requirements.splitlines():
+        line=line.strip()
+        if not line or line.startswith('#'):continue
+        if '==' not in line:return False
+        pins.append(line.split('==',1))
+    code='import importlib.metadata as m,json,sys; pins=json.loads(sys.argv[1]); ok=all(m.version(n).split("+")[0]==v for n,v in pins); ok=ok and (not int(sys.argv[2]) or m.version("torch").endswith("+cpu")); raise SystemExit(0 if ok else 1)'
+    result=subprocess.run([str(python),'-I','-c',code,json.dumps(pins),str(int(cpu))],capture_output=True,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+    return result.returncode==0
+
+
+def main():
+    parser=argparse.ArgumentParser();parser.add_argument('--check',action='store_true');args=parser.parse_args()
+    root=Path(__file__).parent;config_path=root/'first-run.json';state_path=root/'setup-state.json'
+    lock=(root/'setup.lock').open('a+b')
+    if os.name=='nt':
+        import msvcrt
+        if lock.tell()==0:lock.write(b'0');lock.flush()
+        lock.seek(0)
+        try:msvcrt.locking(lock.fileno(),msvcrt.LK_NBLCK,1)
+        except OSError:raise RuntimeError('Another first-run setup is already working. Reopen its progress window.') from None
+    config=json.loads(config_path.read_text());features=config['features'];started=time.time()
+    def state(status,detail):
+        temporary=root/'setup-state.tmp'
+        temporary.write_text(json.dumps(dict(status=status,detail=detail,pid=os.getpid(),started=started)),encoding='utf-8');os.replace(temporary,state_path)
+    def run(command):subprocess.run([str(value) for value in command],check=True,cwd=root,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+    if args.check:
+        assert (root/'model-location.json').is_file() and (root/'requirements.txt').is_file()
+        state('checked','Installation configuration is valid. Dependencies and models have not been installed.');return
+    try:
+        python=root/'.venv/Scripts/python.exe'
+        state('running','Preparing the application runtime…')
+        if not python.exists():run([sys.executable,'-m','venv',root/'.venv'])
+        if not environment_ready(python,'torch==2.10.0\ntorchvision==0.25.0',cpu=True):
+            state('running','Installing the CPU runtime. This first step may take several minutes…')
+            run([python,'-m','pip','install','--no-cache-dir','torch==2.10.0','torchvision==0.25.0','--index-url','https://download.pytorch.org/whl/cpu'])
+        if not environment_ready(python,(root/'requirements.txt').read_text()):
+            state('running','Installing application dependencies…')
+            run([python,'-m','pip','install','--no-cache-dir','-r',root/'requirements.txt'])
+        if 'speech' in features:
+            state('running','Preparing speech recognition…');speech=root/'.speech-venv/Scripts/python.exe'
+            if not speech.exists():run([sys.executable,'-m','venv',root/'.speech-venv'])
+            if not environment_ready(speech,(root/'speech-requirements.txt').read_text()):run([speech,'-m','pip','install','--no-cache-dir','-r',root/'speech-requirements.txt'])
+        if 'mcp' in features:
+            state('running','Preparing the optional MCP connection…');mcp=root/'.mcp-venv/Scripts/python.exe'
+            if not mcp.exists():run([sys.executable,'-m','venv',root/'.mcp-venv'])
+            if not environment_ready(mcp,(root/'requirements-mcp.txt').read_text()):run([mcp,'-m','pip','install','--no-cache-dir','-r',root/'requirements-mcp.txt'])
+        if 'ocr' in features:
+            state('running','Preparing optional screen-text search…');ocr=root/'.ocr-venv/Scripts/python.exe'
+            if not ocr.exists():run([sys.executable,'-m','venv',root/'.ocr-venv'])
+            if not environment_ready(ocr,(root/'requirements-ocr.txt').read_text()):run([ocr,'-m','pip','install','--no-cache-dir','-r',root/'requirements-ocr.txt'])
+            run([ocr,'-m','pip','check'])
+        state('running','Checking and downloading selected models. Completed downloads are reused if setup is reopened…')
+        run([python,root/'setup_models.py',','.join(features)])
+        run([python,'-m','pip','check'])
+        config['status']='ready';config_path.write_text(json.dumps(config,indent=2));state('ready','CueRove is ready to launch.')
+    except Exception:
+        state('error','Setup did not finish. Check your connection and free space, then choose Resume setup. Completed downloads are retained.');raise
+
+
+if __name__=='__main__':main()

@@ -1,0 +1,17 @@
+{
+  "excluded": {
+    "id": "person02_handwaving_d1",
+    "family": "KTH",
+    "action": "handwaving",
+    "query": "someone moving their arms from side to side",
+    "kind": "paraphrase",
+    "expected": true,
+    "found": false,
+    "predicted": [],
+    "checker": "quality",
+    "checks": 4,
+    "raw_affirmatives": 0,
+    "seconds": 6.096814599994104
+  },
+  "reason": "Source shows repeated arm waving, not specifically horizontal side-to-side motion. Replaced with a faithful description before its result was known."
+}

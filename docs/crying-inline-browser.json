@@ -1,0 +1,40 @@
+{
+  "inline_upload": true,
+  "automatically_prepared_and_selected": true,
+  "previous_selection_preserved": true,
+  "query": "CRYING",
+  "canonical": "a person crying",
+  "checker": {
+    "model": "HuggingFaceTB/SmolVLM2-500M-Video-Instruct",
+    "revision": "4cde9d208e19519c36917aa170fffc7e381aa0ad",
+    "profile": "face"
+  },
+  "crying_ranges": [
+    [
+      123.83333333333333,
+      128.95833333333331
+    ]
+  ],
+  "other_source_matches": 0,
+  "checks": 134,
+  "face_detail_checks": 131,
+  "playback": {
+    "duration": 128.989339,
+    "error": null,
+    "currentTime": 123
+  },
+  "no_rendering_exceptions": true,
+  "source_unchanged": true,
+  "layouts": [
+    {
+      "width": 768,
+      "horizontal_overflow": false,
+      "add_button_width": 99.265625
+    },
+    {
+      "width": 390,
+      "horizontal_overflow": false,
+      "add_button_width": 361.21875
+    }
+  ]
+}

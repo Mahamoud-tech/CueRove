@@ -1,0 +1,118 @@
+{
+  "application_suite": {
+    "run": 172,
+    "passed": 170,
+    "skipped_optional_protocol": 2
+  },
+  "isolated_mcp_suite": {
+    "run": 9,
+    "passed": 9,
+    "overlap_with_application_suite": 7
+  },
+  "ruff_F": "passed",
+  "ocr_environment_pip_check": "passed",
+  "independent_xml_reader": "OpenTimelineIO 0.18.1 + otio-fcp-adapter 1.0.0 loaded actual browser export, one clip",
+  "target_editor_import_tested": false,
+  "new_installer_second_machine_tested": false,
+  "github_pushed": false,
+  "browser": {
+    "ocr_and_clickable_preview": true,
+    "browser_playback_metadata_loaded": true,
+    "editor_xml_download": true,
+    "both_conditions_real_search": true,
+    "explore_real_browser": true,
+    "responsive_no_overflow": true
+  },
+  "ocr": {
+    "rows": [
+      {
+        "start": 0.0,
+        "end": 2.0,
+        "text": "WELCOME HOME",
+        "score": 0.99987
+      },
+      {
+        "start": 2.0,
+        "end": 4.0,
+        "text": "WELCOME HOME",
+        "score": 0.99986
+      },
+      {
+        "start": 4.0,
+        "end": 6.0,
+        "text": "NEXT CHAPTER",
+        "score": 0.9999
+      },
+      {
+        "start": 6.0,
+        "end": 8.0,
+        "text": "NEXT CHAPTER",
+        "score": 0.99991
+      }
+    ],
+    "hits": [
+      {
+        "start": 0.0,
+        "end": 4.0,
+        "text": "WELCOME HOME"
+      }
+    ],
+    "source_unchanged": true
+  },
+  "explore_text": {
+    "answer": "welcome home",
+    "sampled_times": [
+      0.0,
+      0.5428571428571428,
+      1.0857142857142856,
+      1.6285714285714286,
+      2.1714285714285713,
+      2.714285714285714,
+      3.257142857142857,
+      3.8
+    ],
+    "scope": "Synthetic text footage; execution check, not general video-answer accuracy."
+  },
+  "explore_actions": {
+    "records": [
+      {
+        "expected_dataset_action": "handwaving",
+        "answer": "the person is standing in a field and holding a camera",
+        "mentions_expected_action": false,
+        "sampled_times": [
+          2.0,
+          2.842857142857143,
+          3.685714285714286,
+          4.5285714285714285,
+          5.371428571428572,
+          6.214285714285714,
+          7.057142857142857,
+          7.9
+        ]
+      },
+      {
+        "expected_dataset_action": "boxing",
+        "answer": "the person is walking in the field",
+        "mentions_expected_action": false,
+        "sampled_times": [
+          2.0,
+          2.842857142857143,
+          3.685714285714286,
+          4.5285714285714285,
+          5.371428571428572,
+          6.214285714285714,
+          7.057142857142857,
+          7.9
+        ]
+      }
+    ],
+    "scope": "Two published KTH clips, execution/development checks only. Not a general question-answer accuracy benchmark."
+  },
+  "storage": {
+    "core_model_GB": 4.833,
+    "optional_explore_model_GB": 2.035,
+    "optional_ocr_runtime_GB": 0.407,
+    "ocr_weights_included_in_runtime_MB": 31.75,
+    "preview_and_export_growth": "variable; additional"
+  }
+}

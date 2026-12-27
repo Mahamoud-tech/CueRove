@@ -1,0 +1,730 @@
+{
+  "complete": true,
+  "note": "Ranked retrieval suggestions, including absent queries, are not verified events. Private source frames and filenames excluded.",
+  "rows": [
+    {
+      "engine": "videoprism",
+      "source": "seq11",
+      "query": "a person shaking hands with another person",
+      "expected": [
+        18.933,
+        22.133
+      ],
+      "first_relevant_rank_at_iou03": 1,
+      "suggestions": [
+        {
+          "start": 20.0,
+          "end": 22.0,
+          "score": 0.12969127297401428
+        },
+        {
+          "start": 18.0,
+          "end": 20.0,
+          "score": 0.11285021156072617
+        },
+        {
+          "start": 12.0,
+          "end": 14.0,
+          "score": 0.10679097473621368
+        },
+        {
+          "start": 29.0,
+          "end": 31.0,
+          "score": 0.10468786209821701
+        },
+        {
+          "start": 23.0,
+          "end": 25.0,
+          "score": 0.10250366479158401
+        },
+        {
+          "start": 6.0,
+          "end": 8.0,
+          "score": 0.102495476603508
+        },
+        {
+          "start": 25.0,
+          "end": 27.0,
+          "score": 0.10232239216566086
+        },
+        {
+          "start": 27.0,
+          "end": 29.0,
+          "score": 0.10002513974905014
+        },
+        {
+          "start": 14.0,
+          "end": 16.0,
+          "score": 0.09776757657527924
+        },
+        {
+          "start": 8.0,
+          "end": 10.0,
+          "score": 0.09703505039215088
+        },
+        {
+          "start": 10.0,
+          "end": 12.0,
+          "score": 0.09583428502082825
+        },
+        {
+          "start": 32.0,
+          "end": 34.0,
+          "score": 0.09249190241098404
+        }
+      ],
+      "seconds": 1.9738418000051752
+    },
+    {
+      "engine": "videoprism",
+      "source": "seq11",
+      "query": "a person punching another person",
+      "expected": [
+        5.267,
+        7.5
+      ],
+      "first_relevant_rank_at_iou03": 2,
+      "suggestions": [
+        {
+          "start": 14.0,
+          "end": 16.0,
+          "score": 0.1266222894191742
+        },
+        {
+          "start": 6.0,
+          "end": 8.0,
+          "score": 0.12186522036790848
+        },
+        {
+          "start": 11.0,
+          "end": 13.0,
+          "score": 0.11036060750484467
+        },
+        {
+          "start": 20.0,
+          "end": 22.0,
+          "score": 0.1082124263048172
+        },
+        {
+          "start": 23.0,
+          "end": 25.0,
+          "score": 0.10815635323524475
+        },
+        {
+          "start": 27.0,
+          "end": 29.0,
+          "score": 0.10695350170135498
+        },
+        {
+          "start": 34.0,
+          "end": 36.0,
+          "score": 0.10675908625125885
+        },
+        {
+          "start": 25.0,
+          "end": 27.0,
+          "score": 0.10313732177019119
+        },
+        {
+          "start": 18.0,
+          "end": 20.0,
+          "score": 0.10300400108098984
+        },
+        {
+          "start": 4.0,
+          "end": 6.0,
+          "score": 0.1020287275314331
+        },
+        {
+          "start": 16.0,
+          "end": 18.0,
+          "score": 0.10101862996816635
+        },
+        {
+          "start": 8.0,
+          "end": 10.0,
+          "score": 0.09841655939817429
+        }
+      ],
+      "seconds": 1.2375563000096008
+    },
+    {
+      "engine": "videoprism",
+      "source": "seq11",
+      "query": "a person drinking from a bottle",
+      "expected": [],
+      "first_relevant_rank_at_iou03": null,
+      "suggestions": [
+        {
+          "start": 36.0,
+          "end": 38.0,
+          "score": 0.08577454835176468
+        },
+        {
+          "start": 2.0,
+          "end": 4.0,
+          "score": 0.0851917564868927
+        },
+        {
+          "start": 27.0,
+          "end": 29.0,
+          "score": 0.08447523415088654
+        },
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "score": 0.08431150019168854
+        },
+        {
+          "start": 38.0,
+          "end": 40.0,
+          "score": 0.08307214081287384
+        },
+        {
+          "start": 33.0,
+          "end": 35.0,
+          "score": 0.08092019706964493
+        },
+        {
+          "start": 23.0,
+          "end": 25.0,
+          "score": 0.08085571229457855
+        },
+        {
+          "start": 29.0,
+          "end": 31.0,
+          "score": 0.07861839234828949
+        },
+        {
+          "start": 5.0,
+          "end": 7.0,
+          "score": 0.07844939827919006
+        },
+        {
+          "start": 11.0,
+          "end": 13.0,
+          "score": 0.0781477615237236
+        },
+        {
+          "start": 13.0,
+          "end": 15.0,
+          "score": 0.07734036445617676
+        },
+        {
+          "start": 18.0,
+          "end": 20.0,
+          "score": 0.07653430104255676
+        }
+      ],
+      "seconds": 1.241152200003853
+    },
+    {
+      "engine": "videoprism",
+      "source": "private-crying",
+      "query": "crying",
+      "expected": [
+        123.833,
+        128.958
+      ],
+      "first_relevant_rank_at_iou03": 1,
+      "suggestions": [
+        {
+          "start": 127.0,
+          "end": 128.95833333333334,
+          "score": 0.1040658950805664
+        },
+        {
+          "start": 73.0,
+          "end": 75.0,
+          "score": 0.10405255854129791
+        },
+        {
+          "start": 124.0,
+          "end": 126.0,
+          "score": 0.10278064012527466
+        },
+        {
+          "start": 89.0,
+          "end": 91.0,
+          "score": 0.10180613398551941
+        },
+        {
+          "start": 78.0,
+          "end": 80.0,
+          "score": 0.10162418335676193
+        },
+        {
+          "start": 29.0,
+          "end": 31.0,
+          "score": 0.10114504396915436
+        },
+        {
+          "start": 91.0,
+          "end": 93.0,
+          "score": 0.10009343177080154
+        },
+        {
+          "start": 27.0,
+          "end": 29.0,
+          "score": 0.09965860098600388
+        },
+        {
+          "start": 116.0,
+          "end": 118.0,
+          "score": 0.09926876425743103
+        },
+        {
+          "start": 11.0,
+          "end": 13.0,
+          "score": 0.0991925522685051
+        },
+        {
+          "start": 101.0,
+          "end": 103.0,
+          "score": 0.09902803599834442
+        },
+        {
+          "start": 8.0,
+          "end": 10.0,
+          "score": 0.09881333261728287
+        }
+      ],
+      "seconds": 3.8624791000038385
+    },
+    {
+      "engine": "videoprism",
+      "source": "private-crying",
+      "query": "tears running down a person's face",
+      "expected": [
+        123.833,
+        128.958
+      ],
+      "first_relevant_rank_at_iou03": null,
+      "suggestions": [
+        {
+          "start": 78.0,
+          "end": 80.0,
+          "score": 0.09392935782670975
+        },
+        {
+          "start": 73.0,
+          "end": 75.0,
+          "score": 0.0898134782910347
+        },
+        {
+          "start": 115.0,
+          "end": 117.0,
+          "score": 0.08863261342048645
+        },
+        {
+          "start": 80.0,
+          "end": 82.0,
+          "score": 0.08735623955726624
+        },
+        {
+          "start": 76.0,
+          "end": 78.0,
+          "score": 0.08594256639480591
+        },
+        {
+          "start": 86.0,
+          "end": 88.0,
+          "score": 0.08247850835323334
+        },
+        {
+          "start": 38.0,
+          "end": 40.0,
+          "score": 0.08151540160179138
+        },
+        {
+          "start": 104.0,
+          "end": 106.0,
+          "score": 0.08037329465150833
+        },
+        {
+          "start": 108.0,
+          "end": 110.0,
+          "score": 0.0797654390335083
+        },
+        {
+          "start": 82.0,
+          "end": 84.0,
+          "score": 0.0795944482088089
+        },
+        {
+          "start": 100.0,
+          "end": 102.0,
+          "score": 0.07932178676128387
+        },
+        {
+          "start": 98.0,
+          "end": 100.0,
+          "score": 0.07765138149261475
+        }
+      ],
+      "seconds": 3.886239600018598
+    },
+    {
+      "engine": "qwen",
+      "source": "seq11",
+      "query": "a person shaking hands with another person",
+      "expected": [
+        18.933,
+        22.133
+      ],
+      "first_relevant_rank_at_iou03": 1,
+      "suggestions": [
+        {
+          "start": 19.0,
+          "end": 21.0,
+          "score": 0.5197551250457764
+        },
+        {
+          "start": 28.0,
+          "end": 30.0,
+          "score": 0.507522702217102
+        },
+        {
+          "start": 12.0,
+          "end": 14.0,
+          "score": 0.4866790771484375
+        },
+        {
+          "start": 15.0,
+          "end": 17.0,
+          "score": 0.47791117429733276
+        },
+        {
+          "start": 33.0,
+          "end": 35.0,
+          "score": 0.4770616590976715
+        },
+        {
+          "start": 22.0,
+          "end": 24.0,
+          "score": 0.47616156935691833
+        },
+        {
+          "start": 6.0,
+          "end": 8.0,
+          "score": 0.4751690924167633
+        },
+        {
+          "start": 24.0,
+          "end": 26.0,
+          "score": 0.4690200090408325
+        },
+        {
+          "start": 35.0,
+          "end": 37.0,
+          "score": 0.4607025980949402
+        },
+        {
+          "start": 4.0,
+          "end": 6.0,
+          "score": 0.4564531445503235
+        },
+        {
+          "start": 26.0,
+          "end": 28.0,
+          "score": 0.4563913941383362
+        },
+        {
+          "start": 31.0,
+          "end": 33.0,
+          "score": 0.45497387647628784
+        }
+      ],
+      "seconds": 2.8060456000093836
+    },
+    {
+      "engine": "qwen",
+      "source": "seq11",
+      "query": "a person punching another person",
+      "expected": [
+        5.267,
+        7.5
+      ],
+      "first_relevant_rank_at_iou03": 2,
+      "suggestions": [
+        {
+          "start": 15.0,
+          "end": 17.0,
+          "score": 0.6384930610656738
+        },
+        {
+          "start": 6.0,
+          "end": 8.0,
+          "score": 0.6265250444412231
+        },
+        {
+          "start": 11.0,
+          "end": 13.0,
+          "score": 0.6176598072052002
+        },
+        {
+          "start": 33.0,
+          "end": 35.0,
+          "score": 0.5146245956420898
+        },
+        {
+          "start": 13.0,
+          "end": 15.0,
+          "score": 0.5049676895141602
+        },
+        {
+          "start": 22.0,
+          "end": 24.0,
+          "score": 0.5037229061126709
+        },
+        {
+          "start": 24.0,
+          "end": 26.0,
+          "score": 0.4912406802177429
+        },
+        {
+          "start": 28.0,
+          "end": 30.0,
+          "score": 0.4795352816581726
+        },
+        {
+          "start": 4.0,
+          "end": 6.0,
+          "score": 0.4746148884296417
+        },
+        {
+          "start": 35.0,
+          "end": 37.0,
+          "score": 0.47194379568099976
+        },
+        {
+          "start": 8.0,
+          "end": 10.0,
+          "score": 0.46851760149002075
+        },
+        {
+          "start": 26.0,
+          "end": 28.0,
+          "score": 0.4683995246887207
+        }
+      ],
+      "seconds": 1.3399864999810234
+    },
+    {
+      "engine": "qwen",
+      "source": "seq11",
+      "query": "a person drinking from a bottle",
+      "expected": [],
+      "first_relevant_rank_at_iou03": null,
+      "suggestions": [
+        {
+          "start": 27.0,
+          "end": 29.0,
+          "score": 0.4386966824531555
+        },
+        {
+          "start": 36.0,
+          "end": 38.0,
+          "score": 0.4241488575935364
+        },
+        {
+          "start": 34.0,
+          "end": 36.0,
+          "score": 0.4163694381713867
+        },
+        {
+          "start": 38.0,
+          "end": 40.0,
+          "score": 0.412967324256897
+        },
+        {
+          "start": 29.0,
+          "end": 31.0,
+          "score": 0.38387346267700195
+        },
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "score": 0.3798317015171051
+        },
+        {
+          "start": 12.0,
+          "end": 14.0,
+          "score": 0.37672287225723267
+        },
+        {
+          "start": 24.0,
+          "end": 26.0,
+          "score": 0.37420910596847534
+        },
+        {
+          "start": 21.0,
+          "end": 23.0,
+          "score": 0.37226277589797974
+        },
+        {
+          "start": 2.0,
+          "end": 4.0,
+          "score": 0.3697243928909302
+        },
+        {
+          "start": 9.0,
+          "end": 11.0,
+          "score": 0.36911699175834656
+        },
+        {
+          "start": 4.0,
+          "end": 6.0,
+          "score": 0.36874163150787354
+        }
+      ],
+      "seconds": 1.4310070999781601
+    },
+    {
+      "engine": "qwen",
+      "source": "private-crying",
+      "query": "crying",
+      "expected": [
+        123.833,
+        128.958
+      ],
+      "first_relevant_rank_at_iou03": null,
+      "suggestions": [
+        {
+          "start": 78.0,
+          "end": 80.0,
+          "score": 0.4304667115211487
+        },
+        {
+          "start": 88.0,
+          "end": 90.0,
+          "score": 0.4240264892578125
+        },
+        {
+          "start": 12.0,
+          "end": 14.0,
+          "score": 0.42271512746810913
+        },
+        {
+          "start": 14.0,
+          "end": 16.0,
+          "score": 0.4135144352912903
+        },
+        {
+          "start": 90.0,
+          "end": 92.0,
+          "score": 0.4101053476333618
+        },
+        {
+          "start": 24.0,
+          "end": 26.0,
+          "score": 0.4036335349082947
+        },
+        {
+          "start": 21.0,
+          "end": 23.0,
+          "score": 0.40325072407722473
+        },
+        {
+          "start": 93.0,
+          "end": 95.0,
+          "score": 0.3978029191493988
+        },
+        {
+          "start": 95.0,
+          "end": 97.0,
+          "score": 0.3974580764770508
+        },
+        {
+          "start": 10.0,
+          "end": 12.0,
+          "score": 0.39743998646736145
+        },
+        {
+          "start": 121.0,
+          "end": 123.0,
+          "score": 0.3973658084869385
+        },
+        {
+          "start": 105.0,
+          "end": 107.0,
+          "score": 0.39530956745147705
+        }
+      ],
+      "seconds": 4.056929400016088
+    },
+    {
+      "engine": "qwen",
+      "source": "private-crying",
+      "query": "tears running down a person's face",
+      "expected": [
+        123.833,
+        128.958
+      ],
+      "first_relevant_rank_at_iou03": null,
+      "suggestions": [
+        {
+          "start": 78.0,
+          "end": 80.0,
+          "score": 0.5023643970489502
+        },
+        {
+          "start": 121.0,
+          "end": 123.0,
+          "score": 0.4940442442893982
+        },
+        {
+          "start": 46.0,
+          "end": 48.0,
+          "score": 0.49200865626335144
+        },
+        {
+          "start": 105.0,
+          "end": 107.0,
+          "score": 0.481557160615921
+        },
+        {
+          "start": 116.0,
+          "end": 118.0,
+          "score": 0.48137137293815613
+        },
+        {
+          "start": 118.0,
+          "end": 120.0,
+          "score": 0.47989702224731445
+        },
+        {
+          "start": 114.0,
+          "end": 116.0,
+          "score": 0.4721153974533081
+        },
+        {
+          "start": 12.0,
+          "end": 14.0,
+          "score": 0.47040364146232605
+        },
+        {
+          "start": 24.0,
+          "end": 26.0,
+          "score": 0.46799540519714355
+        },
+        {
+          "start": 29.0,
+          "end": 31.0,
+          "score": 0.4624864459037781
+        },
+        {
+          "start": 49.0,
+          "end": 51.0,
+          "score": 0.46093106269836426
+        },
+        {
+          "start": 103.0,
+          "end": 105.0,
+          "score": 0.46012192964553833
+        }
+      ],
+      "seconds": 4.007775499980198
+    }
+  ]
+}

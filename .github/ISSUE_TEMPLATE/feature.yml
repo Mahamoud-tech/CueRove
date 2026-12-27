@@ -1,0 +1,16 @@
+name: Feature suggestion
+description: Explain a task CueRove could help you complete
+title: "[Idea]: "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: Describe your task and obstacle without sharing private media.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested improvement
+      description: Explain the desired result and your current workaround.

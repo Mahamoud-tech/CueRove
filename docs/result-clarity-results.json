@@ -1,0 +1,37 @@
+{
+  "application_tests": {
+    "run": 185,
+    "passed": 183,
+    "skipped": 2
+  },
+  "ruff": "passed",
+  "browser": {
+    "library_navigation_and_heading": true,
+    "default_three_unconfirmed_matches": true,
+    "remaining_candidates_separate": true,
+    "wrong_feedback_separated_immediately": true,
+    "phone_no_horizontal_overflow": true,
+    "no_render_exceptions": true,
+    "fixture_unchanged": true
+  },
+  "display_policy": {
+    "default": "Best matches",
+    "shortlist_size": 3,
+    "confidence_threshold": null,
+    "explanation": "The shortlist is a presentation limit, not measured detection confidence.",
+    "other_views": [
+      "More possibilities",
+      "Broader descriptions",
+      "Looks similar",
+      "Marked wrong"
+    ]
+  },
+  "new_models": false,
+  "recognition_accuracy_improvement_claimed": false,
+  "limitations": [
+    "Unreviewed top-ranked clips can still omit the requested item or action.",
+    "Only a person marking a result Correct produces Confirmed by you.",
+    "The browser fixture checks workflow and ranking execution, not object-detection accuracy.",
+    "GitHub publication is still on hold."
+  ]
+}

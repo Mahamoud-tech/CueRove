@@ -1,0 +1,17 @@
+{
+  "folder_import_no_original_copy": true,
+  "background_preparation": true,
+  "semantic_speech_real_browser": true,
+  "speech_seconds": 0.9565944999994827,
+  "saved_search_restores_query_and_mode": true,
+  "sound_real_browser": true,
+  "combined_search_real_browser": true,
+  "scene_browser": true,
+  "persistent_bookmark": true,
+  "local_api_search": true,
+  "local_api_clip_seconds": 1.5015,
+  "cli_uses_same_service": true,
+  "mobile_no_overflow": true,
+  "no_rendering_exceptions": true,
+  "retired_model_controls_absent": true
+}

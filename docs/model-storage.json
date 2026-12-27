@@ -1,0 +1,23 @@
+{
+  "model_directories_bytes": {
+    "retrieval-models": 993981147,
+    "speech-models": 3090835832,
+    "text-models": 91608545,
+    "sound-models": 617896790,
+    "face-models": 38937849,
+    "answer-models": 2034867263
+  },
+  "model_total_bytes": 6868127426,
+  "workspace_bytes": 10718805619,
+  "app_bytes": 8509594417,
+  "units": "decimal GB = bytes / 1e9",
+  "shared_system_python_excluded": true,
+  "remaining_manual_cleanup": [],
+  "comparison_test_area_bytes": 44472422,
+  "optional_mcp_runtime_bytes": 69623855,
+  "core_model_bytes": 4833260163,
+  "optional_explore_bytes": 2034867263,
+  "optional_ocr_runtime_bytes": 407018495,
+  "ocr_model_bytes_included_in_runtime": 31749509,
+  "note": "Current local measurement includes optional Explore and OCR installed for testing. Core distribution leaves them optional. Shared system Python and external TEMP QA installations are excluded."
+}

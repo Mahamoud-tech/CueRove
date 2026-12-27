@@ -1,0 +1,9 @@
+{
+  "read_only_config": true,
+  "explicit_write_config": true,
+  "token_excluded_from_config": true,
+  "live_mcp_workflow": true,
+  "clip_seconds": 1.5015,
+  "mobile_no_overflow": true,
+  "no_rendering_exceptions": true
+}

@@ -1,0 +1,38 @@
+{
+  "application_tests": {
+    "run": 188,
+    "passed": 186,
+    "skipped": 2
+  },
+  "ruff": "passed",
+  "real_video": {
+    "prepared_sections": 42,
+    "duration": 42.25,
+    "source_unchanged": true,
+    "checkpoint_reused": true,
+    "tail_frame_decoded": true,
+    "seconds": 3.69,
+    "progress_updates": [
+      0.5714285714285714,
+      1.0
+    ]
+  },
+  "browser": {
+    "logo_icon_click_returns_home": true,
+    "import_preserved": true,
+    "logo_keyboard_returns_home": true,
+    "prepared_video_opens": true,
+    "playback_duration": 42.25,
+    "phone_no_horizontal_overflow": true,
+    "no_render_exceptions": true,
+    "original_video_unchanged": true
+  },
+  "decoder_tolerance_seconds": 0.001,
+  "new_models": false,
+  "original_modified": false,
+  "limits": [
+    "Sub-millisecond rounding tolerance does not repair damaged or missing source frames.",
+    "The unsigned installer has not been validated on a second clean Windows computer.",
+    "Recognition errors remain separate from preparation and navigation."
+  ]
+}

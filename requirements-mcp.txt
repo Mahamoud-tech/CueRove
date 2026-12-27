@@ -1,0 +1,2 @@
+# Optional isolated connection runtime. No model weights or ML packages.
+mcp==2.4.1

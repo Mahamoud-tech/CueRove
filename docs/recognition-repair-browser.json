@@ -1,0 +1,20 @@
+{
+  "query": "slaps",
+  "upload": true,
+  "prepare": true,
+  "profile": "quality",
+  "direct_ranges": [],
+  "related_ranges": [
+    [
+      41.0,
+      44.0
+    ]
+  ],
+  "reported_moment_found": true,
+  "exact_action_confirmed": false,
+  "checks": 230,
+  "related_label_visible": true,
+  "playback": true,
+  "no_rendering_exception": true,
+  "source_unchanged": true
+}

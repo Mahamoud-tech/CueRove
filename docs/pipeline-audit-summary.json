@@ -1,0 +1,23 @@
+{
+  "vidxp_commit": "3acd301a75dd5e17da4c8b1fd83a945a6f78f649",
+  "production_python_files_retrieved": 176,
+  "production_lines_indexed": 43700,
+  "scope": "Detailed audit of relevant backend model/indexing/search/filter paths; not every frontend/deployment line and not a full executed VidXP installation.",
+  "fresh_checker_probe_windows": 18,
+  "no_production_changes": true,
+  "new_model_weight_downloads": 0,
+  "videoprism": {
+    "model": "google/videoprism-lvt-base-f16r288",
+    "revision": "fb6de9f0eb7bc285be86bdca1cf7daa3e3ef51ff",
+    "weight_bytes": 990753256,
+    "sha256": "7d64ac2364d3473c0dd9fde35fb09e3cfb3b43153c3e9af79d7e49f1c8387cf5",
+    "snapshot_bytes_excluding_npz": 993993146,
+    "configured_frames": 16,
+    "configured_resolution": [
+      288,
+      288
+    ],
+    "vidxp_default_sample_fps": 2.0,
+    "vidxp_default_nonoverlapping_cell_seconds": 8.0
+  }
+}
