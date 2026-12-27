@@ -1,4 +1,6 @@
-# CueRove
+<p align="center">
+  <img src="src/cuerove/assets/cuerove-wordmark.png" alt="CueRove" width="520">
+</p>
 
 **Find a moment in your recordings, then export the clip.**
 
