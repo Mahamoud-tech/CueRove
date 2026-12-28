@@ -33,4 +33,4 @@ This preview upgrades PyTorch to 2.13.0 and torchvision to 0.28.0 after isolated
 
 The application integrates pretrained models, downloaded separately. Original application code is licensed under GNU AGPL version 3 only (`AGPL-3.0-only`); `LICENSE` is included in the source and installer payload. Component licenses and attribution remain in `NOTICES.md` and `licenses/`. The code license does not grant rights to demo footage or music.
 
-This release must remain a draft until the security review, public-demo permissions and final publication decision are complete.
+Preview release. Known limitations and the remaining dependency advisory are documented above. Demo footage and music are separate from the code license.
