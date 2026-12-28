@@ -1,6 +1,6 @@
 # Release checklist
 
-CueRove has a published Windows preview installer inside the currently private repository. The owner will decide when to make the repository public.
+CueRove is public and has a published Windows preview installer. The approved social preview, repository description and discovery topics are applied.
 
 ## Completed
 
@@ -17,7 +17,7 @@ CueRove has a published Windows preview installer inside the currently private r
 - [ ] Validate installation and use on more users' Windows hardware; CUDA remains unverified.
 - [ ] Upgrade Pillow when the publisher's fixed 13.1.0 release becomes installable. The advisory is still reported.
 - [ ] Establish permission for demo footage and verify the background music license. The existing demo is retained at the owner's request; this is not rights clearance.
-- [ ] Apply the repository About text, topics and sharing image in GitHub settings. The connected tool does not expose these settings.
+- [x] Apply the repository About text, topics and sharing image in GitHub settings. Public access and the actual sharing image were verified.
 - [ ] Evaluate more permissioned footage, absent events, brief actions, alternative wording and face duplicates.
 - [ ] Observe independent testers completing import, preparation, search and export.
 - [ ] Consider installer signing; the current preview is unsigned.
