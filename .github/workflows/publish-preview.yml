@@ -53,3 +53,5 @@ jobs:
         run: |
           gh release edit $env:CUEROVE_TAG --draft=false --prerelease --notes-file docs/release-notes.md
           if ($LASTEXITCODE -ne 0) { throw 'Could not publish the reviewed preview release.' }
+
+# Refresh release notes after the verified fresh Windows installation result.

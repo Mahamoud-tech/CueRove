@@ -12,7 +12,7 @@ The release installer is the normal download. [Actions build artifacts](https://
 
 Only Windows x64 is built and validated. macOS/Linux packaging and end-to-end support remain future work; Python dependencies alone do not establish platform compatibility.
 
-The Windows installer preview includes Python 3.13. Choose a dedicated application folder and separate model-storage folder. First-run setup downloads selected dependencies/models and reuses completed downloads when resumed. The installer is unsigned; a second clean Windows machine remains untested.
+The Windows installer preview includes Python 3.13. Choose a dedicated application folder and separate model-storage folder. First-run setup downloads selected dependencies/models and reuses completed downloads when resumed. The installer is unsigned. The released installer passed a noninteractive fresh hosted Windows setup with new dependency/model downloads and model-loading/server checks; additional user hardware, interactive wizard behavior and CUDA remain unverified.
 
 Source checkouts need 64-bit Windows and Python 3.13. Run these wrappers from the repository root:
 

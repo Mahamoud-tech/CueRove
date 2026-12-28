@@ -13,7 +13,7 @@ CueRove has a published Windows preview installer inside the currently private r
 
 ## Still open
 
-- [ ] Complete and record the fresh Windows first-run workflow, including new model downloads.
+- [x] Complete and record the fresh hosted Windows first-run workflow, including new model downloads, isolated runtimes, model loading and local server health. [Result](https://github.com/Mahamoud-tech/CueRove/actions/runs/52254760431).
 - [ ] Validate installation and use on more users' Windows hardware; CUDA remains unverified.
 - [ ] Upgrade Pillow when the publisher's fixed 13.1.0 release becomes installable. The advisory is still reported.
 - [ ] Establish permission for demo footage and verify the background music license. The existing demo is retained at the owner's request; this is not rights clearance.

@@ -58,7 +58,7 @@ Search results are candidates to inspect, not guaranteed detections.
 
 **[Download a Windows release →](https://github.com/Mahamoud-tech/CueRove/releases)**
 
-Open the latest preview release, download **CueRove-Setup-Preview.exe**, then run it. Each release includes **SHA256SUMS.txt**, its version and setup notes. While a release is still a private draft, it is visible only to maintainers; public downloads become available after publication.
+Open the latest preview release, download **CueRove-Setup-Preview.exe**, then run it. Each release includes **SHA256SUMS.txt**, its version and setup notes. Download access follows repository visibility. The released Preview 3 installer passed [fresh hosted Windows setup checks](https://github.com/Mahamoud-tech/CueRove/actions/runs/52254760431); see the testing guide for scope and remaining limits.
 
 Choose separate application and model-storage folders. First-run setup downloads the selected search components and shows progress. The launcher opens a local browser workspace. The installer is unsigned. **Windows x64 is the preview platform; macOS and Linux are not validated.**
 

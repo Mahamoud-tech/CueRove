@@ -2,9 +2,9 @@
 
 Run `./scripts/Test.ps1` after setup. Add `-MCP` to use the isolated MCP environment and its protocol checks. Application/UI checks use fixtures and mocked inference; they are not a general recognition-accuracy benchmark.
 
-The first release candidate ran 206 application checks: 203 passed and three skipped (two optional MCP-protocol checks in the main environment and one non-distributed private recording fixture). The separate MCP environment passed all nine checks. Preview 2 adds two reference-format checks: its isolated PyTorch 2.13.0 / torchvision 0.28.0 environment ran **208 checks: 205 passed, three skipped**. Ruff's undefined/unused-name checks passed. These development checks do not establish a complete clean-machine first-run installation.
+The first release candidate ran 206 application checks: 203 passed and three skipped (two optional MCP-protocol checks in the main environment and one non-distributed private recording fixture). The separate MCP environment passed all nine checks. Preview 2 adds two reference-format checks: its isolated PyTorch 2.13.0 / torchvision 0.28.0 environment ran **208 checks: 205 passed, three skipped**. Ruff's undefined/unused-name checks passed. These development checks are separate from the fresh Windows first-run validation below.
 
-The current source package was installed into a separate empty application folder with manifest verification. A Windows installer was compiled using the bundled, checksum-verified Python runtime. A second clean Windows machine and a complete first-run dependency/model download remain untested. Hosted results are available in [GitHub Actions](https://github.com/Mahamoud-tech/CueRove/actions).
+The current source package was installed into a separate empty application folder with manifest verification. A Windows installer was compiled using the bundled, checksum-verified Python runtime. The fresh hosted Windows first-run validation below now covers dependency/model downloads; additional user hardware remains untested. Hosted results are available in [GitHub Actions](https://github.com/Mahamoud-tech/CueRove/actions).
 
 ## Recorded screen-text example
 
@@ -41,3 +41,10 @@ Run `python scripts/package_source.py` to create `dist/CueRove-Source.zip` with 
 ## Preview 3 setup regression
 
 Three additional cases check that setup derives CPU package versions from the application requirements, reuses an already-matching CPU environment without reinstalling, and rejects missing/duplicate pins before downloading. All five targeted setup checks and Ruff checks passed locally. The complete suite now contains 211 cases; hosted results for the release commit are available in Actions. Official Windows Python 3.13 CPU wheels for torch 2.13.0 and torchvision 0.28.0 were confirmed in the PyTorch CPU index.
+
+
+## Fresh Windows first-run validation
+
+A fresh hosted Windows runner installed the exact Preview 3 installer (verified SHA-256), used its bundled Python with isolated environments and empty model storage, downloaded the visual/speech/meaning/sound/face models plus optional MCP/OCR components, reached ready, loaded the models, computed finite VideoPrism video/text and CLAP text embeddings, and passed the local server health check. [First-run result](https://github.com/Mahamoud-tech/CueRove/actions/runs/52254760431). This was a noninteractive installation through the released payload; it does not validate every installer-window interaction, every user's hardware, CUDA, or recognition accuracy.
+
+Pillow 13.1.0 was rechecked on 28 December 2026: PyPI still returned 404 for that version and listed 13.0.0 as latest. The advisory remains open; no untested replacement version was pinned and no warning was suppressed.
