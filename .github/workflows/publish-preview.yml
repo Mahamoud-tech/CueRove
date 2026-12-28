@@ -1,0 +1,55 @@
+name: Publish reviewed preview
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish-preview.yml'
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      CUEROVE_TAG: v0.2.0-preview.2
+      CUEROVE_REVIEWED_SHA: 1dd3cc9f01d975698cd0154b3ebbae7eeb215dc6
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Verify reviewed checks and release assets
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          foreach ($runId in @('52219979680','52219979632')) {
+            $raw = gh api "repos/$env:GITHUB_REPOSITORY/actions/runs/$runId"
+            if ($LASTEXITCODE -ne 0) { throw 'Could not verify the reviewed workflow.' }
+            $run = $raw | ConvertFrom-Json
+            if ($run.head_sha -ne $env:CUEROVE_REVIEWED_SHA -or $run.conclusion -ne 'success') {
+              throw 'The reviewed commit must have successful application and Windows build checks.'
+            }
+          }
+          $raw = gh release view $env:CUEROVE_TAG --json isDraft,targetCommitish
+          if ($LASTEXITCODE -ne 0) { throw 'The reviewed preview release was not found.' }
+          $release = $raw | ConvertFrom-Json
+          if ($release.targetCommitish -ne $env:CUEROVE_REVIEWED_SHA) { throw 'The release target is not the reviewed commit.' }
+          New-Item -ItemType Directory -Path release-review | Out-Null
+          gh release download $env:CUEROVE_TAG --dir release-review
+          if ($LASTEXITCODE -ne 0) { throw 'Could not download the reviewed release assets.' }
+          $expected = @{
+            'CueRove-Setup-Preview.exe' = '4a527f25f1a7252a0a70e952b977a4145423b0ccaa74150999495c3f750c2381'
+            'CueRove-Source.zip' = '5801071fb044277790f725a7c8fcc5dc1ff4eb9ba50f57d6a95a97d2dee47bdb'
+          }
+          foreach ($name in $expected.Keys) {
+            if ((Get-FileHash -LiteralPath (Join-Path release-review $name) -Algorithm SHA256).Hash.ToLowerInvariant() -ne $expected[$name]) {
+              throw 'A release asset differs from the reviewed build.'
+            }
+          }
+          $checksums = Get-Content -LiteralPath release-review/SHA256SUMS.txt -Raw
+          if (-not $checksums.Contains($expected['CueRove-Setup-Preview.exe'])) { throw 'The installer checksum file does not match.' }
+      - name: Publish the verified preview release
+        shell: pwsh
+        run: |
+          gh release edit $env:CUEROVE_TAG --draft=false --prerelease --notes-file docs/release-notes.md
+          if ($LASTEXITCODE -ne 0) { throw 'Could not publish the reviewed preview release.' }
