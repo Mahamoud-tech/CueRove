@@ -14,15 +14,15 @@ jobs:
     timeout-minutes: 5
     env:
       GH_TOKEN: ${{ github.token }}
-      CUEROVE_TAG: v0.2.0-preview.2
-      CUEROVE_REVIEWED_SHA: 1dd3cc9f01d975698cd0154b3ebbae7eeb215dc6
+      CUEROVE_TAG: v0.2.0-preview.3
+      CUEROVE_REVIEWED_SHA: b33e499a0e0eb854818fe0fdfbd15c10977b7fc9
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Verify reviewed checks and release assets
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          foreach ($runId in @('52219979680','52219979632')) {
+          foreach ($runId in @('52253132721','52253132716')) {
             $raw = gh api "repos/$env:GITHUB_REPOSITORY/actions/runs/$runId"
             if ($LASTEXITCODE -ne 0) { throw 'Could not verify the reviewed workflow.' }
             $run = $raw | ConvertFrom-Json
@@ -38,8 +38,8 @@ jobs:
           gh release download $env:CUEROVE_TAG --dir release-review
           if ($LASTEXITCODE -ne 0) { throw 'Could not download the reviewed release assets.' }
           $expected = @{
-            'CueRove-Setup-Preview.exe' = '4a527f25f1a7252a0a70e952b977a4145423b0ccaa74150999495c3f750c2381'
-            'CueRove-Source.zip' = '5801071fb044277790f725a7c8fcc5dc1ff4eb9ba50f57d6a95a97d2dee47bdb'
+            'CueRove-Setup-Preview.exe' = '8e2e47319f143f95a2d2566a64ae997c1ef75fc978c37e8144a502cd842a1bdb'
+            'CueRove-Source.zip' = '4fd04ed36b22d67bd87b9374f1e732e98abde468a8c106a406e68634711f7539'
           }
           foreach ($name in $expected.Keys) {
             if ((Get-FileHash -LiteralPath (Join-Path release-review $name) -Algorithm SHA256).Hash.ToLowerInvariant() -ne $expected[$name]) {
