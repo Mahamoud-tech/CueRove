@@ -1,28 +1,25 @@
-# Roadmap and private release checklist
+# Release checklist
 
-CueRove is being prepared privately. Public visibility, promotion and the project's own-code license are separate decisions.
+CueRove has a published Windows preview installer inside the currently private repository. The owner will decide when to make the repository public.
 
-## Current work
+## Completed
 
-- [x] Connect GitHub and verify owner access and private visibility before uploading.
-- [x] Upload the source and verify file hashes in the private repository.
-- [x] Confirm private visibility after the initial upload; public releases and hosting remain disabled/unpublished.
-- [ ] Test installation on a second clean Windows computer.
-- [ ] Evaluate more permissioned footage, absent events, brief actions and alternative wording.
-- [ ] Reduce face duplicates and confusing high-ranked false positives.
-- [ ] Review remaining upstream dependency advisories.
-- [ ] Measure clean-install downloads, space and first useful result on documented hardware.
-- [ ] Select current screenshots and a real query-to-export demonstration.
+- [x] Upload and verify the source package and installer checksums.
+- [x] Apply AGPL-3.0-only to original application code and include component notices.
+- [x] Publish Preview 3 with the first-run CPU dependency correction.
+- [x] Pass 211 application checks (208 passed, three expected skips), separate MCP checks and the Windows build.
+- [x] Prepare the approved logo, sharing banner, real search screenshot and demonstration.
+- [x] Review the original three dependency advisories; two PyTorch findings are no longer reported after upgrading.
 
-## Before public launch
+## Still open
 
-- [ ] Complete product-name review for intended markets.
-- [ ] Select distribution terms after reviewing ownership and third-party compatibility; do not silently apply a permissive license.
-- [ ] Confirm official branding and release identity.
-- [ ] Decide on signing and honestly explain remaining warnings.
-- [ ] Verify a versioned release, integrity information and recovery behavior.
-- [ ] Observe several willing testers completing import, preparation, useful search and export independently.
-- [ ] Inspect content for private media, transcripts, credentials and unauthorized test footage.
-- [ ] Get the owner's explicit instruction before changing visibility or promoting anything.
+- [ ] Complete and record the fresh Windows first-run workflow, including new model downloads.
+- [ ] Validate installation and use on more users' Windows hardware; CUDA remains unverified.
+- [ ] Upgrade Pillow when the publisher's fixed 13.1.0 release becomes installable. The advisory is still reported.
+- [ ] Establish permission for demo footage and verify the background music license. The existing demo is retained at the owner's request; this is not rights clearance.
+- [ ] Apply the repository About text, topics and sharing image in GitHub settings. The connected tool does not expose these settings.
+- [ ] Evaluate more permissioned footage, absent events, brief actions, alternative wording and face duplicates.
+- [ ] Observe independent testers completing import, preparation, search and export.
+- [ ] Consider installer signing; the current preview is unsigned.
 
-Prioritize recognition, installation and first use over copying every competitor feature.
+The ready GitHub settings and sharing image are in the maintainer's Downloads review folder. Recognition scores rank candidates; they are not calibrated confidence percentages. See [testing](testing.md) for evidence and [release notes](release-notes.md) for current limits.
