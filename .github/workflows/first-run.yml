@@ -1,0 +1,114 @@
+name: First-run installation
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/first-run.yml']
+permissions:
+  contents: read
+concurrency:
+  group: cuerove-first-run
+  cancel-in-progress: true
+jobs:
+  fresh-windows:
+    runs-on: windows-latest
+    timeout-minutes: 50
+    env:
+      GH_TOKEN: ${{ github.token }}
+      HF_HUB_DISABLE_XET: '1'
+      HF_HUB_DOWNLOAD_TIMEOUT: '120'
+      HF_HUB_ETAG_TIMEOUT: '60'
+    steps:
+      - name: Download and verify the released installer
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          gh release download v0.2.0-preview.3 --repo $env:GITHUB_REPOSITORY --pattern CueRove-Setup-Preview.exe --dir package
+          if ($LASTEXITCODE -ne 0) { throw 'Could not obtain the released installer.' }
+          $exe = (Resolve-Path package/CueRove-Setup-Preview.exe).Path
+          if ((Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash.ToLowerInvariant() -ne '8e2e47319f143f95a2d2566a64ae997c1ef75fc978c37e8144a502cd842a1bdb') { throw 'Installer differs from the reviewed release.' }
+          $assembly = [Reflection.Assembly]::LoadFile($exe)
+          $inputStream = $assembly.GetManifestResourceStream('cuerove.payload')
+          if (-not $inputStream) { throw 'The installer payload is absent.' }
+          $outputStream = [IO.File]::Create((Join-Path $PWD 'payload.zip'))
+          try { $inputStream.CopyTo($outputStream) } finally { $outputStream.Dispose(); $inputStream.Dispose() }
+          Expand-Archive -LiteralPath payload.zip -DestinationPath payload
+      - name: Install using the bundled Python and empty model storage
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $app = Join-Path $env:RUNNER_TEMP 'CueRove Fresh Application'
+          $models = Join-Path $env:RUNNER_TEMP 'CueRove Fresh Models'
+          if ((Test-Path -LiteralPath $app) -or (Test-Path -LiteralPath $models)) { throw 'The installation must start empty.' }
+          ./payload/Install-CueRove.ps1 -NonInteractive -FilesOnly -Prepare -Destination $app -ModelHome $models -Features 'visual,speech,meaning,sound,faces,mcp,ocr'
+          if ($LASTEXITCODE -ne 0) { throw 'First-run installation failed.' }
+          $state = Get-Content -LiteralPath (Join-Path $app 'setup-state.json') -Raw | ConvertFrom-Json
+          if ($state.status -ne 'ready') { throw 'Setup did not reach ready.' }
+          & (Join-Path $app '.venv/Scripts/python.exe') -I -c "import sys,site; assert not site.ENABLE_USER_SITE; assert sys.prefix != sys.base_prefix; print('Isolated application runtime confirmed')"
+          if ($LASTEXITCODE -ne 0) { throw 'Application isolation check failed.' }
+      - name: Exercise freshly downloaded models and local server
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $app = Join-Path $env:RUNNER_TEMP 'CueRove Fresh Application'
+          $python = Join-Path $app '.venv/Scripts/python.exe'
+          $env:PYTHONPATH = $app
+          $env:HF_HUB_OFFLINE = '1'
+          $env:TRANSFORMERS_OFFLINE = '1'
+          @'
+          import gc, os
+          from pathlib import Path
+          import numpy as np
+          import torch
+          from videoprism_backend import VideoPrismEmbeddings
+          from meaning_search import TextEncoder
+          from sound_search import SoundEncoder
+          from people_groups import FaceEncoder
+          from model_paths import model_dir
+          torch.set_num_threads(2)
+          model = VideoPrismEmbeddings('cpu')
+          video = model.video_vectors(np.zeros((1,16,288,288,3),dtype=np.uint8))
+          text = model.text_vectors(['a person waving'])
+          assert np.isfinite(video).all() and np.isfinite(text).all()
+          print('Fresh VideoPrism video/text inference passed', flush=True)
+          del model
+          gc.collect()
+          encoder = TextEncoder()
+          print('Fresh transcript meaning model loaded', flush=True)
+          del encoder
+          gc.collect()
+          encoder = SoundEncoder()
+          assert np.isfinite(encoder.encode(text='a door closing')).all()
+          print('Fresh sound text inference passed', flush=True)
+          del encoder
+          gc.collect()
+          FaceEncoder(model_dir('face-models'))
+          print('Fresh face models loaded', flush=True)
+          '@ | & $python -
+          if ($LASTEXITCODE -ne 0) { throw 'Fresh model inference failed.' }
+          & (Join-Path $app '.speech-venv/Scripts/python.exe') -c "from faster_whisper import WhisperModel; import pathlib; WhisperModel(str(pathlib.Path(r'$app').parent/'CueRove Fresh Models'/'speech-models'/'edaa852ec7e145841d8ffdb056a99866b5f0a478'),device='cpu',compute_type='int8'); print('Fresh speech model loaded')"
+          if ($LASTEXITCODE -ne 0) { throw 'Fresh speech model load failed.' }
+          & (Join-Path $app '.mcp-venv/Scripts/python.exe') -m pip check
+          if ($LASTEXITCODE -ne 0) { throw 'MCP dependency check failed.' }
+          & (Join-Path $app '.ocr-venv/Scripts/python.exe') -c "from rapidocr import RapidOCR; RapidOCR(); print('OCR runtime loaded')"
+          if ($LASTEXITCODE -ne 0) { throw 'OCR runtime load failed.' }
+          $server = Start-Process -FilePath $python -ArgumentList @('-m','streamlit','run','app.py','--server.headless=true','--server.address=127.0.0.1','--server.port=8507','--browser.gatherUsageStats=false') -WorkingDirectory $app -WindowStyle Hidden -PassThru
+          try {
+            $healthy = $false
+            for ($attempt=0; $attempt -lt 30; $attempt++) {
+              try { $response = Invoke-WebRequest -Uri 'http://127.0.0.1:8507/_stcore/health'; if ($response.StatusCode -eq 200) { $healthy=$true; break } } catch {}
+              Start-Sleep -Seconds 1
+            }
+            if (-not $healthy) { throw 'Local server did not become healthy.' }
+            Write-Output 'Fresh local server health check passed.'
+          } finally { if (-not $server.HasExited) { Stop-Process -Id $server.Id } }
+      - name: Retain setup status
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: first-run-status
+          path: |
+            ${{ runner.temp }}/CueRove Fresh Application/setup-state.json
+            ${{ runner.temp }}/CueRove Fresh Application/first-run.json
+          if-no-files-found: ignore
+          retention-days: 7
