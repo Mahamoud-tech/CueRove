@@ -3,6 +3,29 @@ from pathlib import Path
 import argparse,json,os,subprocess,sys,time
 
 
+def cpu_runtime_requirements(requirements):
+    """Use the application pins rather than an independent installer version."""
+    selected={}
+    for line in requirements.splitlines():
+        line=line.strip()
+        if not line or line.startswith('#') or '==' not in line:continue
+        name,version=line.split('==',1)
+        if name not in {'torch','torchvision'}:continue
+        if name in selected or not version or any(c.isspace() for c in version):
+            raise ValueError('Pin one exact version of torch and torchvision in requirements.txt.')
+        selected[name]=line
+    if set(selected)!={'torch','torchvision'}:
+        raise ValueError('Pin one exact version of torch and torchvision in requirements.txt.')
+    return [selected['torch'],selected['torchvision']]
+
+
+def prepare_cpu_runtime(python,requirements,run,progress):
+    pins=cpu_runtime_requirements(requirements)
+    if environment_ready(python,'\n'.join(pins),cpu=True):return
+    progress('running','Installing the CPU runtime. This first step may take several minutes…')
+    run([python,'-m','pip','install','--no-cache-dir',*pins,'--index-url','https://download.pytorch.org/whl/cpu'])
+
+
 def environment_ready(python,requirements,cpu=False):
     """Check installed pins locally; resumed setup needn't resolve packages again."""
     if not Path(python).is_file():return False
@@ -39,9 +62,7 @@ def main():
         python=root/'.venv/Scripts/python.exe'
         state('running','Preparing the application runtime…')
         if not python.exists():run([sys.executable,'-m','venv',root/'.venv'])
-        if not environment_ready(python,'torch==2.10.0\ntorchvision==0.25.0',cpu=True):
-            state('running','Installing the CPU runtime. This first step may take several minutes…')
-            run([python,'-m','pip','install','--no-cache-dir','torch==2.10.0','torchvision==0.25.0','--index-url','https://download.pytorch.org/whl/cpu'])
+        prepare_cpu_runtime(python,(root/'requirements.txt').read_text(),run,state)
         if not environment_ready(python,(root/'requirements.txt').read_text()):
             state('running','Installing application dependencies…')
             run([python,'-m','pip','install','--no-cache-dir','-r',root/'requirements.txt'])

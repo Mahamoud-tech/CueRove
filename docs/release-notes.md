@@ -1,4 +1,4 @@
-# CueRove 0.2.0 Preview 2
+# CueRove 0.2.0 Preview 3
 
 Local video search for scenes, speech and on-screen text, with timestamped review and clip export. This Windows preview opens a workspace in your browser; it is not a hosted service.
 
@@ -10,6 +10,10 @@ Local video search for scenes, speech and on-screen text, with timestamped revie
 4. Open CueRove, import footage in Library, choose Prepare videos, then Find moments. Speech has its own preparation step.
 
 The installer is unsigned. `SHA256SUMS.txt` records the installer's checksum. Windows x64 is the preview platform; macOS and Linux have not been validated. Python 3.13 is included in the installer.
+
+## Setup correction
+
+CPU runtime installation now reads the torch and torchvision versions directly from the application requirements. Resuming setup reuses a matching CPU environment instead of first reinstalling obsolete runtime versions. Missing or duplicate CPU runtime pins fail before a download starts.
 
 ## Included
 

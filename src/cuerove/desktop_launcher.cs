@@ -9,7 +9,7 @@ using System.Reflection;
 [assembly: AssemblyTitle("CueRove")]
 [assembly: AssemblyProduct("CueRove")]
 [assembly: AssemblyDescription("Search and review your recordings")]
-[assembly: AssemblyFileVersion("0.2.0.2")]
+[assembly: AssemblyFileVersion("0.2.0.3")]
 
 internal static class CueRoveLauncher {
     private static string Run(string root, bool noBrowser) {

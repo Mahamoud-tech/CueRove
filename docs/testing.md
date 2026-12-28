@@ -37,3 +37,7 @@ Detailed development reports and raw evaluation logs are retained in the maintai
 ## Build a Windows source package
 
 Run `python scripts/package_source.py` to create `dist/CueRove-Source.zip` with a verified installation manifest. This packages code only; it downloads no models and does not run an installer. The existing Windows builder is in `src/cuerove/Build-Installer.ps1`; it also requires the separately built pinned Python runtime from `build_runtime.py`.
+
+## Preview 3 setup regression
+
+Three additional cases check that setup derives CPU package versions from the application requirements, reuses an already-matching CPU environment without reinstalling, and rejects missing/duplicate pins before downloading. All five targeted setup checks and Ruff checks passed locally. The complete suite now contains 211 cases; hosted results for the release commit are available in Actions. Official Windows Python 3.13 CPU wheels for torch 2.13.0 and torchvision 0.28.0 were confirmed in the PyTorch CPU index.

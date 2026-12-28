@@ -26,7 +26,7 @@ from moment_bundle import validate_moments,export_moment_bundle
 
 ROOT = Path(__file__).parent
 BRAND_IMAGE=base64.b64encode((ROOT/'assets/cuerove.png').read_bytes()).decode('ascii')
-UI_BUILD = 'cuerove-0.2.0-preview.2'
+UI_BUILD = 'cuerove-0.2.0-preview.3'
 import os
 from model_paths import model_dir
 DATA = Path(os.environ.get('CUEROVE_DATA_HOME') or os.environ.get('CUESEEK_DATA_HOME') or str(ROOT/'data'))
