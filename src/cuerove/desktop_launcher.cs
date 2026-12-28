@@ -27,7 +27,7 @@ internal static class CueRoveLauncher {
             string icon=Path.Combine(root,"assets","cuerove.ico");if(File.Exists(icon))form.Icon=new Icon(icon);
             PictureBox mark=new PictureBox(){Left=20,Top=26,Width=56,Height=56,SizeMode=PictureBoxSizeMode.Zoom};string png=Path.Combine(root,"assets","cuerove.png");if(File.Exists(png))mark.Image=Image.FromFile(png);form.Controls.Add(mark);
             form.Controls.Add(new Label(){Left=94,Top=25,Width=245,Height=30,Text="CueRove",Font=new Font("Segoe UI",16,FontStyle.Bold)});
-            Label status=new Label(){Left=96,Top=63,Width=245,Height=30,Text="Opening your workspaceâ€¦",Font=new Font("Segoe UI",10)};form.Controls.Add(status);
+            Label status=new Label(){Left=96,Top=63,Width=245,Height=30,Text="Opening your workspace…",Font=new Font("Segoe UI",10)};form.Controls.Add(status);
             form.Shown+=async (sender,eventArgs)=>{try{await Task.Run(()=>Run(root,noBrowser));form.Close();}catch(Exception error){MessageBox.Show(form,error.Message,"CueRove",MessageBoxButtons.OK,MessageBoxIcon.Error);form.Close();}};
             Application.Run(form);if(mark.Image!=null)mark.Image.Dispose();
         }

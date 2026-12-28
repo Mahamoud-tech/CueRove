@@ -207,11 +207,11 @@ def index_assets(length, source_ids=None):
     previous_scope=list(st.session_state.get('studio_scope_saved',[]))
     if not assets:
         raise ValueError('Import a video first.')
-    progress = st.progress(0,text='Preparing videos for searchâ€¦')
+    progress = st.progress(0,text='Preparing videos for search…')
     for i,asset in enumerate(assets.values()):
         try:
             key,(frames,ranges) = CACHE.prepare(asset_bytes(asset),Path(asset.name).suffix,length,
-                progress=lambda value:progress.progress((i+min(1.,max(0.,value)))/len(assets),text=f'Preparing {asset.name} Â· {round(value*100)}%'))
+                progress=lambda value:progress.progress((i+min(1.,max(0.,value)))/len(assets),text=f'Preparing {asset.name} · {round(value*100)}%'))
             prepare_thumbnails(key,frames,ranges,DATA/'previews')
             asset.entry = VideoEntry(asset.source_id,asset.name,key,float(ranges[-1,1]))
             asset.error = ''
@@ -263,13 +263,13 @@ def prepare_speech(entries,profile,language):
         raise ValueError('Prepare a video for search first.')
     records = speech_transcripts(entries,profile,language)
     assets = st.session_state['studio_assets']
-    bar = st.progress(0,text='Preparing speechâ€¦')
+    bar = st.progress(0,text='Preparing speech…')
     errors = []
     for i,entry in enumerate(entries):
         if entry.source_id not in records:
             try:
                 asset = assets[entry.source_id]
-                with st.spinner('Transcribing on this computerâ€¦',show_time=True):
+                with st.spinner('Transcribing on this computer…',show_time=True):
                     records[entry.source_id] = transcribe(asset_bytes(asset),Path(asset.name).suffix,entry.source_id,
                         entry.duration,DATA/'speech',profile,language)
             except Exception as exc:
@@ -340,7 +340,7 @@ def workspace_data():
 
 def storage_controls():
     sizes={name:sum(p.stat().st_size for p in (DATA/name).rglob('*') if p.is_file()) if (DATA/name).exists() else 0 for name in ['samples','exports','previews','speech']}
-    st.caption('Prepared videos: '+f"{sizes['samples']/1e9:.2f} GB"+' Â· saved clip files: '+f"{sizes['exports']/1e9:.2f} GB")
+    st.caption('Prepared videos: '+f"{sizes['samples']/1e9:.2f} GB"+' · saved clip files: '+f"{sizes['exports']/1e9:.2f} GB")
     limit_path=DATA/'storage-limit.json'
     try:current=int(json.loads(limit_path.read_text())['prepared_gb'])
     except (OSError,ValueError,KeyError,TypeError):current=3
@@ -397,13 +397,13 @@ def header():
             st.subheader('Add recordings')
             uploads=st.file_uploader('Add videos',type=['mp4','mov','avi','mkv'],accept_multiple_files=True,
                 key=f'studio-import-{st.session_state.get("studio_import_epoch",0)}')
-            st.caption('Five videos Â· 200 MB per file Â· 500 MB total Â· ten minutes per video')
+            st.caption('Five videos · 200 MB per file · 500 MB total · ten minutes per video')
             try:
                 count=ingest_uploads(uploads)
                 if count: st.success(f'Added {count} video(s). Open Library and click Prepare videos to search them.')
             except ValueError as exc: st.error(str(exc))
         with options,st.popover('Workspace',width='stretch'):
-            st.caption('Local processing Â· '+str(len(indexed_entries()))+' videos ready to search')
+            st.caption('Local processing · '+str(len(indexed_entries()))+' videos ready to search')
             workspace_data()
 
 
@@ -441,9 +441,9 @@ def library_view():
             if preview:
                 st.image(preview,width='stretch')
             else:
-                st.markdown('<div class="unindexed-preview">Uploaded video Â· Prepare to search</div>',unsafe_allow_html=True)
+                st.markdown('<div class="unindexed-preview">Uploaded video · Prepare to search</div>',unsafe_allow_html=True)
             text_html(asset.name,'asset-name')
-            text_html(f'{timecode(asset.entry.duration)} Â· Ready to search' if asset.entry else 'Uploaded Â· Ready to prepare','asset-meta')
+            text_html(f'{timecode(asset.entry.duration)} · Ready to search' if asset.entry else 'Uploaded · Ready to prepare','asset-meta')
             if asset.error:
                 st.error('Preparation could not finish for this video. '+asset.error[:250])
                 st.caption('Retry preparation below. Completed sections will be reused; your original file is unchanged.')
@@ -492,7 +492,7 @@ def restore_saved_search(query,mode):
 def preparation_status():
     queue=preparation_queue(DATA);jobs=queue.jobs()
     for job in jobs[:3]:
-        st.progress(max(job['done']/max(1,job['total']),job.get('progress',0)),text=f"{job['status'].replace('_',' ').title()} Â· {job['done']} of {job['total']} videos")
+        st.progress(max(job['done']/max(1,job['total']),job.get('progress',0)),text=f"{job['status'].replace('_',' ').title()} · {job['done']} of {job['total']} videos")
         if job.get('detail'):st.caption(job['detail'])
         if job['status'] in {'queued','running'}:
             if st.button('Pause after current block',key='cancel-job-'+job['id']):queue.cancel(job['id'])
@@ -520,7 +520,7 @@ def folder_library_view():
             recursive=st.checkbox('Include subfolders')
             if st.form_submit_button('Add folder'):
                 try:
-                    with st.spinner('Reading video metadataâ€¦',show_time=True):result=store.import_folder(folder,collection,recursive)
+                    with st.spinner('Reading video metadata…',show_time=True):result=store.import_folder(folder,collection,recursive)
                     st.session_state['studio_notice']=folder_refresh_notice(result)
                     st.rerun()
                 except (OSError,ValueError) as exc:st.error(str(exc))
@@ -528,18 +528,18 @@ def folder_library_view():
         if folders:
             with st.expander('Saved folders'):
                 st.caption('Refresh to find new, changed or missing videos. Originals stay in their folders; preparation starts only when you choose it.')
-                folder_names={row['id']:row['collection']+' Â· '+row['path'] for row in folders}
+                folder_names={row['id']:row['collection']+' · '+row['path'] for row in folders}
                 folder_id=st.selectbox('Folder to refresh',list(folder_names),format_func=folder_names.get)
                 if st.button('Refresh saved folder',width='stretch'):
                     try:
-                        with st.spinner('Checking this folderâ€¦',show_time=True):result=store.refresh_folder(folder_id)
+                        with st.spinner('Checking this folder…',show_time=True):result=store.refresh_folder(folder_id)
                         st.session_state['studio_notice']=folder_refresh_notice(result);st.rerun()
                     except (OSError,ValueError) as exc:st.error(str(exc))
         if rows:
             collections=['All collections']+sorted({row['collection'] for row in rows})
             chosen=st.selectbox('Collection',collections)
             visible=[row for row in rows if chosen=='All collections' or row['collection']==chosen]
-            names={row['id']:row['name']+' Â· '+row['status'].replace('_',' ') for row in visible}
+            names={row['id']:row['name']+' · '+row['status'].replace('_',' ') for row in visible}
             selected=st.multiselect('Saved videos',list(names),format_func=names.get,default=list(names)[:5])
             prepare,load=st.columns(2)
             with prepare:
@@ -562,7 +562,7 @@ def folder_library_view():
             else:
                 st.caption(f'{len(rows)} saved file references. Folder originals remain where they are.')
                 jobs=queue.jobs()
-                if jobs:st.caption(f"Last preparation: {jobs[0]['status'].replace('_',' ')} Â· {jobs[0]['done']} of {jobs[0]['total']} videos")
+                if jobs:st.caption(f"Last preparation: {jobs[0]['status'].replace('_',' ')} · {jobs[0]['done']} of {jobs[0]['total']} videos")
                 for job in jobs:
                     if job['status'] in {'interrupted','cancelled','completed_with_errors'} and json.loads(job.get('items','[]')):
                         if st.button('Resume unfinished preparation',key='resume-job-'+job['id']):
@@ -575,7 +575,7 @@ def folder_library_view():
                 data=json.loads(saved['hit'])
                 from library import Hit
                 hit=Hit(**data)
-                label=hit.source_name+' Â· '+timecode(hit.start)+'â€“'+timecode(hit.end)
+                label=hit.source_name+' · '+timecode(hit.start)+'–'+timecode(hit.end)
                 if st.button(label,key='open-bookmark-'+saved['id'],width='stretch'):
                     asset=st.session_state['studio_assets'].get(hit.source_id)
                     if asset is None:
@@ -611,7 +611,7 @@ def bookmark_bundle_view(bookmarks,store):
         saved_by_id={row['id']:row for row in bookmarks}
         def label(identity):
             hit=json.loads(saved_by_id[identity]['hit'])
-            return hit['source_name']+' Â· '+timecode(hit['start'])+'â€“'+timecode(hit['end'])
+            return hit['source_name']+' · '+timecode(hit['start'])+'–'+timecode(hit['end'])
         with st.form('bookmark-bundle-form',border=False):
             st.caption('Select the moments to include:')
             with st.container(height=240,border=True):
@@ -652,7 +652,7 @@ def bookmark_bundle_view(bookmarks,store):
                     if asset and asset.raw is not None:return asset.raw,Path(asset.name).suffix
                     if identity not in rows:raise ValueError('Restore the original video before downloading this bookmark.')
                     return store.source_path(identity),Path(rows[identity]['name']).suffix
-                with st.spinner('Preparing your clipsâ€¦',show_time=True):content=export_moment_bundle(moments,read_source,DATA/'exports')
+                with st.spinner('Preparing your clips…',show_time=True):content=export_moment_bundle(moments,read_source,DATA/'exports')
                 st.session_state['bookmark-bundle-download']=dict(content=content,selected=selected,
                     signature=[(identity,saved_by_id[identity]['hit'],saved_by_id[identity]['note']) for identity in selected],duration=duration)
             except (ValueError,OSError,RuntimeError) as exc:st.warning(str(exc))
@@ -662,7 +662,7 @@ def bookmark_bundle_view(bookmarks,store):
             if signature!=download['signature']:
                 st.session_state.pop('bookmark-bundle-download',None)
             else:
-                st.caption(f"Ready: {len(download['selected'])} clips Â· {timecode(download['duration'])} total. Each clip keeps its original video and audio.")
+                st.caption(f"Ready: {len(download['selected'])} clips · {timecode(download['duration'])} total. Each clip keeps its original video and audio.")
                 st.download_button('Download selected clips (ZIP)',data=download['content'],file_name='cuerove-moments.zip',
                                    mime='application/zip',on_click='ignore',width='stretch')
 
@@ -677,7 +677,7 @@ def sound_search_view(scope):
     if submit:
         try:
             if not query.strip():raise ValueError('Describe the sound you want to find.')
-            encoder=load_sound_encoder();bar=st.progress(0,text='Preparing soundâ€¦');errors=[]
+            encoder=load_sound_encoder();bar=st.progress(0,text='Preparing sound…');errors=[]
             for i,entry in enumerate(scope):
                 asset=st.session_state['studio_assets'][entry.source_id]
                 try:prepare_sound(asset_bytes(asset),Path(asset.name).suffix,entry.source_id,entry.duration,DATA/'sounds',encoder)
@@ -705,7 +705,7 @@ def combined_search_view(scope):
         try:
             if not query.strip():raise ValueError('Describe the moment you want to find.')
             profile=ACTIVE_PROFILES[0];language=LANGUAGES[st.session_state.get('studio_language_saved','Auto-detect')]
-            with st.spinner('Preparing and searching visual content and speechâ€¦',show_time=True):
+            with st.spinner('Preparing and searching visual content and speech…',show_time=True):
                 records,errors=prepare_speech(scope,profile,language)
                 for name,message in errors:st.warning(name+': speech unavailable; visual results are still included.')
                 import torch
@@ -732,7 +732,7 @@ def search_scope(entries):
         old = st.session_state.get('studio_scope_saved',[])
         st.session_state['studio_scope'] = [s for s in old if s in identities]+[s for s in identities if s not in st.session_state.get('studio_index_signature',())]
         st.session_state['studio_index_signature'] = tuple(identities)
-    names = {e.source_id:(e.name+f' Â· Source {i+1}' if sum(x.name==e.name for x in entries)>1 else e.name)
+    names = {e.source_id:(e.name+f' · Source {i+1}' if sum(x.name==e.name for x in entries)>1 else e.name)
              for i,e in enumerate(entries)}
     if 'studio_scope' not in st.session_state:
         st.session_state['studio_scope'] = [s for s in st.session_state.get('studio_scope_saved',identities) if s in identities]
@@ -772,7 +772,7 @@ def find_view():
     with add,st.popover('Add video',icon=':material/add:',width='stretch'):
         uploads=st.file_uploader('Add videos to library',type=['mp4','mov','avi','mkv'],accept_multiple_files=True,
             key=f'studio-scope-import-{st.session_state.get("studio_import_epoch",0)}')
-        st.caption('Added videos are prepared automatically and included in this search. Five videos Â· 200 MB each Â· 500 MB total.')
+        st.caption('Added videos are prepared automatically and included in this search. Five videos · 200 MB each · 500 MB total.')
         try:
             previous=set(st.session_state['studio_assets'])
             count=ingest_uploads(uploads)
@@ -834,7 +834,7 @@ def explore_view(scope):
                 import torch
                 query,relation=anchor_description(prompt)
                 device=st.session_state.get('studio_device_saved','cuda' if torch.cuda.is_available() else 'cpu')
-                with st.spinner('Finding a starting pointâ€¦',show_time=True):
+                with st.spinner('Finding a starting point…',show_time=True):
                     prepared=ensure_visual_samples([entry])[0];frames,ranges=CACHE.load(prepared.cache_key)
                     hits=selected_model(device).search(frames,ranges,query)
                     start,end=evidence_range(hits[0],entry.duration,relation)
@@ -856,7 +856,7 @@ def explore_view(scope):
             try:
                 import torch
                 device=st.session_state.get('studio_device_saved','cuda' if torch.cuda.is_available() else 'cpu')
-                with st.spinner('Reading the selected excerptâ€¦',show_time=True):
+                with st.spinner('Reading the selected excerpt…',show_time=True):
                     record=explain(asset_bytes(asset),Path(asset.name).suffix,source,start,end,entry.duration,candidate['prompt'],load_explainer(device),DATA/'explore')
                 st.session_state['explore-answer']=record
             except Exception as exc:LOGGER.exception('Explore explanation failed');st.error(str(exc)[:350])
@@ -881,7 +881,7 @@ def screen_text_view(scope):
     if submit:
         try:
             if not query.strip():raise ValueError('Enter some text to find.')
-            records={};bar=st.progress(0,text='Preparing screen textâ€¦')
+            records={};bar=st.progress(0,text='Preparing screen text…')
             try:
                 for i,entry in enumerate(scope):
                     asset=st.session_state['studio_assets'][entry.source_id]
@@ -906,7 +906,7 @@ def speech_search(scope):
         records = speech_transcripts(scope,profile,language)
         for entry in scope:
             status = records.get(entry.source_id,{}).get('status')
-            text_html(entry.name+' Â· '+{'ready':'Transcript ready','no_audio':'No audio track','no_speech':'No speech detected',None:'Not prepared'}[status])
+            text_html(entry.name+' · '+{'ready':'Transcript ready','no_audio':'No audio track','no_speech':'No speech detected',None:'Not prepared'}[status])
         st.caption('Local CPU processing. The first run downloads the selected model. Language accuracy varies.')
     matching=st.radio('Speech matching',['Exact words','Meaning (English)'],horizontal=True,key='studio_speech_match')
     if matching=='Meaning (English)':st.caption('Finds related English speech, even with different words. Suggestions can be wrong; other transcript languages are skipped in this mode.')
@@ -916,7 +916,7 @@ def speech_search(scope):
         st.session_state['studio_speech_params'] = params
     with summary:
         readiness=st.empty()
-        readiness.caption(f'{len(records)} of {len(scope)} videos prepared Â· searches recognized words')
+        readiness.caption(f'{len(records)} of {len(scope)} videos prepared · searches recognized words')
     pending=len(records)!=len(scope)
     if pending:
         with st.container(border=True,key='speech-readiness'):
@@ -928,7 +928,7 @@ def speech_search(scope):
             with action:
                 if st.button('Prepare speech',width='stretch'):
                     records,errors=prepare_speech(scope,profile,language)
-                    readiness.caption(f'{len(records)} of {len(scope)} videos prepared Â· searches recognized words')
+                    readiness.caption(f'{len(records)} of {len(scope)} videos prepared · searches recognized words')
                     if not errors:
                         st.rerun()
                     for name,message in errors:
@@ -950,10 +950,10 @@ def speech_search(scope):
             if not query.strip():raise ValueError('Enter the words or phrase you want to find.')
             if pending:
                 records,errors=prepare_speech(scope,profile,language)
-                readiness.caption(f'{len(records)} of {len(scope)} videos prepared Â· searches recognized words')
+                readiness.caption(f'{len(records)} of {len(scope)} videos prepared · searches recognized words')
                 if errors:raise ValueError('Some videos could not be prepared. Retry Prepare speech; your phrase is kept.')
             if matching=='Meaning (English)':
-                with st.spinner('Finding speech with similar meaningâ€¦',show_time=True):
+                with st.spinner('Finding speech with similar meaning…',show_time=True):
                     hits=meaning_search(scope,records,query,load_text_encoder(),DATA/'text-vectors')
             else:hits = search_transcripts(scope,records,query)
             set_result('Speech',dict(query=query,direct=hits,related=[],similar=[],nearest=[],checked=True,
@@ -980,7 +980,7 @@ def visual_search(scope):
         original=st.session_state.get('studio_visual_query_saved','')
         if original.strip():
             suggestions=[p for p in equivalent_descriptions(original) if p.casefold()!=original.strip().casefold()]
-            if suggestions:st.caption('Equivalent wording to try: '+' Â· '.join(suggestions))
+            if suggestions:st.caption('Equivalent wording to try: '+' · '.join(suggestions))
         st.session_state.update(studio_device_saved=device,studio_extra_saved=extra)
         st.caption('Ranked suggestions are not proof that an event happened. Preserve objects, direction and negation in your description.')
         st.caption('Capitalization and extra spaces do not affect visual search.')
@@ -990,7 +990,7 @@ def visual_search(scope):
         if st.button('Find similar footage',disabled=reference is None):
             try:
                 image = load_reference_image(reference.getvalue())
-                with st.spinner('Comparing visual appearanceâ€¦',show_time=True):
+                with st.spinner('Comparing visual appearance…',show_time=True):
                     scope=ensure_visual_samples(scope)
                     model=selected_model(device)
                     hits = find_similar(scope,CACHE,model,DATA/'vectors',reference_image=image.convert('RGB'))
@@ -1009,7 +1009,7 @@ def visual_search(scope):
             st.error('Enter a related description.')
         elif related_submit:
             try:
-                with st.spinner('Checking related momentsâ€¦',show_time=True):
+                with st.spinner('Checking related moments…',show_time=True):
                     scope=ensure_visual_samples(scope)
                     expanded = broaden_library(existing,scope,CACHE,selected_model(device),None,[description],candidate_limit=12,advisory=True)
                 set_result('Visual',expanded,'related')
@@ -1029,9 +1029,9 @@ def visual_search(scope):
             st.error('Enter an action, object or scene.')
         else:
             descriptions = search_descriptions(query,extra)
-            bar = st.progress(0,text='Searching selected footageâ€¦')
+            bar = st.progress(0,text='Searching selected footage…')
             try:
-                with st.spinner('Preparing full-frame action samplesâ€¦',show_time=True):
+                with st.spinner('Preparing full-frame action samples…',show_time=True):
                     scope=ensure_visual_samples(scope)
                 result = search_library(scope,CACHE,selected_model(device),None,query,
                     descriptions=descriptions,allow_fallback=False,candidate_limit=12,advisory=True,progress=lambda v,label:bar.progress(v,text=label))
@@ -1093,7 +1093,7 @@ def result_grid(mode,scope):
                 options=[key for key in labels if key=='best' or views[key] or key==requested]
                 if requested not in options:requested='best'
                 st.session_state['studio_visual_group']=requested
-                group=st.radio('Results',options,format_func=lambda k:f'{labels[k]} Â· {len(views[k])}',horizontal=True,key='studio_visual_group')
+                group=st.radio('Results',options,format_func=lambda k:f'{labels[k]} · {len(views[k])}',horizontal=True,key='studio_visual_group')
                 st.session_state['studio_result_group']=group
                 hits=views[group]
                 st.session_state['studio_visible_visual_hits']=(result.get('query'),hits)
@@ -1114,7 +1114,7 @@ def result_grid(mode,scope):
                         st.session_state['studio_visual_group']='nearest' if result.get('candidate_limit') else 'direct'
                     initial_index=None if 'studio_visual_group' in st.session_state else (list(labels).index(default) if default in labels else 0)
                     group=st.radio('Results',list(labels),index=initial_index,
-                        format_func=lambda k:f'{labels[k]} Â· {len(result.get(k,[]))}',horizontal=True,key='studio_visual_group')
+                        format_func=lambda k:f'{labels[k]} · {len(result.get(k,[]))}',horizontal=True,key='studio_visual_group')
                     st.session_state['studio_result_group']=group
                 hits=result.get(group,[])
             text_html(f'{len(hits)} '+('moment' if len(hits)==1 else 'moments'),'result-summary')
@@ -1142,7 +1142,7 @@ def result_grid(mode,scope):
                         preview=thumbnail(entries[hit.source_id],DATA/'previews',(hit.start+hit.end)/2)
                         if preview: st.image(preview,width='stretch')
                     with copy:
-                        text_html(f'{timecode(hit.start)} â€” {timecode(hit.end)}','moment-time')
+                        text_html(f'{timecode(hit.start)} — {timecode(hit.end)}','moment-time')
                         text_html(hit.source_name,'moment-source')
                         if mode=='Speech':
                             st.markdown('<div class="moment-excerpt">'+highlighted_excerpt(hit.description,hit.query)+'</div>',unsafe_allow_html=True)
@@ -1187,8 +1187,8 @@ def face_gallery(asset):
     if record is None:
         st.caption('Scan this recording once to browse the people who appear in it.')
         if st.button('Find faces in this video',key='scan-faces-'+asset.source_id,width='stretch',icon=':material/face:'):
-            bar=st.progress(0,text='Finding face appearancesâ€¦')
-            try:record=scan_faces(asset_bytes(asset),Path(asset.name).suffix,asset.source_id,root,model_dir('face-models'),progress=lambda v:bar.progress(v,text='Finding face appearancesâ€¦'))
+            bar=st.progress(0,text='Finding face appearances…')
+            try:record=scan_faces(asset_bytes(asset),Path(asset.name).suffix,asset.source_id,root,model_dir('face-models'),progress=lambda v:bar.progress(v,text='Finding face appearances…'))
             except (ValueError,OSError,RuntimeError) as exc:LOGGER.exception('Face scanning failed');st.error('Face scan could not finish: '+str(exc)[:250])
             finally:bar.empty()
     if record is None:return
@@ -1204,7 +1204,7 @@ def face_gallery(asset):
         cache_key='face-groups-'+asset.source_id
         cached=st.session_state.get(cache_key)
         if not cached or cached[0]!=signature:
-            with st.spinner('Matching repeat appearancesâ€¦',show_time=True):
+            with st.spinner('Matching repeat appearances…',show_time=True):
                 try:
                     grouped=group_appearances([asset.entry],root,load_face_encoder(model_dir('face-models')),DATA/'face-vectors',matching=matching)
                     st.session_state[cache_key]=(signature,grouped)
@@ -1222,7 +1222,7 @@ def face_gallery(asset):
         for number,group in enumerate(groups[:50],1):
             members=sorted(group['members'],key=lambda m:(m['source_id'],m['start']));title=group['label'] or f'Person {number}'
             seen='Seen once' if len(members)==1 else f'Seen {len(members)} times'
-            with st.expander(f"{title} Â· {seen}",expanded=number<=3):
+            with st.expander(f"{title} · {seen}",expanded=number<=3):
                 picture,actions=st.columns([1,2])
                 with picture:st.image(members[0]['thumbnail'],width=96)
                 with actions:
@@ -1230,13 +1230,13 @@ def face_gallery(asset):
                     if st.button('Play',key='person-first-'+group['id'],width='stretch'):play_face_appearance(first,asset.entry.duration)
                 with st.expander('When they appear'):
                     for member in members:
-                        if st.button(timecode(member['start'])+' â€“ '+timecode(member['end']),key='person-visit-'+group['id']+'-'+member_id(member),width='stretch'):
+                        if st.button(timecode(member['start'])+' – '+timecode(member['end']),key='person-visit-'+group['id']+'-'+member_id(member),width='stretch'):
                             play_face_appearance(member,asset.entry.duration)
                 with st.expander('Fix a mistaken match'):
                     with st.form('face-edit-'+group['id'],border=False):
                         label=st.text_input('Name or nickname (optional)',value=group['label'],max_chars=80)
                         choices={member_id(m):m for m in members}
-                        selected=st.multiselect('Choose appearances',list(choices),default=list(choices),format_func=lambda k:timecode(choices[k]['start'])+' Â· Appearance '+str(choices[k]['number']))
+                        selected=st.multiselect('Choose appearances',list(choices),default=list(choices),format_func=lambda k:timecode(choices[k]['start'])+' · Appearance '+str(choices[k]['number']))
                         destinations={'new':'A different person',**{g['id']:g['label'] or f'Person {i}' for i,g in enumerate(groups,1) if g['id']!=group['id']}}
                         destination=st.selectbox('These appearances belong to',list(destinations),format_func=destinations.get)
                         rename=st.form_submit_button('Save name');move=st.form_submit_button('Update person');restore=st.form_submit_button('Restore automatic matches')
@@ -1251,12 +1251,12 @@ def face_gallery(asset):
     else:
         st.caption('Each card is a separate time someone appeared. The same person can appear on several cards.')
         size=12;pages=list(range((len(appearances)+size-1)//size))
-        page=st.selectbox('Face appearances page',pages,format_func=lambda n:f'{n*size+1}â€“{min(len(appearances),(n+1)*size)} of {len(appearances)}',key='face-page-'+asset.source_id) if len(pages)>1 else 0
+        page=st.selectbox('Face appearances page',pages,format_func=lambda n:f'{n*size+1}–{min(len(appearances),(n+1)*size)} of {len(appearances)}',key='face-page-'+asset.source_id) if len(pages)>1 else 0
         columns=st.columns(2,gap='small')
         for index,face in enumerate(appearances[page*size:(page+1)*size]):
             with columns[index%2],st.container(border=True):
                 st.image(str(gallery_path(root,asset.source_id)/face['thumbnail']),width=120)
-                st.caption(f"Appearance {face['number']} Â· {timecode(face['start'])}â€“{timecode(face['end'])}")
+                st.caption(f"Appearance {face['number']} · {timecode(face['start'])}–{timecode(face['end'])}")
                 if st.button('Play',key=f"face-play-{asset.source_id}-{face['number']}",width='stretch'):
                     play_face_appearance(dict(source_id=asset.source_id,start=max(0.,face['start']-.25),end=min(asset.entry.duration,face['end']+.5)))
     if st.button('Remove face previews',key='clear-faces-'+asset.source_id,type='tertiary',width='stretch'):
@@ -1322,14 +1322,14 @@ def review_view(inline=False):
             if scenes_tab.open:
                 st.caption('Approximate visual scene breaks from prepared samples. Fades, camera motion and very short cuts can be missed or split incorrectly.')
                 for index,(a,b) in enumerate(scene_ranges(asset.entry,CACHE,DATA/'scenes')):
-                    if st.button(timecode(a)+' â€“ '+timecode(b),key=f'scene-{source_id}-{index}',width='stretch'):
+                    if st.button(timecode(a)+' – '+timecode(b),key=f'scene-{source_id}-{index}',width='stretch'):
                         st.session_state.pop('studio_hit',None)
                         st.session_state.update(studio_review_source=source_id,studio_preview_range=(source_id,a,b))
                         navigate('Review')
         with details:
             if hit:
                 text_html({'unconfirmed':'Suggested moment','direct':'Automatically reviewed','related':'Related description','similar':'Similar appearance','speech':'Spoken phrase','semantic_speech':'Related speech','sound':'Suggested sound','combined':'Visual + speech suggestion'}.get(hit.kind,hit.kind),'kind-tag')
-                text_html(f'{timecode(hit.start)} â€” {timecode(hit.end)}','inspector-time')
+                text_html(f'{timecode(hit.start)} — {timecode(hit.end)}','inspector-time')
                 st.caption('Model timing is approximate. Check the original before marking a result correct.')
                 feedback_editor(asset,hit,start,end,saved)
                 if st.button('Bookmark moment',key='bookmark-'+hit.identity,width='stretch',help='Keep a timestamp reference for later. This does not download the video.'):
@@ -1337,7 +1337,7 @@ def review_view(inline=False):
                     st.toast('Moment bookmarked; the video was not copied.',duration=5)
                 if mode=='Visual' and st.button('More like this',width='stretch'):
                     try:
-                        with st.spinner('Finding visual resemblanceâ€¦',show_time=True):
+                        with st.spinner('Finding visual resemblance…',show_time=True):
                             hits = find_similar(ensure_visual_samples(indexed_entries()),CACHE,selected_model(st.session_state.get('studio_device','cpu')),
                                 DATA/'vectors',reference_hit=hit)
                         result['similar'] = hits
@@ -1354,7 +1354,7 @@ def review_view(inline=False):
             if not transcript:
                 st.caption('Prepare speech in Find moments to see a transcript for this source.')
             else:
-                st.caption(f"Detected language: {transcript.get('language') or 'â€”'}")
+                st.caption(f"Detected language: {transcript.get('language') or '—'}")
                 if transcript.get('recognition_gain_db',0)>=12:
                     st.caption('Recognition used a volume boost. Playback keeps the original audio.')
                 with st.container(height=470):
@@ -1366,7 +1366,7 @@ def review_view(inline=False):
 
 
 def preview_strip_view(asset,start,end):
-    with st.expander('Preview frames â€” optional visual guide',key='preview-frames-'+asset.source_id,on_change='rerun') as previews:
+    with st.expander('Preview frames — optional visual guide',key='preview-frames-'+asset.source_id,on_change='rerun') as previews:
         if not previews.open:return
         st.caption('Frames from the selected moment: '+clip_timecode(start)+' to '+clip_timecode(end)+'. Clicking a frame seeks within the full recording.')
         from preview_strip import preview_frames
@@ -1427,7 +1427,7 @@ def clip_download_bar(asset,start,end):
         label,action=st.columns([1.3,1],gap='small',vertical_alignment='center')
         with label:
             st.markdown('**Selected video clip**')
-            st.caption(f'{clip_timecode(start)} â†’ {clip_timecode(end)} Â· {end-start:.1f} seconds Â· MP4 video')
+            st.caption(f'{clip_timecode(start)} → {clip_timecode(end)} · {end-start:.1f} seconds · MP4 video')
         # Deferred generation encodes only on click and does not rerun the player.
         clip_data=lambda:export_clip(asset_bytes(asset),Path(asset.name).suffix,asset.source_id,start,end,DATA/'exports').read_bytes()
         with action:
@@ -1485,7 +1485,7 @@ def feedback_editor(asset,hit,start,end,saved):
 
 
 def main():
-    st.set_page_config(page_title='CueRove â€” Search recordings',page_icon=str(ROOT/'assets/cuerove.png'),layout='wide',initial_sidebar_state='auto')
+    st.set_page_config(page_title='CueRove — Search recordings',page_icon=str(ROOT/'assets/cuerove.png'),layout='wide',initial_sidebar_state='auto')
     refresh_model_runtime()
     st.html(ROOT/'style.css')
     st.session_state.setdefault('studio_assets',{})

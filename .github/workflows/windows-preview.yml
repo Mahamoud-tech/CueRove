@@ -1,4 +1,7 @@
 name: Windows preview
+concurrency:
+  group: cuerove-windows-preview
+  cancel-in-progress: true
 on:
   workflow_dispatch:
   push:

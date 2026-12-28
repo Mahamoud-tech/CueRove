@@ -15,6 +15,8 @@ The installer is unsigned. `SHA256SUMS.txt` records the installer's checksum. Wi
 
 CPU runtime installation now reads the torch and torchvision versions directly from the application requirements. Resuming setup reuses a matching CPU environment instead of first reinstalling obsolete runtime versions. Missing or duplicate CPU runtime pins fail before a download starts.
 
+Progress labels and installer text retain their intended UTF-8 punctuation. Superseded Windows builds are cancelled rather than racing to replace the same preview assets.
+
 ## Included
 
 - Scene/action descriptions and image-based retrieval.

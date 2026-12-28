@@ -71,7 +71,7 @@ function Add-FolderField([string]$Title,[int]$Top,[string]$Initial) {
 }
 $applicationField=Add-FolderField 'Application folder' 115 (Join-Path $env:LOCALAPPDATA 'Programs/CueRove')
 $modelField=Add-FolderField 'Model storage folder' 180 (Join-Path $env:LOCALAPPDATA 'CueRove/Models')
-$profile=New-Object Windows.Forms.ComboBox;$profile.DropDownStyle='DropDownList';$profile.Items.AddRange(@('Full search set â€” models about 4.83 GB','Visual search only â€” model about 0.99 GB'));$profile.SelectedIndex=0;$profile.SetBounds(24,255,574,27);$form.Controls.Add($profile)
+$profile=New-Object Windows.Forms.ComboBox;$profile.DropDownStyle='DropDownList';$profile.Items.AddRange(@('Full search set — models about 4.83 GB','Visual search only — model about 0.99 GB'));$profile.SelectedIndex=0;$profile.SetBounds(24,255,574,27);$form.Controls.Add($profile)
 $note=New-Object Windows.Forms.Label;$note.Text='Python is included. First-run setup downloads the selected search components; internet is required. This is an unsigned preview installer for 64-bit Windows.';$note.SetBounds(24,294,574,44);$form.Controls.Add($note)
 $install=New-Object Windows.Forms.Button;$install.Text='Install and open first-run setup';$install.SetBounds(290,350,308,34);$form.Controls.Add($install)
 $install.Add_Click({
