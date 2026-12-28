@@ -37,7 +37,7 @@ def install(package,destination,model_home,features):
         target=destination/relative;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(value)
     (destination/'model-location.json').write_text(json.dumps({'model_home':str(model_home)},indent=2))
     (destination/'first-run.json').write_text(json.dumps(dict(features=sorted(features),status='pending',model_home=str(model_home),python_executable=getattr(sys,'_base_executable',sys.executable)),indent=2))
-    marker.write_text(json.dumps(dict(application='CueRove',version='0.2.0-preview.1',owned_files=sorted(contents),model_home=str(model_home)),indent=2))
+    marker.write_text(json.dumps(dict(application='CueRove',version='0.2.0-preview.2',owned_files=sorted(contents),model_home=str(model_home)),indent=2))
     return dict(application=str(destination),model_home=str(model_home),features=sorted(features),files=len(contents))
 
 

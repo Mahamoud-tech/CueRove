@@ -1,4 +1,4 @@
-# CueRove 0.2.0 Preview 1
+# CueRove 0.2.0 Preview 2
 
 Local video search for scenes, speech and on-screen text, with timestamped review and clip export. This Windows preview opens a workspace in your browser; it is not a hosted service.
 
@@ -27,10 +27,10 @@ Core model weights were measured at approximately 4.83 GB. That excludes runtime
 
 Recognition is not guaranteed: brief actions can be missed, OCR and speech can be wrong, and face groups can contain duplicates. Scores rank candidates; they are not calibrated confidence percentages. Explore remains experimental. See `docs/testing.md` for the actual checks and outstanding release work.
 
-The dependency audit reports upstream findings rather than hiding them. Keep the service on localhost. A second clean Windows machine and a broad held-out recognition benchmark remain unverified.
+This preview upgrades PyTorch to 2.13.0 and torchvision to 0.28.0 after isolated regression and real-model plumbing checks. The fresh requirements audit no longer reports the two earlier PyTorch advisories. One Pillow 13.0.0 advisory remains reported; its announced fixed version 13.1.0 was not available from PyPI when checked. CueRove does not call the affected ImageMath division/modulo APIs, and reference uploads accept real PNG/JPEG only, but this is not a claim that the dependency is patched or that every transitive path is proven unreachable. Keep the service on localhost. A second clean Windows machine and a broad held-out recognition benchmark remain unverified.
 
 ## Attribution and release status
 
-The application integrates pretrained models, downloaded separately. Component licenses and attribution remain in `NOTICES.md` and `licenses/`. The project's own-code license remains undecided; this draft does not grant a new open-source license.
+The application integrates pretrained models, downloaded separately. Original application code is licensed under GNU AGPL version 3 only (`AGPL-3.0-only`); `LICENSE` is included in the source and installer payload. Component licenses and attribution remain in `NOTICES.md` and `licenses/`. The code license does not grant rights to demo footage or music.
 
-This release must remain a draft until licensing, public-demo permissions and the final publication decision have been reviewed.
+This release must remain a draft until the security review, public-demo permissions and final publication decision are complete.

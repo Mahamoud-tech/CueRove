@@ -22,7 +22,7 @@ Evaluation recordings came from LibriSpeech (Vassil Panayotov, Guoguo Chen, Dani
 
 Screenshots use existing silent visual test fixtures with recorded evaluation speech, not original meeting videos or private user footage. Evaluation audio and personal media are not included in the prepared source repository.
 
-A license for the project's own code has not yet been selected. Third-party licenses remain applicable to their respective components.
+CueRove's original application code is licensed under GNU AGPL version 3 only (`AGPL-3.0-only`); see [LICENSE](LICENSE). Copyright 2026 Mahamud Hassan, to the extent copyright subsists in the original application code. Third-party code, model weights, evaluation material and media retain their respective terms; the application license does not relicense those works or grant rights to demo footage or music.
 
 Additional radio-speech checks used NASA/JPL-Caltech and NASA NSSDCA recordings for factual local evaluation, without implying endorsement. Sources and results are listed in [the recognition review](https://github.com/Mahamoud-tech/CueRove/blob/85bbf06fd0360b64ba9a2101a5cdc7feb31a2325/docs/recognition-fix.md).
 

@@ -15,7 +15,7 @@ def package(repository, output):
             entries[path.name]=path
     for name in ['assets/cuerove.ico','assets/cuerove.png','assets/cuerove-wordmark.png','.streamlit/config.toml']:
         entries[name]=runtime/name
-    for name in ['README.md','NOTICES.md','SECURITY.md','CONTRIBUTING.md']:
+    for name in ['README.md','LICENSE','NOTICES.md','SECURITY.md','CONTRIBUTING.md']:
         entries[name]=repository/name
     for folder in ['docs','licenses']:
         for path in sorted((repository/folder).rglob('*')):

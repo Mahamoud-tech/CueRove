@@ -113,4 +113,12 @@ Matches are suggestions: brief actions can be missed, speech/timing can be wrong
 
 [Troubleshooting](docs/troubleshooting.md) · [Architecture](docs/architecture.md) · [Testing](docs/testing.md) · [Roadmap](docs/roadmap.md) · [Contributing](CONTRIBUTING.md)
 
-Maintained by **Mahamud Hassan** ([Mahamoud-tech](https://github.com/Mahamoud-tech)). The project's own-code license is undecided. [Third-party notices](NOTICES.md).
+Maintained by **Mahamud Hassan** ([Mahamoud-tech](https://github.com/Mahamoud-tech)).
+
+## License
+
+CueRove's original application code is licensed under **[GNU AGPL version 3 only](LICENSE)** (`AGPL-3.0-only`). Copyright 2026 Mahamud Hassan, to the extent copyright subsists. You may use, modify and redistribute it, including commercially, under that license's conditions. Covered redistribution and modified network services carry source-sharing obligations; notices must be preserved. Read the license for the complete terms.
+
+Third-party software and models keep their own licenses. The code license does not grant rights to demo footage or music. [Third-party notices](NOTICES.md).
+
+The CueRove name and logo identify the official project. The code license grants no trademark rights. You may accurately refer to the project, but do not imply that an independent fork is an official CueRove release or is endorsed by its maintainer. These branding statements do not restrict rights granted by the code license or applicable law.
