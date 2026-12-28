@@ -1,12 +1,14 @@
 # Using CueRove
 
-This guide describes the current private preview. Older reports describe experiments and superseded behavior; start here for current operation.
+This guide describes the Windows preview. Older reports describe experiments and superseded behavior; start here for current operation.
 
 ## Install and launch
 
-### Download the private Windows installer
+### Download the Windows installer
 
-Open [Windows preview builds](https://github.com/Mahamoud-tech/CueRove/actions/workflows/windows-preview.yml), select the latest successful run and download **CueRove-Windows-Preview** from **Artifacts**. Extract it and launch `CueRove-Setup-Preview.exe`. The ZIP also contains `SHA256SUMS.txt` for integrity checking. You must be signed into GitHub with access to this private repository. Artifacts expire after 30 days; the owner can start another build using **Run workflow**. This is a private preview download, not a public release.
+Open [CueRove releases](https://github.com/Mahamoud-tech/CueRove/releases) and select the latest preview. Download `CueRove-Setup-Preview.exe`; `SHA256SUMS.txt` records its checksum. Run the installer and choose separate application and model-storage folders. Draft releases remain private until the maintainer publishes them.
+
+The release installer is the normal download. [Actions build artifacts](https://github.com/Mahamoud-tech/CueRove/actions/workflows/windows-preview.yml) are an alternative for development: they require GitHub sign-in and expire after 30 days. The automatically generated source archive is not the Windows installer.
 
 Only Windows x64 is built and validated. macOS/Linux packaging and end-to-end support remain future work; Python dependencies alone do not establish platform compatibility.
 

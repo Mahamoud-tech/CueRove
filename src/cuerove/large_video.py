@@ -66,6 +66,10 @@ def prepare_path(cache,path,identity,length=2,progress=None,cancelled=None):
     finally:capture.release()
     if not np.isfinite(duration) or not 0<duration<=MAX_REFERENCE_SECONDS:raise ValueError('Folder recordings support up to sixty minutes.')
     key=f'{identity}-{length}-v{SAMPLER_VERSION}-blocks';folder=cache.root/key;folder.mkdir(parents=True,exist_ok=True)
+    try:
+        completed=json.loads((folder/'complete.json').read_text())
+        if completed.get('source_id')==identity and 0<=duration-completed['duration']<=.25:duration=completed['duration']
+    except (OSError,ValueError,KeyError,TypeError):pass
     ranges=list(windows(duration,length,max(1,length/2)));blocks=[]
     with _prepare_lock:
         for offset in range(0,len(ranges),BLOCK_WINDOWS):
@@ -81,7 +85,15 @@ def prepare_path(cache,path,identity,length=2,progress=None,cancelled=None):
             if not valid:
                 if shutil.disk_usage(cache.root).free<1_000_000_000:raise ValueError('Free disk space before continuing; completed blocks are kept.')
                 frames,saved=sample_video(path,length,start=float(expected[0,0]),end=float(expected[-1,1]),stride=max(1,length/2))
-                if not np.allclose(saved,expected,atol=1e-6):raise ValueError('Prepared timestamps did not match the source schedule.')
+                if not np.allclose(saved,expected,atol=1e-6):
+                    # Only accept a small, measured endpoint correction in the final block.
+                    tail=float(saved[-1,1])
+                    corrected=expected.copy();corrected[:,1]=np.minimum(corrected[:,1],tail)
+                    if offset+len(expected)!=len(ranges) or not 0<duration-tail<=.25 or not np.allclose(saved,corrected,atol=1e-6):
+                        raise ValueError('Prepared timestamps did not match the source schedule.')
+                    duration=tail;expected=saved
+                    ranges[offset:offset+len(saved)]=[tuple(row) for row in saved]
+
                 fd,name=tempfile.mkstemp(dir=folder,suffix='.npz');os.close(fd)
                 try:
                     np.savez_compressed(name,frames=frames,ranges=expected)

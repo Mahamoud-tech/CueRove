@@ -8,7 +8,7 @@ import tempfile
 import numpy as np
 
 
-def decode_timestamps(path, times, framing='crop', edge=224):
+def decode_timestamps(path, times, framing='crop', edge=224, _recover_tail=True):
     import imageio_ffmpeg
     if framing not in {'crop','fit'}:
         raise ValueError('Unsupported frame view.')
@@ -44,7 +44,24 @@ def decode_timestamps(path, times, framing='crop', edge=224):
                 creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
         except (subprocess.TimeoutExpired,OSError) as exc:
             raise ValueError('Could not decode the requested source frames.') from exc
+    def recover_tail():
+        if not _recover_tail or not Path(path).is_file():return None
+        duration=decoded_duration(path)
+        import cv2
+        cap=cv2.VideoCapture(str(path))
+        try:fps=cap.get(cv2.CAP_PROP_FPS)
+        finally:cap.release()
+        # A time within the final frame is valid; a time beyond the decoded
+        # endpoint is not evidence for that frame. Allow only timestamp rounding.
+        if not math.isfinite(fps) or fps<=0 or max(times)>duration+epsilon:return None
+        last=max(0.,duration-1/fps)
+        adjusted=[min(t,last) for t in times]
+        if adjusted==times:return None
+        return decode_timestamps(path,adjusted,framing,edge,_recover_tail=False)
     frame_size=edge*edge*3
+    if not result.returncode and not result.stdout and _recover_tail:
+        recovered=recover_tail()
+        if recovered is not None:return recovered
     if result.returncode or not result.stdout or len(result.stdout)%frame_size or len(result.stdout)>len(unique)*frame_size:
         raise ValueError('Video decoding failed. Try a standard MP4.')
     logs=result.stderr.decode('utf-8',errors='replace')
@@ -61,9 +78,28 @@ def decode_timestamps(path, times, framing='crop', edge=224):
         raise ValueError('The decoder returned unordered frames.')
     indices=[bisect_left(actual,t-epsilon) for t in times]
     if any(i>=len(frames) for i in indices):
+        recovered=recover_tail()
+        if recovered is not None:return recovered
         raise ValueError('A requested source timestamp could not be decoded.')
     return np.stack([frames[i] for i in indices])
 
 
 def decode_frame_at(path, seconds):
     return decode_timestamps(path,[seconds])[0]
+
+
+def decoded_duration(path):
+    """Measure a damaged header's endpoint with a bounded, video-only decode."""
+    import subprocess,imageio_ffmpeg
+    try:
+        result=subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(),'-v','error','-nostdin','-i',str(path),
+            '-map','0:v:0','-an','-progress','pipe:1','-f','null','-'],capture_output=True,text=True,timeout=240,
+            creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+    except (subprocess.TimeoutExpired,OSError) as exc:
+        raise ValueError('Automatic video recovery could not finish. Try a shorter H.264 MP4 export.') from exc
+    values=[int(line.split('=',1)[1])/1e6 for line in result.stdout.splitlines()
+            if line.startswith('out_time_us=') and line.split('=',1)[1].isdigit()]
+    if result.returncode or not values or max(values)<=0:
+        raise ValueError('This video has an unreadable stream. Export a new H.264 MP4 from the original.')
+    return max(values)
+

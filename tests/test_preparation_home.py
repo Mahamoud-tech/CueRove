@@ -8,7 +8,7 @@ from video_decode import decode_timestamps
 
 
 class PreparationHomeTests(unittest.TestCase):
-    def test_submillisecond_tail_rounding_uses_real_frame_but_larger_gaps_fail(self):
+    def test_tail_rounding_and_times_within_final_frame_but_not_past_endpoint(self):
         with tempfile.TemporaryDirectory() as folder:
             path=Path(folder)/'tail.avi'
             writer=cv2.VideoWriter(str(path),cv2.VideoWriter_fourcc(*'MJPG'),10,(64,48))
@@ -18,7 +18,10 @@ class PreparationHomeTests(unittest.TestCase):
             frames=decode_timestamps(path,[0.,1.,1.90004])
             self.assertEqual(frames.shape,(3,224,224,3))
             self.assertGreater(float(frames[-1,:,:,0].mean()),180)
-            with self.assertRaises(ValueError):decode_timestamps(path,[0.,1.92])
+            # The final frame spans 1.9 through 2.0 seconds at 10 fps.
+            within=decode_timestamps(path,[0.,1.92])
+            self.assertGreater(float(within[-1,:,:,0].mean()),180)
+            with self.assertRaises(ValueError):decode_timestamps(path,[0.,2.02])
 
     def test_retry_prepares_only_failed_video_and_clears_its_error(self):
         with tempfile.TemporaryDirectory() as folder:

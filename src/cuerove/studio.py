@@ -26,7 +26,7 @@ from moment_bundle import validate_moments,export_moment_bundle
 
 ROOT = Path(__file__).parent
 BRAND_IMAGE=base64.b64encode((ROOT/'assets/cuerove.png').read_bytes()).decode('ascii')
-UI_BUILD = 'cuerove-private-preview-1'
+UI_BUILD = 'cuerove-0.2.0-preview.1'
 import os
 from model_paths import model_dir
 DATA = Path(os.environ.get('CUEROVE_DATA_HOME') or os.environ.get('CUESEEK_DATA_HOME') or str(ROOT/'data'))
@@ -445,7 +445,8 @@ def library_view():
             text_html(asset.name,'asset-name')
             text_html(f'{timecode(asset.entry.duration)} · Ready to search' if asset.entry else 'Uploaded · Ready to prepare','asset-meta')
             if asset.error:
-                st.error('This video is not ready to search. Retry preparation; completed sections will be reused.')
+                st.error('Preparation could not finish for this video. '+asset.error[:250])
+                st.caption('Retry preparation below. Completed sections will be reused; your original file is unchanged.')
                 if st.button('Retry preparation',key='retry-'+asset.source_id,width='stretch'):
                     index_assets(st.session_state.get('studio_section_length_saved',2),source_ids=[asset.source_id])
                     st.rerun()
@@ -873,7 +874,7 @@ def explore_view(scope):
 
 def screen_text_view(scope):
     from screen_text import prepare,read_index,search
-    st.caption('Find visible signs, slides or subtitles. Samples every two seconds; short-lived or small text may be missed. Recordings up to ten minutes.')
+    st.caption('Find visible signs, slides or subtitles. Samples every second; short-lived or small text may be missed. Recordings up to ten minutes.')
     with st.form('screen-text-search',border=False):
         query=st.text_input('Text visible on screen',key='studio_ocr_query',max_chars=200,placeholder='Welcome home')
         submit=st.form_submit_button('Prepare & find screen text',type='primary')
@@ -994,8 +995,7 @@ def visual_search(scope):
                     model=selected_model(device)
                     hits = find_similar(scope,CACHE,model,DATA/'vectors',reference_image=image.convert('RGB'))
                 set_result('Visual',dict(query='Reference image',canonical='Reference image',direct=[],related=[],similar=hits,
-                    nearest=[],checks=[],phrases=[],checked=False,retrieval_model=model.model_id,retrieval_revision=model.revision))
-                st.session_state['studio_result_group'] = 'best'
+                    nearest=[],checks=[],phrases=[],checked=False,retrieval_model=model.model_id,retrieval_revision=model.revision),'similar')
             except Exception as exc:
                 LOGGER.exception('Image search failed')
                 st.error('Image search could not finish.')
@@ -1036,8 +1036,23 @@ def visual_search(scope):
                 result = search_library(scope,CACHE,selected_model(device),None,query,
                     descriptions=descriptions,allow_fallback=False,candidate_limit=12,advisory=True,progress=lambda v,label:bar.progress(v,text=label))
                 result['similar'] = []
+                # Literal evidence is kept separate from unverified visual similarity.
+                from screen_text import prepare as prepare_text, read_index, search as search_text
+                text_records={}
+                if (Path(__file__).parent/'.ocr-venv/Scripts/python.exe').exists():
+                    with st.spinner('Checking visible text...',show_time=True):
+                        for entry in scope:
+                            if entry.duration>600:continue
+                            asset=st.session_state['studio_assets'][entry.source_id]
+                            try:
+                                text_records[entry.source_id]=read_index(DATA/'ocr',entry.source_id) or prepare_text(asset_bytes(asset),Path(asset.name).suffix,entry.source_id,entry.duration,DATA/'ocr')
+                            except (RuntimeError,ValueError,OSError) as exc:
+                                st.warning('Screen text unavailable for '+entry.name+': '+str(exc)[:160])
+                    result['text_matches']=search_text(scope,text_records,query)
+                else:st.caption('For exact signs or plates, enable Screen text in Setup.')
                 set_result('Visual',result,'nearest')
-                st.session_state['studio_result_group'] = 'best'
+                st.session_state['studio_result_group'] = 'text' if result.get('text_matches') else 'best'
+                st.session_state['studio_visual_group'] = st.session_state['studio_result_group']
             except Exception as exc:
                 LOGGER.exception('Visual search failed')
                 st.error('Visual search could not finish.')
@@ -1072,7 +1087,7 @@ def result_grid(mode,scope):
                         saved=FEEDBACK.get(hit.identity)
                         if saved:ratings[hit.identity]=saved['rating']
                 views=visual_sections(result,ratings)
-                labels={'best':'Best matches','more':'More possibilities','related':'Broader descriptions','similar':'Looks similar','wrong':'Marked wrong'}
+                labels={'text':'Text matches','best':'Visual suggestions','more':'More possibilities','related':'Broader descriptions','similar':'Looks similar','wrong':'Marked wrong'}
                 requested=st.session_state.get('studio_visual_group',st.session_state.get('studio_result_group','best'))
                 if requested in ('nearest','direct'):requested='best'
                 options=[key for key in labels if key=='best' or views[key] or key==requested]
@@ -1083,6 +1098,7 @@ def result_grid(mode,scope):
                 hits=views[group]
                 st.session_state['studio_visible_visual_hits']=(result.get('query'),hits)
                 explanations={
+                    'text':'Recognized words matching your query. Review the source to confirm the lettering.',
                     'best':'Closest to your search. Check the video: the item or action may still be missing.',
                     'more':'Other ranked possibilities. These may show a different item or action.',
                     'related':'Results for a broader description. These do not confirm the exact action or item you searched for.',
@@ -1131,7 +1147,7 @@ def result_grid(mode,scope):
                         if mode=='Speech':
                             st.markdown('<div class="moment-excerpt">'+highlighted_excerpt(hit.description,hit.query)+'</div>',unsafe_allow_html=True)
                         elif mode=='Visual':
-                            badges={'best':'Needs review','more':'Other possibility','related':'Broader search','similar':'Visual resemblance','wrong':'Marked wrong by you'}
+                            badges={'text':'Recognized text - review lettering','best':'Needs review','more':'Other possibility','related':'Broader search','similar':'Visual resemblance','wrong':'Marked wrong by you'}
                             text_html('Confirmed by you' if ratings.get(hit.identity)=='Correct' else badges[group],'kind-tag')
                             text_html('Search: '+hit.description,'moment-excerpt')
                         else:text_html(hit.description,'moment-excerpt')
@@ -1173,7 +1189,7 @@ def face_gallery(asset):
         if st.button('Find faces in this video',key='scan-faces-'+asset.source_id,width='stretch',icon=':material/face:'):
             bar=st.progress(0,text='Finding face appearances…')
             try:record=scan_faces(asset_bytes(asset),Path(asset.name).suffix,asset.source_id,root,model_dir('face-models'),progress=lambda v:bar.progress(v,text='Finding face appearances…'))
-            except (ValueError,OSError,RuntimeError):LOGGER.exception('Face scanning failed');st.error('Face scanning could not finish. Try a standard MP4.')
+            except (ValueError,OSError,RuntimeError) as exc:LOGGER.exception('Face scanning failed');st.error('Face scan could not finish: '+str(exc)[:250])
             finally:bar.empty()
     if record is None:return
     appearances=record['appearances']

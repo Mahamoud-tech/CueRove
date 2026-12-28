@@ -2,34 +2,36 @@
   <img src="src/cuerove/assets/cuerove-wordmark.png" alt="CueRove" width="760">
 </p>
 
-<h2 align="center">Your recordings. Every moment within reach.</h2>
+<h2 align="center">Search inside your recordings.</h2>
 
 <p align="center">
-  Search what happened, what was said, or what you remember seeing.<br>
-  Find the moment, explore the context and keep the clip.
+  Local video search for scenes, speech and on-screen text.<br>
+  Find a moment, review it in context and export the clip.
 </p>
 
 <p align="center">
-  <strong>Visual search · Speech &amp; sound · Face appearances · Clip export · MCP</strong>
+  <strong>Scene search · Speech &amp; sound · On-screen text · Clip export · MCP</strong>
 </p>
 
 <p align="center">
-  <a href="https://github.com/Mahamoud-tech/CueRove/actions/workflows/windows-preview.yml"><img src="https://img.shields.io/badge/Download-Windows_preview-77ccdf?style=for-the-badge&amp;labelColor=202936" alt="Download Windows preview"></a>
+  <a href="https://github.com/Mahamoud-tech/CueRove/releases"><img src="https://img.shields.io/badge/Download-Windows_preview-77ccdf?style=for-the-badge&amp;labelColor=202936" alt="Download Windows preview"></a>
   <a href="docs/usage.md"><img src="https://img.shields.io/badge/Read-the_guide-39485c?style=for-the-badge" alt="Read the guide"></a>
   <a href="docs/mcp.md"><img src="https://img.shields.io/badge/Connect-Codex_%26_Claude-39485c?style=for-the-badge" alt="Connect Codex and Claude through MCP"></a>
 </p>
 
 <p align="center">
-  Windows x64 preview · Local processing · Private development
+  Windows x64 preview · Local processing · Optional agent connection
 </p>
 
 ## Watch CueRove in action
 
 https://github.com/user-attachments/assets/7c72f6d3-0d3b-43cc-9abd-b2c2a68bc880
 
-**1 min 28 sec · 1080p**
+**1 min 28 sec · 1080p** — visual search, on-screen text and timestamped review in the real application. Zooms and callouts are editorial annotations.
 
-Visual search, on-screen text and timestamped review in the real application. Zooms and callouts are editorial annotations.
+![CueRove finding on-screen text, with the matching video moment and selected source range](docs/media/cuerove-search-review.jpg)
+
+*Actual application screenshot. The selected range stays highlighted while the full recording remains available.*
 
 ## Find more than a filename
 
@@ -40,6 +42,7 @@ Describe a scene, enter words you remember or start with a reference image. CueR
 | Start with | CueRove returns |
 |---|---|
 | A scene or action description | Ranked moments with source timestamps |
+| Text on a sign, slide or subtitle | Timestamped OCR matches; optional screen-text setup required |
 | Words someone said | Matching transcript passages and playback times |
 | An English paraphrase | Moments with similar transcript meaning |
 | A sound description | Environmental audio candidates |
@@ -53,11 +56,13 @@ Search results are candidates to inspect, not guaranteed detections.
 
 ### Windows preview
 
-**[Download the private Windows build →](https://github.com/Mahamoud-tech/CueRove/actions/workflows/windows-preview.yml)**
+**[Download a Windows release →](https://github.com/Mahamoud-tech/CueRove/releases)**
 
-Open the latest successful **Windows preview** run and download **CueRove-Windows-Preview** from its **Artifacts** section. Extract the ZIP and run `CueRove-Setup-Preview.exe`. GitHub sign-in with access to this private repository is required. Builds expire after 30 days; an owner can generate another using **Run workflow**.
+Open the latest preview release, download **CueRove-Setup-Preview.exe**, then run it. Each release includes **SHA256SUMS.txt**, its version and setup notes. While a release is still a private draft, it is visible only to maintainers; public downloads become available after publication.
 
-The installer is unsigned. First setup downloads the selected search components; core model weights total approximately **4.83 GB**, with extra space needed for runtimes and recordings. The launcher opens a local browser workspace. **macOS and Linux builds are not available or validated.** [Installation and storage](docs/usage.md).
+Choose separate application and model-storage folders. First-run setup downloads the selected search components and shows progress. The launcher opens a local browser workspace. The installer is unsigned. **Windows x64 is the preview platform; macOS and Linux are not validated.**
+
+Core model weights were measured at approximately **4.83 GB**; this is **not** the full installed size. Dependencies, optional features, recordings and prepared data need additional space. [Installation, storage and optional OCR](docs/usage.md).
 
 ### From source
 
@@ -90,6 +95,15 @@ Run `./Setup-MCP.ps1`, start **Workspace → Local automation API → Start loca
 | `cuerove_export_clip`* | Export a source-bound MP4 of up to thirty seconds |
 
 *Preparation/export tools require explicit enablement; the default connection is read-only. This preview uses local processes, not a hosted `/mcp` URL. Browser-only uploads are not listed in the agent catalog. [Copyable Codex/Claude setup and data boundaries →](docs/mcp.md)
+
+## What CueRove adds
+
+- **A searchable library:** prepare recordings once, reuse cached work and retry interrupted preparation.
+- **Results you can inspect:** ranked candidates, source timestamps and a highlighted range beside the full recording.
+- **A usable clip:** review surrounding context, adjust the bounds, bookmark a moment and export an MP4 or editor sequence.
+- **The same backend for agents:** local MCP tools can search prepared recordings and read bookmarks; preparation/export are opt-in.
+
+Pretrained models provide representations and transcripts. CueRove supplies the application workflow around retrieval, source handling, ranking, recovery, review and exports. [Architecture](docs/architecture.md).
 
 ## Review before you export
 

@@ -12,7 +12,7 @@ def image_search(result):
 
 def visual_sections(result,ratings=None,shortlist=3):
     ratings=ratings or {}
-    views={key:[] for key in ('best','more','related','similar','wrong')}
+    views={key:[] for key in ('text','best','more','related','similar','wrong')}
     seen=set()
     def unique(hits):
         rows=[]
@@ -22,6 +22,7 @@ def visual_sections(result,ratings=None,shortlist=3):
             if ratings.get(hit.identity)=='Wrong':views['wrong'].append(hit)
             else:rows.append(hit)
         return rows
+    views['text']=unique(result.get('text_matches',[]))
     checked=result.get('checked') and not result.get('advisory_check')
     if image_search(result):
         candidates=unique(result.get('similar',[]))

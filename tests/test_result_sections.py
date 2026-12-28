@@ -65,7 +65,7 @@ similar=Hit('fixture','sample.mp4','soda','visual resemblance','similar',3.,22.,
 st.session_state.setdefault('studio_assets',{{}})
 if not st.session_state.get('initialized'):
     st.session_state['initialized']=True
-    studio.set_result('Visual',dict(query='soda',nearest=rows,direct=rows,related=[broad],similar=[similar],candidate_limit=12),'nearest')
+    studio.set_result('Visual',dict(query='soda',nearest=rows,direct=rows,related=[broad],similar=[similar],text_matches=[Hit('fixture','sample.mp4','silent','SILENT','screen_text',.99,24.,25.)],candidate_limit=12),'nearest')
 if st.button('Run a fresh search'):
     studio.set_result('Visual',dict(query='soda again',nearest=rows,direct=rows,related=[],similar=[],candidate_limit=12),'nearest')
 def preview(**kwargs):st.caption('Selected clip: '+str(st.session_state['studio_hit'].start))
@@ -83,6 +83,13 @@ with patch.object(studio,'DATA',root),patch.object(studio,'FEEDBACK',FeedbackSto
             self.assertEqual(app.session_state['studio_hit'].start,6.)
             next(b for b in app.button if b.label=='Review moment').click().run();self.assertFalse(app.exception)
             self.assertEqual(app.session_state['studio_visual_group'],'more')
+            next(r for r in app.radio if r.label=='Results').set_value('text').run();self.assertFalse(app.exception)
+            self.assertEqual(len([b for b in app.button if b.label=='Review moment']),1)
+            self.assertTrue(any('Recognized text - review lettering' in m.value for m in app.markdown))
+            self.assertTrue(any('SILENT' in m.value for m in app.markdown))
+            next(b for b in app.button if b.label=='Review moment').click().run();self.assertFalse(app.exception)
+            self.assertEqual(app.session_state['studio_hit'].start,24.)
+            app.run();self.assertFalse(app.exception)
             next(r for r in app.radio if r.label=='Results').set_value('related').run();self.assertFalse(app.exception)
             self.assertEqual(len([b for b in app.button if b.label=='Review moment']),1)
             self.assertEqual(app.session_state['studio_hit'].description,'a drink')

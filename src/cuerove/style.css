@@ -62,13 +62,13 @@ a:focus-visible,textarea:focus-visible,select:focus-visible,[data-testid="stRadi
 .welcome-steps{display:flex;flex-wrap:wrap;gap:30px;margin-top:30px;color:var(--muted);font-size:.7rem}
 .st-key-welcome-import [data-testid="stFileUploaderDropzone"]{position:relative;min-height:240px;padding:0;border:1px dashed #628092;background:#192430;border-radius:7px}
 .st-key-welcome-import [data-testid="stFileUploaderDropzone"]>span{position:absolute;inset:0;display:block}
-.st-key-welcome-import [data-testid="stFileUploaderDropzone"] button{width:100%;height:100%;min-height:240px;border:0;background:transparent;display:flex;flex-direction:column;gap:17px;border-radius:7px}
-.st-key-welcome-import [data-testid="stFileUploaderDropzone"] button::before{content:"Start with a video";font-size:22px;font-weight:600;color:var(--ink)}
-.st-key-welcome-import [data-testid="stFileUploaderDropzone"] button:hover{background:#213446}
+.st-key-welcome-import [data-testid="stFileUploaderDropzone"]>span>button{width:100%;height:100%;min-height:240px;border:0;background:transparent;display:flex;flex-direction:column;gap:17px;border-radius:7px}
+.st-key-welcome-import [data-testid="stFileUploaderDropzone"]>span>button::before{content:"Start with a video";font-size:22px;font-weight:600;color:var(--ink)}
+.st-key-welcome-import [data-testid="stFileUploaderDropzone"]>span>button:hover{background:#213446}
 .st-key-welcome-import [data-testid="stFileUploaderDropzone"]:focus-within{outline:2px solid var(--accent);outline-offset:3px}
-.st-key-welcome-import [data-testid="stFileUploaderDropzone"] button::after{content:"Choose videos or drag them here. Prepare them once, then search what happened or what was said.\A\A 01 / IMPORT     \2192      02 / FIND     \2192      03 / REVIEW";white-space:pre-wrap;max-width:560px;padding:0 20px;font-size:13px;font-weight:400;line-height:1.7;color:var(--muted)}
-.st-key-welcome-import [data-testid="stFileUploaderDropzone"],.st-key-welcome-import [data-testid="stFileUploaderDropzone"] button{min-height:330px}
-.st-key-welcome-import [data-testid="stFileUploaderDropzone"] button{padding-bottom:38px}
+.st-key-welcome-import [data-testid="stFileUploaderDropzone"]>span>button::after{content:"Choose videos or drag them here. Prepare them once, then search what happened or what was said.\A\A 01 / IMPORT     \2192      02 / FIND     \2192      03 / REVIEW";white-space:pre-wrap;max-width:560px;padding:0 20px;font-size:13px;font-weight:400;line-height:1.7;color:var(--muted)}
+.st-key-welcome-import [data-testid="stFileUploaderDropzone"],.st-key-welcome-import [data-testid="stFileUploaderDropzone"]>span>button{min-height:330px}
+.st-key-welcome-import [data-testid="stFileUploaderDropzone"]>span>button{padding-bottom:38px}
 .st-key-welcome-import [data-testid="stFileUploaderDropzoneInstructions"]{position:absolute;bottom:24px;left:0;right:0;justify-content:center;text-align:center;pointer-events:none}
 @media(max-width:1000px){.stMain .block-container{padding-left:1.1rem;padding-right:1.1rem}.st-key-console-results{padding-left:14px}}
 @media(max-width:640px){.stMain .block-container{padding:1rem .9rem}.st-key-console-results{border-left:0;border-top:1px solid var(--line);padding:20px 0 0}.brand{font-size:1.25rem}.welcome-panel{padding:1.2rem}}

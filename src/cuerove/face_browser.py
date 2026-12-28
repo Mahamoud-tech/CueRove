@@ -7,7 +7,7 @@ import tempfile
 import cv2
 import numpy as np
 from face_detail import FaceDetailReader, box_iou, fit_frame
-from video_decode import decode_timestamps
+from video_decode import decode_timestamps,decoded_duration
 
 VERSION = 2
 SCAN_STEP = .5
@@ -87,7 +87,10 @@ def scan_faces(raw, suffix, identity, root, model_root, progress=None):
             fps,count = cap.get(cv2.CAP_PROP_FPS),cap.get(cv2.CAP_PROP_FRAME_COUNT)
             if not cap.isOpened() or not math.isfinite(fps) or fps<=0 or not math.isfinite(count) or count<1:
                 raise ValueError('This recording could not be read for faces.')
-            duration = count/fps
+            reported=count/fps
+            duration=decoded_duration(source)
+            if reported-duration>.25:raise ValueError('This recording ends earlier than its header reports. Export a complete MP4 from the original.')
+            count=min(count,max(1,round(duration*fps)))
             if not 0<duration<=3600:
                 raise ValueError('Use a recording up to sixty minutes long.')
             indices = sorted(set([int(t*fps) for t in np.arange(0,duration,SCAN_STEP)]+[int(count)-1]))

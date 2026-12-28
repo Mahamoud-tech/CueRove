@@ -12,7 +12,7 @@ def read_index(root,identity):
     path=Path(root)/(identity+'-ocr1.json')
     try:
         value=json.loads(path.read_text())
-        return value if value.get('source_id')==identity and value.get('version')==1 and isinstance(value.get('rows'),list) else None
+        return value if value.get('source_id')==identity and value.get('version')==2 and isinstance(value.get('rows'),list) else None
     except (OSError,ValueError):return None
 
 
@@ -32,12 +32,22 @@ def prepare(raw,suffix,identity,duration,root):
 
 
 def search(entries,records,query):
-    words=query.casefold().split()
+    import re,unicodedata
+    def tokens(value):return re.findall(r'[^\W_]+',unicodedata.normalize('NFKC',value).casefold())
+    quoted=re.search(r'["\“]([^"\”]+)["\”]',query)
+    literal=quoted.group(1) if quoted else re.sub(r'^.*?\b(?:says|reads|reading|labelled|labeled|plate(?: number)?)\s+', '',query,flags=re.I)
+    words=tokens(literal)
+    def matches(text):
+        found=tokens(text)
+        if all(word in found for word in words):return True
+        # Plate formatting often inserts spaces or dashes; never fuzzy-correct characters.
+        compact=''.join(words)
+        return any(c.isdigit() for c in compact) and compact==''.join(found)
     if not words:raise ValueError('Enter text to find on screen.')
     hits=[]
     for entry in entries:
         for row in records.get(entry.source_id,{}).get('rows',[]):
-            if all(word in row['text'].casefold() for word in words):
+            if matches(row['text']):
                 hit=Hit(entry.source_id,entry.name,query,row['text'],'screen_text',row['score'],row['start'],row['end'])
                 if hits and hits[-1].source_id==hit.source_id and hits[-1].description==hit.description and hit.start<=hits[-1].end+.01:
                     from dataclasses import replace

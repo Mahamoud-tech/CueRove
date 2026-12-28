@@ -2,14 +2,31 @@ name: Windows preview
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
       - '.github/workflows/windows-preview.yml'
 permissions:
   contents: read
 jobs:
+  checks:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -r src/cuerove/requirements.txt -r requirements-dev.txt
+      - run: python -m ruff check --select F .
+      - run: python -m unittest discover -s tests -p "test_*.py" -v
+        env:
+          PYTHONPATH: ${{ github.workspace }}/src/cuerove
   build:
+    needs: checks
     runs-on: windows-latest
     timeout-minutes: 15
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -27,12 +44,30 @@ jobs:
         run: |
           $digest = (Get-FileHash -LiteralPath ./dist/CueRove-Setup-Preview.exe -Algorithm SHA256).Hash.ToLowerInvariant()
           "$digest  CueRove-Setup-Preview.exe" | Set-Content -LiteralPath ./dist/SHA256SUMS.txt -Encoding ascii
-      - name: Upload private Windows download
+      - name: Upload Windows build artifact
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: CueRove-Windows-Preview
           path: |
             dist/CueRove-Setup-Preview.exe
             dist/SHA256SUMS.txt
+            dist/CueRove-Source.zip
           if-no-files-found: error
           retention-days: 30
+      - name: Prepare draft release without publishing
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CUEROVE_TAG: v0.2.0-preview.1
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $existing = gh release view $env:CUEROVE_TAG --json isDraft --jq '.isDraft' 2>$null
+          if ($LASTEXITCODE -eq 0) {
+            if ($existing.Trim() -ne 'true') { throw 'This version is already published; refusing to modify it.' }
+            gh release edit $env:CUEROVE_TAG --draft --prerelease --target $env:GITHUB_SHA --notes-file docs/release-notes.md
+            if ($LASTEXITCODE -ne 0) { throw 'Could not update the draft release.' }
+            gh release upload $env:CUEROVE_TAG dist/CueRove-Setup-Preview.exe dist/SHA256SUMS.txt dist/CueRove-Source.zip --clobber
+          } else {
+            gh release create $env:CUEROVE_TAG --draft --prerelease --target $env:GITHUB_SHA --title 'CueRove 0.2.0 Preview 1' --notes-file docs/release-notes.md dist/CueRove-Setup-Preview.exe dist/SHA256SUMS.txt dist/CueRove-Source.zip
+          }
+          if ($LASTEXITCODE -ne 0) { throw 'Could not prepare the draft release.' }

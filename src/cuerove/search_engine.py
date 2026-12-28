@@ -11,7 +11,7 @@ import shutil
 
 import cv2
 import numpy as np
-from video_decode import decode_frame_at as decode_frame_at, decode_timestamps
+from video_decode import decode_frame_at as decode_frame_at, decode_timestamps, decoded_duration
 
 from videoprism_backend import MODEL_ID, MODEL_REVISION
 SAMPLER_VERSION = 4
@@ -49,14 +49,23 @@ class _FrameSeekFailed(Exception):
 
 def sample_video(path, length=6, progress=None, start=0.0, end=None, stride=None):
     try:
+        try:
+            return _sample_video(path,length,progress,start,end,stride,
+                timestamp_decode=Path(path).suffix.lower()=='.avi')
+        except _FrameSeekFailed:
+            # Restart on one timestamp clock; never mix frame-index and PTS reads.
+            return _sample_video(path,length,progress,start,end,stride,timestamp_decode=True)
+    except ValueError as exc:
+        if 'requested source timestamp' not in str(exc):raise
+        # Applies to every supported container, including timestamp-first AVI.
+        duration=decoded_duration(path)
         return _sample_video(path,length,progress,start,end,stride,
-            timestamp_decode=Path(path).suffix.lower()=='.avi')
-    except _FrameSeekFailed:
-        # Retry the whole sample set on one consistent source timestamp clock.
-        return _sample_video(path,length,progress,start,end,stride,timestamp_decode=True)
+            timestamp_decode=True,duration_override=duration)
 
 
-def _sample_video(path, length, progress, start, end, stride, timestamp_decode=False):
+
+
+def _sample_video(path, length, progress, start, end, stride, timestamp_decode=False, duration_override=None):
     cap = cv2.VideoCapture(str(path))
     try:
         fps = cap.get(cv2.CAP_PROP_FPS)
@@ -64,6 +73,10 @@ def _sample_video(path, length, progress, start, end, stride, timestamp_decode=F
         if not cap.isOpened() or not math.isfinite(fps) or fps <= 0 or not math.isfinite(count) or count < 1:
             raise ValueError("This file could not be decoded as a video. Try a standard MP4.")
         duration = count / fps
+        if duration_override is not None:
+            if not math.isfinite(duration_override) or not 0<=duration-duration_override<=.25:
+                raise ValueError('This video ends substantially earlier than its header reports. Export a complete MP4 from the original; partial footage was not indexed.')
+            duration=min(duration,duration_override);count=min(count,duration*fps)
         if duration > 3600:
             raise ValueError("Use a recording up to sixty minutes long.")
         end = duration if end is None else min(float(end), duration)
@@ -77,7 +90,7 @@ def _sample_video(path, length, progress, start, end, stride, timestamp_decode=F
             flat=np.empty((len(times),SAMPLE_EDGE,SAMPLE_EDGE,3),dtype=np.uint8)
             batch=4800*224*224//(SAMPLE_EDGE*SAMPLE_EDGE)
             for offset in range(0,len(times),batch):
-                flat[offset:offset+batch]=decode_timestamps(path,times[offset:offset+batch],framing='fit',edge=SAMPLE_EDGE)
+                flat[offset:offset+batch]=decode_timestamps(path,times[offset:offset+batch],framing='fit',edge=SAMPLE_EDGE,_recover_tail=False)
             frames=flat.reshape(len(ranges),SAMPLE_FRAMES,SAMPLE_EDGE,SAMPLE_EDGE,3)
             if progress:
                 progress(1.)

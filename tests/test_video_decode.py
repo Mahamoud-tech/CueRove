@@ -52,3 +52,42 @@ class VideoDecodeTests(unittest.TestCase):
         with patch('video_decode.subprocess.run',side_effect=subprocess.TimeoutExpired('decoder',30)):
             with self.assertRaisesRegex(ValueError,'Could not decode'):
                 decode_frame_at('slow.avi',1.)
+
+    def test_overstated_frame_count_recovers_real_endpoint_and_chunk_cache(self):
+        import hashlib
+        from search_engine import VideoCache
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);path=root/'source.mkv'
+            avi=root/'source.avi'
+            writer=cv2.VideoWriter(str(avi),cv2.VideoWriter_fourcc(*'MJPG'),10,(64,48))
+            for i in range(30):writer.write(np.full((48,64,3),i*5,np.uint8))
+            writer.release();avi.rename(path)
+            original=cv2.VideoCapture
+            class Overstated:
+                def __init__(self,*args):self.cap=original(*args)
+                def __getattr__(self,name):return getattr(self.cap,name)
+                def get(self,key):return self.cap.get(key)+(2 if key==cv2.CAP_PROP_FRAME_COUNT else 0)
+            cache=VideoCache(root/'samples')
+            with patch('search_engine.cv2.VideoCapture',Overstated):
+                key,(frames,ranges)=cache.prepare_path(path,hashlib.sha256(path.read_bytes()).hexdigest())
+                self.assertEqual(frames.shape[0],len(ranges))
+                self.assertAlmostEqual(ranges[-1,1],3.,places=3)
+                # A resumed load must retain the measured schedule.
+                again,(_,loaded)=cache.prepare_path(path,hashlib.sha256(path.read_bytes()).hexdigest())
+                self.assertEqual(key,again);np.testing.assert_array_equal(ranges,loaded)
+
+                avi2=root/'timestamp-first.avi';avi2.write_bytes(path.read_bytes())
+                key2,(_,ranges2)=VideoCache(root/'avi-samples').prepare_path(avi2,hashlib.sha256(avi2.read_bytes()).hexdigest())
+                self.assertAlmostEqual(ranges2[-1,1],3.,places=3)
+
+    def test_shared_reader_handles_a_time_inside_last_frame(self):
+        from video_decode import decode_timestamps
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder)/'source.avi'
+            writer=cv2.VideoWriter(str(path),cv2.VideoWriter_fourcc(*'MJPG'),10,(64,48))
+            for i in range(20):writer.write(np.full((48,64,3),i*10,np.uint8))
+            writer.release()
+            frames=decode_timestamps(path,[0.,1.,1.99],framing='fit',edge=224)
+            self.assertEqual(frames.shape,(3,224,224,3))
+            self.assertGreater(frames[-1,60:160].mean(),180)
+            with self.assertRaises(ValueError):decode_timestamps(path,[4.],framing='fit',edge=224)
