@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Mahamoud-tech/CueRove/releases"><img src="https://img.shields.io/badge/Download-Windows_preview-77ccdf?style=for-the-badge&amp;labelColor=202936" alt="Download Windows preview"></a>
+  <a href="https://github.com/Mahamoud-tech/CueRove/releases/tag/v0.2.0-preview.4"><img src="https://img.shields.io/badge/Download-Windows_preview-77ccdf?style=for-the-badge&amp;labelColor=202936" alt="Download Windows preview"></a>
   <a href="docs/usage.md"><img src="https://img.shields.io/badge/Read-the_guide-39485c?style=for-the-badge" alt="Read the guide"></a>
   <a href="docs/mcp.md"><img src="https://img.shields.io/badge/Connect-Codex_%26_Claude-39485c?style=for-the-badge" alt="Connect Codex and Claude through MCP"></a>
 </p>
@@ -56,9 +56,9 @@ Search results are candidates to inspect, not guaranteed detections.
 
 ### Windows preview
 
-**[Download a Windows release →](https://github.com/Mahamoud-tech/CueRove/releases)**
+**[Download a Windows release →](https://github.com/Mahamoud-tech/CueRove/releases/tag/v0.2.0-preview.4)**
 
-Open the latest preview release, download **CueRove-Setup-Preview.exe**, then run it. Each release includes **SHA256SUMS.txt**, its version and setup notes. Download access follows repository visibility. The released Preview 3 installer passed [fresh hosted Windows setup checks](https://github.com/Mahamoud-tech/CueRove/actions/runs/52254760431); see the testing guide for scope and remaining limits.
+Open the latest preview release, download **CueRove-Setup-Preview.exe**, then run it. Each release includes **SHA256SUMS.txt**, its version and setup notes. Download access follows repository visibility. Preview 4 includes the tested Pillow security fix. Publication is gated on [fresh hosted Windows setup checks](https://github.com/Mahamoud-tech/CueRove/actions/workflows/windows-preview.yml); see the testing guide for scope and remaining limits.
 
 Choose separate application and model-storage folders. First-run setup downloads the selected search components and shows progress. The launcher opens a local browser workspace. The installer is unsigned. **Windows x64 is the preview platform; macOS and Linux are not validated.**
 

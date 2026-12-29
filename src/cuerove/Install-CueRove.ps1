@@ -46,7 +46,7 @@ function Install-CueRoveFiles([string]$AppPath,[string]$ModelsPath,[string]$Sele
     New-Item -Path $registry -Force | Out-Null
     New-ItemProperty -Path $registry -Name DisplayName -Value 'CueRove Preview' -Force | Out-Null
     New-ItemProperty -Path $registry -Name InstallLocation -Value $AppPath -Force | Out-Null
-    New-ItemProperty -Path $registry -Name DisplayVersion -Value '0.2.0-preview.3' -Force | Out-Null
+    New-ItemProperty -Path $registry -Name DisplayVersion -Value '0.2.0-preview.4' -Force | Out-Null
     New-ItemProperty -Path $registry -Name DisplayIcon -Value $iconPath -Force | Out-Null
     New-ItemProperty -Path $registry -Name UninstallString -Value ('powershell.exe -NoProfile -File "'+(Join-Path $AppPath 'Uninstall-CueRove.ps1')+'"') -Force | Out-Null
 }

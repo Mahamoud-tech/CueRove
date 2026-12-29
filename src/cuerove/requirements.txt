@@ -5,7 +5,8 @@ torch==2.13.0
 torchvision==0.28.0
 transformers==5.27.1
 safetensors==0.8.0
-Pillow==13.0.0
+# Temporary official Pillow nightly: upstream GHSA-rr9w-vmjp-9cg9 fix; Windows x64 / Python 3.13.
+Pillow @ https://github.com/Mahamoud-tech/CueRove/releases/download/runtime-pillow-20261229/pillow-13.1.0.dev0-cp313-cp313-win_amd64.whl#sha256=0d3ccfaac92998b55d8dcb1ced5f1a5ebcfcd9c98da68dcb2e09da3ec444535b
 num2words==0.5.14
 imageio-ffmpeg==0.6.0
 starlette==1.11.2

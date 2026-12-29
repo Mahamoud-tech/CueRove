@@ -1,0 +1,52 @@
+name: Preserve verified Pillow runtime
+on:
+  push:
+    branches: [fix/pillow-native-overflow]
+    paths: ['.github/workflows/pillow-runtime.yml']
+permissions:
+  contents: write
+jobs:
+  preserve:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONPATH: ${{ github.workspace }}/src/cuerove
+      PILLOW_URL: https://pypi.anaconda.org/scientific-python-nightly-wheels/simple/pillow/13.1.0.dev0/pillow-13.1.0.dev0-cp313-cp313-win_amd64.whl
+      PILLOW_SHA256: 0d3ccfaac92998b55d8dcb1ced5f1a5ebcfcd9c98da68dcb2e09da3ec444535b
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - name: Verify and test the exact upstream wheel
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $wheel = 'pillow-13.1.0.dev0-cp313-cp313-win_amd64.whl'
+          Invoke-WebRequest -Uri $env:PILLOW_URL -OutFile $wheel
+          if ((Get-FileHash -LiteralPath $wheel -Algorithm SHA256).Hash.ToLowerInvariant() -ne $env:PILLOW_SHA256) { throw 'The upstream wheel differs from the tested build.' }
+          python -m pip install --no-deps "$($env:PILLOW_URL)#sha256=$($env:PILLOW_SHA256)"
+          if ($LASTEXITCODE -ne 0) { throw 'Could not install the verified wheel.' }
+          python -m unittest discover -s tests -p test_pillow_security.py -v
+          if ($LASTEXITCODE -ne 0) { throw 'Native security regression failed.' }
+          "$($env:PILLOW_SHA256)  $wheel" | Set-Content -LiteralPath PILLOW-SHA256SUMS.txt -Encoding ascii
+          @"
+          # Verified upstream Pillow runtime
+          
+          Exact, unmodified official Pillow nightly for CueRove Windows x64 / Python 3.13. This is a development build, not stable Pillow 13.1.0.
+          
+          Source: $($env:PILLOW_URL)
+          
+          SHA-256: $($env:PILLOW_SHA256)
+          
+          The native ImageMath integer division/modulo regression for GHSA-rr9w-vmjp-9cg9 passes. Upstream licenses are included inside the wheel. The artifact is retained here so the replaceable upstream nightly URL cannot change a CueRove installation. No package version is forged and no scanner warning is suppressed.
+          "@ | Set-Content -LiteralPath PILLOW-PROVENANCE.md -Encoding utf8
+      - name: Preserve the verified artifact
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          gh release view runtime-pillow-20261229 --json tagName 2>$null
+          if ($LASTEXITCODE -eq 0) { throw 'The preserved runtime already exists; refusing to replace it.' }
+          gh release create runtime-pillow-20261229 --prerelease --latest=false --target $env:GITHUB_SHA --title 'Verified Pillow runtime — 29 December 2026' --notes-file PILLOW-PROVENANCE.md pillow-13.1.0.dev0-cp313-cp313-win_amd64.whl PILLOW-SHA256SUMS.txt
+          if ($LASTEXITCODE -ne 0) { throw 'Could not preserve the verified runtime.' }

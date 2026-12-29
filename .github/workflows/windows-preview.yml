@@ -1,6 +1,6 @@
 name: Windows preview
 concurrency:
-  group: cuerove-windows-preview
+  group: cuerove-windows-preview-${{ github.ref }}
   cancel-in-progress: true
 on:
   workflow_dispatch:
@@ -10,6 +10,7 @@ on:
       - '.github/workflows/windows-preview.yml'
 permissions:
   contents: read
+  actions: read
 jobs:
   checks:
     runs-on: windows-latest
@@ -21,13 +22,14 @@ jobs:
           python-version: '3.13'
       - run: python -m pip install -r src/cuerove/requirements.txt -r requirements-dev.txt
       - run: python -m ruff check --select F .
+      - run: python -m pip_audit --strict --vulnerability-service osv
       - run: python -m unittest discover -s tests -p "test_*.py" -v
         env:
           PYTHONPATH: ${{ github.workspace }}/src/cuerove
   build:
     needs: checks
     runs-on: windows-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     permissions:
       contents: write
     steps:
@@ -47,6 +49,8 @@ jobs:
         run: |
           $digest = (Get-FileHash -LiteralPath ./dist/CueRove-Setup-Preview.exe -Algorithm SHA256).Hash.ToLowerInvariant()
           "$digest  CueRove-Setup-Preview.exe" | Set-Content -LiteralPath ./dist/SHA256SUMS.txt -Encoding ascii
+          $sourceDigest = (Get-FileHash -LiteralPath ./dist/CueRove-Source.zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$sourceDigest  CueRove-Source.zip" | Add-Content -LiteralPath ./dist/SHA256SUMS.txt -Encoding ascii
       - name: Upload Windows build artifact
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
@@ -61,7 +65,7 @@ jobs:
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
-          CUEROVE_TAG: v0.2.0-preview.3
+          CUEROVE_TAG: v0.2.0-preview.4
         run: |
           $ErrorActionPreference = 'Stop'
           $existing = gh release view $env:CUEROVE_TAG --json isDraft --jq '.isDraft' 2>$null
@@ -71,6 +75,138 @@ jobs:
             if ($LASTEXITCODE -ne 0) { throw 'Could not update the draft release.' }
             gh release upload $env:CUEROVE_TAG dist/CueRove-Setup-Preview.exe dist/SHA256SUMS.txt dist/CueRove-Source.zip --clobber
           } else {
-            gh release create $env:CUEROVE_TAG --draft --prerelease --target $env:GITHUB_SHA --title 'CueRove 0.2.0 Preview 3' --notes-file docs/release-notes.md dist/CueRove-Setup-Preview.exe dist/SHA256SUMS.txt dist/CueRove-Source.zip
+            gh release create $env:CUEROVE_TAG --draft --prerelease --target $env:GITHUB_SHA --title 'CueRove 0.2.0 Preview 4' --notes-file docs/release-notes.md dist/CueRove-Setup-Preview.exe dist/SHA256SUMS.txt dist/CueRove-Source.zip
           }
           if ($LASTEXITCODE -ne 0) { throw 'Could not prepare the draft release.' }
+
+  validate-and-publish:
+    needs: build
+    permissions:
+      contents: write
+      actions: read
+    runs-on: windows-latest
+    timeout-minutes: 50
+    env:
+      GH_TOKEN: ${{ github.token }}
+      HF_HUB_DISABLE_XET: '1'
+      HF_HUB_DOWNLOAD_TIMEOUT: '120'
+      HF_HUB_ETAG_TIMEOUT: '60'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Download and verify the released installer
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          gh run download $env:GITHUB_RUN_ID --repo $env:GITHUB_REPOSITORY --name CueRove-Windows-Preview --dir package
+          if ($LASTEXITCODE -ne 0) { throw 'Could not obtain the released installer.' }
+          $exe = (Resolve-Path package/CueRove-Setup-Preview.exe).Path
+          $checksums = Get-Content -LiteralPath package/SHA256SUMS.txt
+          foreach ($line in $checksums) {
+            if ($line -notmatch '^([0-9a-f]{64})  (CueRove-Setup-Preview\.exe|CueRove-Source\.zip)$') { throw 'Invalid checksum record.' }
+            $expectedDigest = $Matches[1]
+            $assetName = $Matches[2]
+            if ((Get-FileHash -LiteralPath (Join-Path package $assetName) -Algorithm SHA256).Hash.ToLowerInvariant() -ne $expectedDigest) { throw 'A build artifact differs from its checksum.' }
+          }
+          $assembly = [Reflection.Assembly]::LoadFile($exe)
+          $inputStream = $assembly.GetManifestResourceStream('cuerove.payload')
+          if (-not $inputStream) { throw 'The installer payload is absent.' }
+          $outputStream = [IO.File]::Create((Join-Path $PWD 'payload.zip'))
+          try { $inputStream.CopyTo($outputStream) } finally { $outputStream.Dispose(); $inputStream.Dispose() }
+          Expand-Archive -LiteralPath payload.zip -DestinationPath payload
+      - name: Install using the bundled Python and empty model storage
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $app = Join-Path $env:RUNNER_TEMP 'CueRove Fresh Application'
+          $models = Join-Path $env:RUNNER_TEMP 'CueRove Fresh Models'
+          if ((Test-Path -LiteralPath $app) -or (Test-Path -LiteralPath $models)) { throw 'The installation must start empty.' }
+          ./payload/Install-CueRove.ps1 -NonInteractive -FilesOnly -Prepare -Destination $app -ModelHome $models -Features 'visual,speech,meaning,sound,faces,mcp,ocr'
+          if ($LASTEXITCODE -ne 0) { throw 'First-run installation failed.' }
+          $state = Get-Content -LiteralPath (Join-Path $app 'setup-state.json') -Raw | ConvertFrom-Json
+          if ($state.status -ne 'ready') { throw 'Setup did not reach ready.' }
+          & (Join-Path $app '.venv/Scripts/python.exe') -I -c "import sys,site; assert not site.ENABLE_USER_SITE; assert sys.prefix != sys.base_prefix; print('Isolated application runtime confirmed')"
+          if ($LASTEXITCODE -ne 0) { throw 'Application isolation check failed.' }
+          $env:PYTHONPATH = $app
+          & (Join-Path $app '.venv/Scripts/python.exe') -m unittest discover -s tests -p test_pillow_security.py -v
+          if ($LASTEXITCODE -ne 0) { throw 'Installed native Pillow or provenance regression failed.' }
+      - name: Exercise freshly downloaded models and local server
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $app = Join-Path $env:RUNNER_TEMP 'CueRove Fresh Application'
+          $python = Join-Path $app '.venv/Scripts/python.exe'
+          $env:PYTHONPATH = $app
+          $env:HF_HUB_OFFLINE = '1'
+          $env:TRANSFORMERS_OFFLINE = '1'
+          @'
+          import gc, os
+          from pathlib import Path
+          import numpy as np
+          import torch
+          from videoprism_backend import VideoPrismEmbeddings
+          from meaning_search import TextEncoder
+          from sound_search import SoundEncoder
+          from people_groups import FaceEncoder
+          from model_paths import model_dir
+          torch.set_num_threads(2)
+          model = VideoPrismEmbeddings('cpu')
+          video = model.video_vectors(np.zeros((1,16,288,288,3),dtype=np.uint8))
+          text = model.text_vectors(['a person waving'])
+          assert np.isfinite(video).all() and np.isfinite(text).all()
+          print('Fresh VideoPrism video/text inference passed', flush=True)
+          del model
+          gc.collect()
+          encoder = TextEncoder()
+          print('Fresh transcript meaning model loaded', flush=True)
+          del encoder
+          gc.collect()
+          encoder = SoundEncoder()
+          assert np.isfinite(encoder.encode(text='a door closing')).all()
+          print('Fresh sound text inference passed', flush=True)
+          del encoder
+          gc.collect()
+          FaceEncoder(model_dir('face-models'))
+          print('Fresh face models loaded', flush=True)
+          '@ | & $python -
+          if ($LASTEXITCODE -ne 0) { throw 'Fresh model inference failed.' }
+          & (Join-Path $app '.speech-venv/Scripts/python.exe') -c "from faster_whisper import WhisperModel; import pathlib; WhisperModel(str(pathlib.Path(r'$app').parent/'CueRove Fresh Models'/'speech-models'/'edaa852ec7e145841d8ffdb056a99866b5f0a478'),device='cpu',compute_type='int8'); print('Fresh speech model loaded')"
+          if ($LASTEXITCODE -ne 0) { throw 'Fresh speech model load failed.' }
+          & (Join-Path $app '.mcp-venv/Scripts/python.exe') -m pip check
+          if ($LASTEXITCODE -ne 0) { throw 'MCP dependency check failed.' }
+          & (Join-Path $app '.ocr-venv/Scripts/python.exe') -c "from rapidocr import RapidOCR; RapidOCR(); print('OCR runtime loaded')"
+          if ($LASTEXITCODE -ne 0) { throw 'OCR runtime load failed.' }
+          $server = Start-Process -FilePath $python -ArgumentList @('-m','streamlit','run','app.py','--server.headless=true','--server.address=127.0.0.1','--server.port=8507','--browser.gatherUsageStats=false') -WorkingDirectory $app -WindowStyle Hidden -PassThru
+          try {
+            $healthy = $false
+            for ($attempt=0; $attempt -lt 30; $attempt++) {
+              try { $response = Invoke-WebRequest -Uri 'http://127.0.0.1:8507/_stcore/health'; if ($response.StatusCode -eq 200) { $healthy=$true; break } } catch {}
+              Start-Sleep -Seconds 1
+            }
+            if (-not $healthy) { throw 'Local server did not become healthy.' }
+            Write-Output 'Fresh local server health check passed.'
+          } finally { if (-not $server.HasExited) { Stop-Process -Id $server.Id } }
+      - name: Retain setup status
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: first-run-status
+          path: |
+            ${{ runner.temp }}/CueRove Fresh Application/setup-state.json
+            ${{ runner.temp }}/CueRove Fresh Application/first-run.json
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Publish only the installer that passed fresh setup
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $raw = gh release view v0.2.0-preview.4 --json isDraft,targetCommitish
+          if ($LASTEXITCODE -ne 0) { throw 'The validated draft release is missing.' }
+          $release = $raw | ConvertFrom-Json
+          if (-not $release.isDraft -or $release.targetCommitish -ne $env:GITHUB_SHA) { throw 'The draft does not match the tested source revision.' }
+          gh release download v0.2.0-preview.4 --dir release-review
+          if ($LASTEXITCODE -ne 0) { throw 'Could not verify the draft assets.' }
+          foreach ($name in @('CueRove-Setup-Preview.exe','CueRove-Source.zip','SHA256SUMS.txt')) {
+            if ((Get-FileHash -LiteralPath (Join-Path package $name) -Algorithm SHA256).Hash -ne (Get-FileHash -LiteralPath (Join-Path release-review $name) -Algorithm SHA256).Hash) { throw 'The draft asset differs from the tested artifact.' }
+          }
+          gh release edit v0.2.0-preview.4 --draft=false --prerelease --latest=false --notes-file docs/release-notes.md
+          if ($LASTEXITCODE -ne 0) { throw 'Could not publish the verified preview.' }

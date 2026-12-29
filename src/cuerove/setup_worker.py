@@ -27,16 +27,39 @@ def prepare_cpu_runtime(python,requirements,run,progress):
 
 
 def environment_ready(python,requirements,cpu=False):
-    """Check installed pins locally; resumed setup needn't resolve packages again."""
+    """Check pins and hash-pinned wheels without network access."""
     if not Path(python).is_file():return False
-    pins=[]
+    pins=[];wheels=[]
+    from urllib.parse import urlsplit,unquote
+    import re
     for line in requirements.splitlines():
         line=line.strip()
         if not line or line.startswith('#'):continue
-        if '==' not in line:return False
-        pins.append(line.split('==',1))
-    code='import importlib.metadata as m,json,sys; pins=json.loads(sys.argv[1]); ok=all(m.version(n).split("+")[0]==v for n,v in pins); ok=ok and (not int(sys.argv[2]) or m.version("torch").endswith("+cpu")); raise SystemExit(0 if ok else 1)'
-    result=subprocess.run([str(python),'-I','-c',code,json.dumps(pins),str(int(cpu))],capture_output=True,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+        if ' @ ' in line:
+            name,url=line.split(' @ ',1)
+            parts=urlsplit(url)
+            match=re.fullmatch(r'sha256=([0-9a-f]{64})',parts.fragment)
+            filename=unquote(parts.path.rsplit('/',1)[-1])
+            fields=filename.split('-')
+            if parts.scheme!='https' or not match or not filename.endswith('.whl') or len(fields)!=5:return False
+            wheels.append([name,fields[1],url.split('#',1)[0],match.group(1)])
+        elif '==' in line:pins.append(line.split('==',1))
+        else:return False
+    code="""import importlib.metadata as m,json,sys
+pins,wheels=json.loads(sys.argv[1])
+try:
+    ok=all(m.version(n).split("+")[0]==v for n,v in pins)
+    for name,version,url,digest in wheels:
+        dist=m.distribution(name)
+        origin=json.loads(dist.read_text("direct_url.json") or "{}")
+        hashes=origin.get("archive_info",{}).get("hashes",{})
+        ok=ok and dist.version==version and origin.get("url")==url and hashes.get("sha256")==digest
+    ok=ok and (not int(sys.argv[2]) or m.version("torch").endswith("+cpu"))
+except (m.PackageNotFoundError,ValueError,TypeError):
+    ok=False
+raise SystemExit(0 if ok else 1)
+"""
+    result=subprocess.run([str(python),'-I','-c',code,json.dumps([pins,wheels]),str(int(cpu))],capture_output=True,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
     return result.returncode==0
 
 
