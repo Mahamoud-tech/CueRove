@@ -55,3 +55,15 @@ Pillow 13.1.0 was rechecked on 28 December 2026: PyPI still returned 404 for tha
 Reference uploads now restrict Pillow's decoder selection to PNG and JPEG before opening the image. Previously the code checked the format only after Pillow had opened it. Regression tests confirm benign integer TIFF files never invoke their decoder and PNG/JPEG remain usable. Five runtime regression cases, six UI-clarity cases and six video-playback cases passed locally.
 
 This is additional application-level protection, not a patch to Pillow's ImageMath implementation or proof of transitive unreachability. Pillow 13.1.0 was rechecked on PyPI and remains unavailable (404); 13.0.0 is still the latest published release. The upstream advisory remains visible and the dependency audit is expected to continue failing until a patched dependency is available and tested. No CVE has been ignored. The source and local working app are updated; the existing downloadable Preview 3 installer has not been rebuilt with this change.
+
+
+## Tested Pillow development-build candidate — 29 December 2026
+
+The `fix/pillow-native-overflow` branch tests Pillow 13.1.0.dev0 from the [official Scientific Python nightly channel](https://pypi.anaconda.org/scientific-python-nightly-wheels/simple/pillow/). Pillow's own [wheel workflow](https://github.com/python-pillow/Pillow/blob/main/.github/workflows/wheels.yml) publishes this channel. The Windows x64 / CPython 3.13 wheel is pinned by SHA-256:
+`0d3ccfaac92998b55d8dcb1ced5f1a5ebcfcd9c98da68dcb2e09da3ec444535b`.
+
+The installed local app passes the upstream ImageMath integer division/modulo regression for [GHSA-rr9w-vmjp-9cg9](https://github.com/python-pillow/Pillow/security/advisories/GHSA-rr9w-vmjp-9cg9). Seventeen targeted application tests and seven setup/security tests pass locally. First-run resume verifies wheel version, source URL and installed archive hash. The previous local package and configuration are retained for rollback.
+
+This is a temporary pre-release candidate, not a stable release or a rebuilt public installer. The nightly URL can be replaced upstream; the hash then deliberately makes installation fail instead of accepting a different build. A durable artifact or stable patched release is required before public promotion. The complete older local suite did not finish successfully, so no complete-suite pass is claimed. The local environment also has pre-existing dependency conflicts unrelated to this Pillow change.
+
+PyPI still lacks stable Pillow 13.1.0. pip-audit cannot verify the nightly version against PyPI. Auditing a direct requirement alone silently skips Pillow, so this candidate instead audits installed packages with `--strict`: the unresolved coverage gap remains a failure. No advisory is ignored, no package version is forged, and no clean audit is claimed. Existing public Preview 3 remains unchanged.
