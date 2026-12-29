@@ -1,6 +1,7 @@
 from io import BytesIO
 from types import SimpleNamespace
 import unittest
+from unittest.mock import patch
 import numpy as np
 from PIL import Image
 from presentation import load_reference_image
@@ -9,6 +10,22 @@ from qwen_backend import last_token_pool
 
 
 class RuntimeRegressions(unittest.TestCase):
+    def test_reference_tiff_decoder_is_never_called(self):
+        from PIL import TiffImagePlugin
+        output = BytesIO()
+        Image.new('I', (4, 4), 1).save(output, format='TIFF')
+        Image.init()
+        with patch.dict(Image.OPEN, {'TIFF': (lambda *a, **k: self.fail('TIFF decoder invoked'), TiffImagePlugin._accept)}):
+            with self.assertRaisesRegex(ValueError, 'PNG or JPEG'):
+                load_reference_image(output.getvalue())
+
+    def test_reference_parser_is_restricted_before_decoding(self):
+        output = BytesIO()
+        Image.new('RGB', (4, 4)).save(output, format='PNG')
+        with patch.object(Image, 'open', wraps=Image.open) as opened:
+            self.assertEqual(load_reference_image(output.getvalue()).mode, 'RGB')
+            self.assertEqual(opened.call_args.kwargs['formats'], ('PNG', 'JPEG'))
+
     def test_qwen_pooling_uses_last_nonpadding_token_and_normalizes(self):
         import torch
         hidden=torch.tensor([[[1.,0.,0.],[3.,0.,4.],[99.,99.,99.]],[[0.,9.,0.],[9.,9.,9.],[9.,9.,9.]]])
@@ -28,3 +45,4 @@ class RuntimeRegressions(unittest.TestCase):
             else:
                 image=load_reference_image(output.getvalue())
                 self.assertEqual(image.mode,'RGB');self.assertEqual(image.size,(4,4))
+
