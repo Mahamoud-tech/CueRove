@@ -22,10 +22,14 @@ def highlighted_excerpt(text, query):
 
 
 def load_reference_image(raw):
-    from PIL import Image
+    from PIL import Image, UnidentifiedImageError
     if len(raw)>8*1024*1024:
         raise ValueError('Choose an image under 8 MB.')
-    with Image.open(BytesIO(raw)) as image:
+    try:
+        image = Image.open(BytesIO(raw), formats=('PNG', 'JPEG'))
+    except UnidentifiedImageError as exc:
+        raise ValueError('Use a real PNG or JPEG image, not a renamed file.') from exc
+    with image:
         if image.format not in ('PNG','JPEG'):
             raise ValueError('Use a real PNG or JPEG image, not a renamed file.')
         if image.width*image.height>16_000_000:
@@ -75,3 +79,4 @@ def timeline_markup(duration, hits, selected=None):
         label = html.escape(f'{hit.start:.1f}–{hit.end:.1f} seconds · {hit.kind}',quote=True)
         bars.append(f'<span class="timeline-hit{selected_class}" style="left:{100*start/duration:.4f}%;width:{100*(end-start)/duration:.4f}%" title="{label}"></span>')
     return '<div class="timeline-track" role="img" aria-label="Candidate ranges in this source video">'+''.join(bars)+'</div>'
+
