@@ -17,4 +17,7 @@ jobs:
         with:
           python-version: '3.13'
       - run: python -m pip install -r src/cuerove/requirements.txt -r requirements-dev.txt
-      - run: python -m pip_audit -r src/cuerove/requirements.txt
+      - name: Verify native Pillow fix and installation provenance
+        run: python -m unittest discover -s tests -p test_pillow_security.py -v
+      - name: Audit installed dependencies without silently skipping unreleased builds
+        run: python -m pip_audit --strict
