@@ -1,4 +1,4 @@
-# CueRove 0.2.0 Preview 3
+# CueRove 0.2.0 Preview 4
 
 Local video search for scenes, speech and on-screen text, with timestamped review and clip export. This Windows preview opens a workspace in your browser; it is not a hosted service.
 
@@ -33,10 +33,14 @@ Core model weights were measured at approximately 4.83 GB. That excludes runtime
 
 Recognition is not guaranteed: brief actions can be missed, OCR and speech can be wrong, and face groups can contain duplicates. Scores rank candidates; they are not calibrated confidence percentages. Explore remains experimental. See `docs/testing.md` for the actual checks and outstanding release work.
 
-This preview upgrades PyTorch to 2.13.0 and torchvision to 0.28.0 after isolated regression and real-model plumbing checks. The fresh requirements audit no longer reports the two earlier PyTorch advisories. One Pillow 13.0.0 advisory remains reported; its announced fixed version 13.1.0 was not available from PyPI when checked. CueRove does not call the affected ImageMath division/modulo APIs, and reference uploads accept real PNG/JPEG only, but this is not a claim that the dependency is patched or that every transitive path is proven unreachable. Keep the service on localhost. The exact released Preview 3 installer passed noninteractive installation on a fresh hosted Windows runner with empty model storage, new dependency/model downloads, model loading and local server health checks. Additional user hardware, interactive wizard behavior, CUDA and a broad held-out recognition benchmark remain unverified. [First-run validation](https://github.com/Mahamoud-tech/CueRove/actions/runs/52254760431).
+This preview replaces Pillow 13.0.0 with the official patched Pillow 13.1.0.dev0 Windows build. It is a development build, not the stable Pillow 13.1.0 release. The exact upstream wheel is preserved as a repository runtime artifact and pinned by SHA-256, so an upstream nightly replacement cannot change an installation. Native ImageMath division/modulo regression tests cover GHSA-rr9w-vmjp-9cg9, and setup checks the installed wheel's version, origin and hash.
+
+Reference-image decoder selection is restricted to real PNG/JPEG before opening an upload. The dependency audit uses pip-audit's supported OSV service with strict collection and no advisory ignores; this audits the actual development version without requiring nonexistent stable PyPI metadata. The OSV check was verified to flag the old 13.0.0 package for the same advisory.
+
+Publication is gated on application tests, lint, a strict dependency audit, a rebuilt installer, and fresh hosted Windows installation using that exact installer with isolated environments and empty model storage. Selected models are loaded, native Pillow regressions and provenance are checked, and the local server health check runs. Additional hardware, interactive wizard behavior, CUDA and a broad held-out recognition benchmark remain unverified.
 
 ## Attribution and release status
 
 The application integrates pretrained models, downloaded separately. Original application code is licensed under GNU AGPL version 3 only (`AGPL-3.0-only`); `LICENSE` is included in the source and installer payload. Component licenses and attribution remain in `NOTICES.md` and `licenses/`. The code license does not grant rights to demo footage or music.
 
-Preview release. Known limitations and the remaining dependency advisory are documented above. Demo footage and music are separate from the code license.
+Preview release. Known limitations and the development-build dependency are documented above. Demo footage and music are separate from the code license.

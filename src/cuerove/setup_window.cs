@@ -56,7 +56,7 @@ internal static class CueRoveSetupWindow {
             string icon=Path.Combine(app,"assets","cuerove.ico");Shortcut(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory),"CueRove.lnk"),Path.Combine(app,"CueRove.exe"),app,icon);
             string menu=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs),"CueRove");Directory.CreateDirectory(menu);Shortcut(Path.Combine(menu,"CueRove.lnk"),Path.Combine(app,"CueRove.exe"),app,icon);
             Shortcut(Path.Combine(menu,"CueRove setup.lnk"),Path.Combine(app,"CueRove-Setup.exe"),app,icon,"--prepare");
-            using(RegistryKey key=Registry.CurrentUser.CreateSubKey(@"Software\Microsoft\Windows\CurrentVersion\Uninstall\CueRove")){key.SetValue("DisplayName","CueRove Preview");key.SetValue("InstallLocation",app);key.SetValue("DisplayVersion","0.2.0-preview.3");key.SetValue("DisplayIcon",icon);key.SetValue("UninstallString",CueRoveRuntime.Quote(Path.Combine(app,"CueRove-Setup.exe"))+" --uninstall");}
+            using(RegistryKey key=Registry.CurrentUser.CreateSubKey(@"Software\Microsoft\Windows\CurrentVersion\Uninstall\CueRove")){key.SetValue("DisplayName","CueRove Preview");key.SetValue("InstallLocation",app);key.SetValue("DisplayVersion","0.2.0-preview.4");key.SetValue("DisplayIcon",icon);key.SetValue("UninstallString",CueRoveRuntime.Quote(Path.Combine(app,"CueRove-Setup.exe"))+" --uninstall");}
         }
     }
     private static TextBox Folder(Form form,string title,int top,string initial) {

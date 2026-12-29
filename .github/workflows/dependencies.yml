@@ -1,6 +1,9 @@
 name: Dependency advisories
 on:
   workflow_dispatch:
+  push:
+    branches: [main, fix/pillow-native-overflow]
+    paths: ['.github/workflows/dependencies.yml', 'src/cuerove/requirements.txt']
   schedule:
     - cron: '17 7 * * 1'
 permissions:
@@ -20,4 +23,13 @@ jobs:
       - name: Verify native Pillow fix and installation provenance
         run: python -m unittest discover -s tests -p test_pillow_security.py -v
       - name: Audit installed dependencies without silently skipping unreleased builds
-        run: python -m pip_audit --strict
+        run: python -m pip_audit --strict --vulnerability-service osv --format json --output dependency-audit.json
+
+      - name: Retain dependency audit evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: dependency-audit
+          path: dependency-audit.json
+          if-no-files-found: ignore
+          retention-days: 14
