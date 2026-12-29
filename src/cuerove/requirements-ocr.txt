@@ -2,3 +2,5 @@ rapidocr==3.10.1
 onnxruntime==1.32.0
 numpy==2.1.2
 imageio-ffmpeg==0.6.0
+# Keep the optional decoder on the same verified security build as the main app.
+Pillow @ https://github.com/Mahamoud-tech/CueRove/releases/download/runtime-pillow-20261229/pillow-13.1.0.dev0-cp313-cp313-win_amd64.whl#sha256=0d3ccfaac92998b55d8dcb1ced5f1a5ebcfcd9c98da68dcb2e09da3ec444535b

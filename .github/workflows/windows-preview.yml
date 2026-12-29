@@ -129,6 +129,20 @@ jobs:
           $env:PYTHONPATH = $app
           & (Join-Path $app '.venv/Scripts/python.exe') -m unittest discover -s tests -p test_pillow_security.py -v
           if ($LASTEXITCODE -ne 0) { throw 'Installed native Pillow or provenance regression failed.' }
+      - name: Audit every freshly installed component
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $app = Join-Path $env:RUNNER_TEMP 'CueRove Fresh Application'
+          $env:PYTHONPATH = $app
+          & (Join-Path $app '.ocr-venv/Scripts/python.exe') -m unittest discover -s tests -p test_pillow_security.py -v
+          if ($LASTEXITCODE -ne 0) { throw 'Optional OCR native Pillow regression failed.' }
+          python -m pip install pip-audit==2.10.1
+          if ($LASTEXITCODE -ne 0) { throw 'Could not prepare the independent auditor.' }
+          foreach ($component in @('.venv','.speech-venv','.ocr-venv','.mcp-venv')) {
+            python -m pip_audit --strict --vulnerability-service osv --path (Join-Path $app "$component/Lib/site-packages")
+            if ($LASTEXITCODE -ne 0) { throw "Security audit failed for $component." }
+          }
       - name: Exercise freshly downloaded models and local server
         shell: pwsh
         run: |
